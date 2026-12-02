@@ -49,6 +49,6 @@ The files, release artifacts and ticket changes specified by `guide:release-guid
 
 ## Done
 
-Report the version released, the Idea, Tweak and Bug IDs it includes, anything left incomplete, and the next step from the guide.
+Report the version released and its commit, the Idea, Tweak and Bug IDs it includes, the IDs of any compatibility check jobs, whether a schema or record format changed, the prior version to roll back to, anything left incomplete, and the next step from the guide, because whoever coordinates releases needs these to schedule the release and roll it back.
 
 End with Tool feedback, as `~/.sdlc/install/workflow.md` says.
