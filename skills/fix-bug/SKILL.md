@@ -82,7 +82,7 @@ End with Tool feedback, as `~/.sdlc/install/workflow.md` says.
 
 For each finding from code-review, test-review or doc-review:
 
-- **Fix it:** return it to the executor that owns the files.
+- **Fix it:** return it to the executor that owns the files, or to your helper, as `~/.sdlc/install/workflow.md`'s Child Agents rule says.
 - **Decline it:** use your judgement to decline findings that are minor or trivial, and record each one with its reason under `## Declined findings` and in the Done report.
 - **Ask the Managing Intelligence:** for expected behaviour, or conflicts with the Bug's report and decisions, because those are theirs to decide.
 
@@ -90,7 +90,7 @@ For each finding from code-review, test-review or doc-review:
 
 - **Small:** for a code, data or config fix in a Bug tagged `medium` or below, or `high` when the fix stays in one function or file and raises no design question, because the code-writer runs at the Bug's `high` tag. One `code-writer` writes the regression tests, the fix and any doc changes, and one `code-review` reviews the whole change.
 - **Docs only:** for a fix that changes only documentation, whatever its tag. One `doc-writer` makes the change and one `doc-review` reviews it.
-- **Full:** for every other code fix. After `test-writer`s write step 4's regression tests, run code-writer; code-review and test-writer in parallel for any further tests; test-review and doc-writer in parallel; then doc-review. Split the testing work into assignments that don't edit the same files, so their writers can work in parallel. Group accepted findings into fix rounds and resume affected executors in source → tests → documentation order, with one doc-writer pass per round. Have reviewers check each round.
+- **Full:** for every other code fix. After `test-writer`s write step 4's regression tests, run code-writer; code-review and test-writer in parallel for any further tests; test-review and doc-writer in parallel; then doc-review. Split the testing work into assignments that don't edit the same files, so their writers can work in parallel. Group accepted findings into fix rounds and resume affected executors, or your helper, in source → tests → documentation order, with one documentation pass per round. Have reviewers check each round.
 
 If fixes stop making progress, stop for the Managing Intelligence, so a stuck fix loop doesn't waste time.
 

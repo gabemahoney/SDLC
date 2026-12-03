@@ -52,7 +52,7 @@ Run only when all of these are true:
 
 ## Child Agents
 
-Use the Task pipeline and Integration gate for sequencing. Before sending an executor a repair, reopen each of its `done` Subtasks the repair concerns: add the repair to that Subtask's `## Progress` and set it `active`, so the executor's Gate admits it. The executor sets it `done` again. Reopen only Subtasks of a Task not yet committed, because each Task gets one commit; send any other repair through a fix Task.
+Use the Task pipeline and Integration gate for sequencing. Before sending an executor or your helper a repair, reopen each `done` Subtask the repair concerns: add the repair to that Subtask's `## Progress` and set it `active`, so the Child Agent's Gate admits it. The Child Agent sets it `done` again. Reopen only Subtasks of a Task not yet committed, because each Task gets one commit; send any other repair through a fix Task.
 
 Start each executor fresh for each Task and reuse it for that Task's fix rounds, so it keeps its knowledge. Reviewers start and are retained as `~/.sdlc/install/workflow.md`'s Child Agents rule says.
 
@@ -94,7 +94,7 @@ End with Tool feedback, as `~/.sdlc/install/workflow.md` says.
 
 For each finding from code-review, test-review, doc-review or product-manager:
 
-- **Fix it:** return it to the executor that owns the files.
+- **Fix it:** return it to the executor that owns the files, or to your helper, as `~/.sdlc/install/workflow.md`'s Child Agents rule says.
 - **Decline it:** use your judgement to decline findings that are minor or trivial, and record each one with its reason under `## Declined findings` on the Task or Epic and in the Done report, so the Managing Intelligence sees what was left.
 - **Ask the Managing Intelligence:** for product questions or conflicts with the PRD or SRD, because those are their approved decisions.
 
@@ -104,7 +104,7 @@ Run code-writer; code-review and test-writer in parallel; test-review and doc-wr
 
 Keep testing Subtasks from editing the same file so their writers can work in parallel. Tests that share a helper the Task changes go in one Subtask.
 
-In a Task of bundled fixes, have reviewers name the fix each finding concerns, so repairs reach the right fix's Subtask. Group accepted findings into repair rounds, as Handling Reviewer Feedback describes. Resume affected executors in source → tests → documentation order, with one doc-writer pass per round. Have reviewers check repairs until accepted findings are fixed.
+In a Task of bundled fixes, have reviewers name the fix each finding concerns, so repairs reach the right fix's Subtask. Group accepted findings into repair rounds, as Handling Reviewer Feedback describes. Resume affected executors, or your helper, in source → tests → documentation order, with one documentation pass per round. Have reviewers check repairs until accepted findings are fixed.
 
 ## Integration gate
 
