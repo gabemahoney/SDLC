@@ -1,6 +1,6 @@
 ---
 name: project-setup
-description: "Set up or repair a Project's settings, ticket stores and Guidance Documents, from a Project Template or an interview, or save a Project as a Project Template."
+description: "Set up or repair a Project's settings, ticket stores and Guidance Documents, from a Project Template or an interview, apply one approved guidance change to named files, or save a Project as a Project Template."
 ---
 
 # project-setup
@@ -17,7 +17,7 @@ Read `~/.sdlc/install/workflow.md` first for shared rules, settings and file loc
 
 ## Input
 
-The Project Folder resolved by `~/.sdlc/install/workflow.md`, and the Managing Intelligence's request. The request may name a Project Template in plain words, such as "set up ~/projects/foo using the github-intake template"; treat that name as the template's, never the Project's. It may instead ask you to save the Project as a named template; then follow Saving a Project Template instead of the Steps. Interview the Managing Intelligence for everything a template leaves out.
+The Project Folder resolved by `~/.sdlc/install/workflow.md`, and the Managing Intelligence's request. The request may name a Project Template in plain words, such as "set up ~/projects/foo using the github-intake template"; treat that name as the template's, never the Project's. It may instead ask you to save the Project as a named template; then follow Saving a Project Template instead of the Steps. It may instead ask you to apply one approved guidance change, such as a guide or a repo's `CLAUDE.md` approvals, to named files; then follow Applying a guidance change instead of the Steps. Interview the Managing Intelligence for everything a template leaves out.
 
 ## Required Reading
 
@@ -55,10 +55,11 @@ None.
 - Ideas, Plans and Bugs stores, and Research at `setting:research_location`.
 - User Guidance Documents at the agreed locations, including Template Guides in the Project Folder's `.sdlc`.
 - A Project Template in `~/.sdlc/templates/<name>/`, only when the request asks you to save one.
+- Only the named files, for a guidance change.
 
 ## Done
 
-Report the Project Folder, the Project Template applied or saved, any `thinking_levels` block you removed, any incomplete setup or failed installation checks, and an unset or empty `setting:child_watch_command`. Guidance written in repos needs a commit by the Managing Intelligence, because you make no commits. Next: write-idea or write-bug, or project-setup with the saved template for another Project.
+For a guidance change, report only the named files and what changed in each. Otherwise, report the Project Folder, the Project Template applied or saved, any `thinking_levels` block you removed, any incomplete setup or failed installation checks, and an unset or empty `setting:child_watch_command`. Guidance written in repos needs a commit by the Managing Intelligence, because you make no commits. Next: write-idea or write-bug, or project-setup with the saved template for another Project.
 
 End with Tool feedback, as `~/.sdlc/install/workflow.md` says.
 
@@ -100,6 +101,10 @@ Apply each Template Guide in the Project Folder's `.sdlc`, because a template ca
 - **Copied Guide (`copy`):** copy the source into the Project once, so the Project owns its copy and the two change independently.
 
 When the Project already has that guide, show both and have the Managing Intelligence choose, as for settings. If a Template Guide's source can't be read, name it, write neither a pointer nor a copy, and settle that guide as without a template, so the Project isn't left with a broken guide.
+
+## Applying a guidance change
+
+Make the approved change in the named files, starting from their current text, and leave settings, stores, other guidance and the installation as they are, because the approval covers only that change and a full setup runs its own checks. Ask the Managing Intelligence before any wording or file the approval doesn't cover.
 
 ## Saving a Project Template
 

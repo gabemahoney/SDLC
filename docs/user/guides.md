@@ -1,6 +1,6 @@
 # Guides
 
-Guides tell SDLC how you want work done. Use project-setup to choose or write them. You can keep rules in a guide or point it at an existing document in your repository.
+Guides tell SDLC how you want work done. Use project-setup to choose or write them, or to apply one approved change to named guides without a full setup. You can keep rules in a guide or point it at an existing document in your repository.
 
 ## The seven guides
 
