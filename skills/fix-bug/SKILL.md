@@ -96,7 +96,7 @@ If fixes stop making progress, stop for the Managing Intelligence, so a stuck fi
 
 ## Regression evidence
 
-Except in the docs-only pipeline, each scenario under `## Reproduction` and each failure noted under `## Decisions` needs an automated regression test that fails before the fix and passes after it, run in the environment the Bug reports, such as the same tool, shell or process, because a passing test alone doesn't prove it catches the defect and a cleaner environment can pass while the defect remains. If you can't get this evidence, ask the Managing Intelligence what verification is enough.
+Except in the docs-only pipeline, each scenario under `## Reproduction` and each failure noted under `## Decisions` needs an automated regression test that fails before the fix and passes after it, run in the environment the Bug reports, such as the same tool, shell or process, because a passing test alone doesn't prove it catches the defect and a cleaner environment can pass while the defect remains. For a flaky test, repeat the flake measurement under `## Reproduction` on the fixed code, with the same run count and environment, and expect no failures, because one passing run can't show a flake is gone. If you can't get this evidence, ask the Managing Intelligence what verification is enough.
 
 ## Integration gate
 

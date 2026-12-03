@@ -44,6 +44,10 @@ Write files only under a temporary directory, never in the repo or a real shared
 
 Exercise the boundary and environment where the defect occurs, using unit coverage for an isolated rule and integration coverage for interacting components, because a component test or a cleaner environment can pass while the reported interaction still fails.
 
+## Size flaky tests
+
+Run a suspected flaky test 50 times when sizing it or proving its fix, because 50 runs catch a 1-in-20 flake about 92% of the time, and 50 passing runs show with 95% confidence that it fails under 6% of the time. A Project with its own test guide sets its count there.
+
 ## Modelling for tractability
 
 Ordinary-test rules exclude models, because percentages and test economy cannot waive coverage, controls or abstraction arguments.

@@ -22,7 +22,7 @@ A Bug ID.
 - **Settings:** Project and defaults, for configuration.
 - **Protocols:** your Agent Protocol File (`protocol:agent-claude-code.md`, `protocol:agent-codex.md` or `protocol:agent-cursor.md`) and the Ticket System Protocol File selected by `setting:ticket_system`, for operations.
 - **Bug and its Dependencies:** for readiness, the report, validation, reproduction and decisions.
-- **Guidance:** `guide:bug-writing-guide.md`, for the report, and `guide:build-commands.md` when reproducing needs a build or tests.
+- **Guidance:** `guide:bug-writing-guide.md`, for the report, `guide:build-commands.md` when reproducing needs a build or tests, and `guide:test-guide.md` when sizing a flaky test.
 
 - **Documentation:** the Project's user and internal docs, such as its README, `docs/`, architecture docs and the PRDs and SRDs behind the feature, for its intended behaviour.
 
@@ -39,7 +39,7 @@ Run only when all of these are true:
 
 1. **Check the expected behaviour.** Compare the report's expected result with what the Project's user and internal docs say the software should do, because behaviour the docs describe as a design choice isn't a Bug. If they show the reported behaviour is intended, mark it `invalid` as step 4 describes, citing the docs. The Managing Intelligence settles expected behaviour the docs leave unclear.
 
-2. **Reproduce the Bug** in the main checkouts, at the boundary where the real interaction happens and in the environment the Bug reports, because an isolated component test or a cleaner environment can miss the reported failure. Put scratch scripts and inputs in `<Project Folder>/.scratch/<Bug ID>/`, so tracked repository files stay unchanged; build output in the checkouts is fine. If reproducing it would need tracked repository files edited, use source evidence instead, citing the code and why it proves the conclusion. Record what ran and what it showed, keeping what you saw separate from what you infer.
+2. **Reproduce the Bug** in the main checkouts, at the boundary where the real interaction happens and in the environment the Bug reports, because an isolated component test or a cleaner environment can miss the reported failure. Put scratch scripts and inputs in `<Project Folder>/.scratch/<Bug ID>/`, so tracked repository files stay unchanged; build output in the checkouts is fine. If reproducing it would need tracked repository files edited, use source evidence instead, citing the code and why it proves the conclusion. Record what ran and what it showed, keeping what you saw separate from what you infer. Size a suspected flaky test by running it the number of times `guide:test-guide.md` sets, in the Project's configured check environment where `guide:build-commands.md` runs its tests, and record the run count, environment, failure rate and conditions of each failure under `## Reproduction`, so every flake is measured the same way and fix-bug can repeat the measurement.
 
 3. **Write up the report** using `guide:bug-writing-guide.md`, from the original report and what you found, so fix-bug has one current account of the defect. Keep its defects grouped as `~/.sdlc/install/workflow.md`'s Bug flow says, and suggest any split to the Managing Intelligence, because you update only this Bug.
 
