@@ -24,7 +24,7 @@ Write one-line settings as `<name>: <value>`, or use a `## <name>` heading for a
 | `levels` | A block mapping all five Thinking Levels to an Agent, model, effort or mode and any launch template. See [Thinking Levels](thinking-levels.md). |
 | `main_agent_levels` | Optional block in the `levels` format for Main Agents, the skills you launch yourself. A level it omits, or all levels when it is unset, uses `levels`. Child Agents always use `levels`. |
 | `ticket_links` | Agreed instructions for Dependencies, Associations or Source References the selected ticket protocol does not cover. Only needed for uncovered link types. |
-| `child_watch_command` | Optional host command followed by Child Agent IDs. It must return when any child's state leaves `pending` or `working`, printing `<id> <state>`. Setup offers it in home defaults; when unset or empty, the launcher protocol supplies status polling. |
+| `child_watch_command` | Optional host command followed by Child Agent IDs. It must return when any child's state leaves `pending` or `working`, printing `<id> <state>`, or on a timeout print exactly one `timeout` line, exiting 0 either way. Setup offers it in home defaults; when unset or empty, the launcher protocol supplies status polling. |
 
 Setup suggestions are choices to save, not automatic runtime defaults. If a Run needs a setting absent from both files, it stops and points to project-setup. Another ticket system or launcher needs a corresponding protocol with the operations setup checks.
 
