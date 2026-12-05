@@ -24,8 +24,9 @@ When a skill says to:
 - **Update a ticket section:** bees replaces whole bodies, so change only that section and keep the rest. Keep one writer per ticket at a time, so no update is lost.
 - **Add a Dependency:** use bees dependencies. Both tickets must be the same tier.
 - **Add an Association:** bees has no field for it, so record the related ticket's ID, and its hive path for shared Research, under `## Associations` on both tickets.
-- **Add a Source Reference:** record the intake URL or absolute file path under `## Source References`, because SDLC Resolvers read it from there.
-- **Attach a file:** bees has no attachments, so copy files into an `artifacts/` folder beside the ticket's own file and link them under `## Artifacts`. Don't name folders or files after ticket IDs, because bees can mistake them for tickets.
+- **Add a Source Reference:** record the intake URL or absolute file path under `## Source References`, citing a ticket's file as below, because SDLC Resolvers read it from there.
+- **Attach a file:** bees has no attachments, so copy files into an `artifacts/` folder beside the ticket's own file and link them under `## Artifacts`, cited as below. Don't name folders or files after ticket IDs, because bees can mistake them for tickets.
+- **Cite a ticket's file:** write the ticket's ID and the file's path inside that ticket's folder, such as `b.vur: artifacts/probe.sh`, never an absolute path, because bees moves an archived ticket's folder into its hive's `cemetery/`. When a cited path is missing, look the ticket up by ID; bees' archive hints give its new hive and file path.
 - **Set a Thinking Level:** use a `thinking_level:<label>` tag, replacing any old one.
 - **Mark a Tweak:** use a `tweak` tag.
 - **Delete a ticket:** first remove other tickets' Dependency and Association links to it and its children.
