@@ -46,7 +46,7 @@ Exercise the boundary and environment where the defect occurs, using unit covera
 
 ## Size flaky tests
 
-Run a suspected flaky test 50 times when sizing it or proving its fix, because 50 runs catch a 1-in-20 flake about 92% of the time, and 50 passing runs show with 95% confidence that it fails under 6% of the time. A Project with its own test guide sets its count there.
+Run a suspected flaky test 50 times when sizing it or proving its fix, because 50 runs catch a 1-in-20 flake about 92% of the time, and 50 passing runs show with 95% confidence that it fails under 6% of the time. A Project can set its own count in its test guide.
 
 ## Modelling for tractability
 
