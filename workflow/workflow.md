@@ -98,7 +98,7 @@ Write your notes only while no Main Agent is writing that ticket, so no update i
 
 ## Flows
 
-Classify each request before intake, because each kind has its own flow: a Bug is behaviour that differs from what the product should do (write-bug); a Tweak is a small user-visible change in one area with no design decision (write-idea); anything else is an Idea (write-idea).
+Classify each request before intake, because each kind has its own flow: a Bug is behaviour that differs from what the product should do (write-bug); a Tweak is a small user-visible change in one area with no design decision (write-idea); anything else is an Idea (write-idea). Before launching write-idea for new work, check what the Project already has for that need, settle with the User its kind, whether it builds new or uses what exists and every other choice that changes scope, and give write-idea the answers, so its first draft is the right one.
 
 **Idea:** write-idea → write-prd → write-srd → write-plan → configure-worktree → write-epic for each Epic → develop-epic for each Epic → idea-review → the Managing Intelligence's testing, retrospective and acceptance → teardown-worktree → release. Each round of idea-review that has non-trivial findings files them as a Round Feedback Epic, which goes through write-epic and develop-epic before idea-review runs again. A round that finds an unmet PRD requirement no SRD requirement covers sends it back through write-srd and write-plan first.
 
