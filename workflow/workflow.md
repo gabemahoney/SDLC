@@ -263,6 +263,8 @@ Skills judge every finding returned by a review skill or product-manager and fix
 
 Main Agents and Child Agents keep decisions, repair instructions, progress and handoffs on the ticket they concern so later work can continue from the record. A launch, continuation or report names those tickets rather than repeating their contents, because copied instructions can drift from the record.
 
+When work touches credentials, permissions or redacted output, whoever writes an executor's assignment, in a Task, a Subtask or a Bug's or Tweak's `## Progress`, names each security or redaction boundary there: what must stay inside it and which edges to check, so the executor handles them before review rather than in a review round.
+
 "Your ticket" in a skill is the one its Input names or it files; model-writer's is its Model Doc. Add to `## Retrospective notes` without replacing others' notes, because several agents write there.
 
 ### Tool feedback
