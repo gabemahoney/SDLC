@@ -60,7 +60,7 @@
 | Research | Research ticket | Report |
 
 - An Idea is a piece of software to build: a feature, a change or a product.
-- A Tweak is a minor feature: an Ideas-store ticket, marked as `protocol:ticket.md` says, with no Docs and only the Tweak flow.
+- A Tweak is a user-visible change in one area whose behaviour the User has specified: an Ideas-store ticket, marked as `protocol:ticket.md` says, with no Docs and only the Tweak flow.
 - A Bug is a defect to validate and fix.
 - A Plan has an Association with one Idea, and an Idea has at most one Plan.
 - A Plan divides an Idea into Epics, an Epic into Tasks (each committed in one go), and a Task into Subtasks (each one executor's part).
@@ -98,7 +98,7 @@ Write your notes only while no Main Agent is writing that ticket, so no update i
 
 ## Flows
 
-Classify each request before intake, because each kind has its own flow: a Bug is behaviour that differs from what the product should do (write-bug); a Tweak is a small user-visible change in one area with no design decision (write-idea); anything else is an Idea (write-idea). Before launching write-idea for new work, check what the Project already has for that need, settle with the User its kind, whether it builds new or uses what exists and every other choice that changes scope, and give write-idea the answers, so its first draft is the right one.
+Classify each request before intake, because each kind has its own flow. A Bug is behaviour that differs from what the product should do (write-bug). A Tweak is a user-visible change in one area whose behaviour the User has specified, whatever its risk or the tests and checks it updates, because the Tweak flow handles those (write-idea). An Idea reaches past one area or needs a design decision: a choice of behaviour the User hasn't made (write-idea). Unless the User says otherwise, a request that could be either is a Tweak, because the Tweak flow makes it an Idea if a design decision or growth past one area appears, and an Idea needs more of the User's approvals. Before launching write-idea for new work, check what the Project already has for that need, settle with the User its kind, whether it builds new or uses what exists and every other choice that changes scope, and give write-idea the answers, so its first draft is the right one.
 
 **Idea:** write-idea → write-prd → write-srd → write-plan → configure-worktree → write-epic for each Epic → develop-epic for each Epic → idea-review → the Managing Intelligence's testing, retrospective and acceptance → teardown-worktree → release. Each round of idea-review that has non-trivial findings files them as a Round Feedback Epic, which goes through write-epic and develop-epic before idea-review runs again. A round that finds an unmet PRD requirement no SRD requirement covers sends it back through write-srd and write-plan first.
 

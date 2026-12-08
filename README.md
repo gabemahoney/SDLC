@@ -46,7 +46,7 @@ Setup chooses settings, ticket stores and guides with you. If you use Cursor wit
 Start each skill in a fresh session, passing the ticket ID after intake; fix-bug and build-tweak can bundle small tickets. Each reports what to run next.
 
 - **Idea:** write-idea → write-prd → write-srd → write-plan → configure-worktree → write-epic and develop-epic for each Epic, independent ones at the same time → idea-review.
-- **Tweak** (a minor feature): write-idea → build-tweak.
+- **Tweak** (a change in one area whose behaviour you've specified): write-idea → build-tweak.
 - **Bug:** write-bug → define-bug → fix-bug.
 - **Research:** research answers a question with a cited Report, revising it until you accept it.
 
