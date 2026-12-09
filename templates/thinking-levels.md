@@ -43,11 +43,11 @@ Use this shape for `setting:levels`, with an Agent, model and its own effort at 
 max: {agent: claude-code, model: claude-opus-5-5, effort: max}
 xhigh: {agent: claude-code, model: claude-opus-5-5, effort: high}
 high: {agent: cursor, model: claude-opus-5-5-high}
-medium: {agent: codex, model: gpt-6-astra, effort: xhigh}
-low: {agent: codex, model: gpt-6-astra, effort: low}
+medium: {agent: codex, model: gpt-6-astra, effort: xhigh, template: CODEX_WORKER_XHIGH}
+low: {agent: codex, model: gpt-6-astra, effort: low, template: CODEX_WORKER_LOW}
 ```
 
-Have the Managing Intelligence supply models and effort values available to their accounts, checking Cursor models as `protocol:agent-cursor.md ## Models` says, because these example model names are illustrative. A level's label chooses an entry; its `effort` is the selected model's setting, so the two can differ. Give Cursor entries a model and no effort, leaving mode unset as `protocol:agent-cursor.md ## Modes` says, because Cursor launches have no effort setting. Add `template: <name>`, such as `CURSOR_WORKER_HIGH`, to launch a level with its own Launcher template, so a host can configure each level separately; an entry without one uses its Agent Protocol File's `## Launch template` default.
+Have the Managing Intelligence supply models and effort values available to their accounts, checking Cursor models as `protocol:agent-cursor.md ## Models` says, because these example model names are illustrative. A level's label chooses an entry; its `effort` is the selected model's setting, so the two can differ. Give Cursor entries a model and no effort, leaving mode unset as `protocol:agent-cursor.md ## Modes` says, because Cursor launches have no effort setting. Add `template: <name>`, such as `CURSOR_WORKER_HIGH`, to launch a level with its own Launcher template, so a host can configure each level separately; an entry without one uses its Agent Protocol File's `## Launch template` default. Make each Codex entry's template, named or default, set its model and effort, because a Codex launch takes them from the template, as `protocol:agent-codex.md ## Launch template` says.
 
 Use the same shape for optional `setting:main_agent_levels`, which Main Agent launches use as `~/.sdlc/install/workflow.md` describes. It may list only some levels; the rest use `setting:levels`:
 

@@ -16,18 +16,20 @@ Use the Managing Intelligence's recorded skill and ticket, with the settings res
 # Claude Code (agent: claude-code)
 agent-director spawn --template '<template>' --agent claude --cwd '<checkout>' -- --model '<model>' --effort '<effort>' '/<skill> <arguments>'
 # Codex
-agent-director spawn --template '<template>' --agent codex --cwd '<checkout>' -- --model '<model>' -c 'model_reasoning_effort="<effort>"' '$<skill> <arguments>'
+agent-director spawn --template '<template>' --agent codex --cwd '<checkout>'
 # Cursor
 agent-director spawn --template '<template>' --agent cursor --cwd '<checkout>' -- --model '<model>' '/<skill> <arguments>'
 ```
 
 For Cursor, pass the resolved model and, when configured, `--mode '<mode>'` before the prompt, because agent-director accepts model, mode and an initial prompt for interactive Cursor sessions, with no effort flag.
 
-Arguments after `--` replace the template's `agent_args`, so include those too, or the agent loses its sandbox and prompt. Record the returned `instance_id`.
+Arguments after `--` replace the template's whole `agent_args`, so include those too, or the agent loses its sandbox and prompt. Record the returned `instance_id`.
+
+For Codex, pass nothing after `--`, because its template sets its model, effort, sandbox and approval. Read its pane until its input prompt appears, then send `$<skill> <arguments>` with `agent-director send-keys --instance-id '<id>' --allow-pending --text '<prompt>'` before waiting on it, because a fresh Codex row stays `pending` until it gets input.
 
 ## Launching a Child Agent
 
-Resolve the Child Agent's Thinking Level through `setting:levels` alone and use the selected Agent's protocol, template and command above from the Main Agent's own session, so agent-director keeps the parent–child relationship even when the Agents differ. Check `agent-director get --instance-id '<id>'` shows the right `parent_id`.
+Resolve the Child Agent's Thinking Level through `setting:levels` alone and use the selected Agent's protocol, template and launch steps above from the Main Agent's own session, so agent-director keeps the parent–child relationship even when the Agents differ. Check `agent-director get --instance-id '<id>'` shows the right `parent_id`.
 
 ## Reporting to your Main Agent
 
