@@ -6,7 +6,7 @@ Use agent-director, with each launch's template chosen as the Agent Protocol Fil
 
 ## Main Agents and Child Agents
 
-Both run in their own agent-director sessions. The Managing Intelligence launches Main Agents; a Main Agent launches its Child Agents. A Main Agent sends work at launch and follow-ups with `send-keys`. A Child Agent ends its turn with its report or question, or where it saved a long one, and its Main Agent reads it from the pane. In each launch, a Main Agent names a report file outside any repo, so a long report has a home that stays out of commits. Decisions needing the Managing Intelligence go through the Main Agent.
+Both run in their own agent-director sessions. The Managing Intelligence launches Main Agents; a Main Agent launches its Child Agents. A Main Agent sends work at launch and follow-ups with `send-keys`. In a prompt you send with `spawn` or `send-keys`, name a secret without `$` or keep any `$` inside single quotes, and check each such command for `$` before running it, because your shell expands `$NAME` outside single quotes and the value then reaches the prompt, agent-director's stored arguments and the transcript. A Child Agent ends its turn with its report or question, or where it saved a long one, and its Main Agent reads it from the pane. In each launch, a Main Agent names a report file outside any repo, so a long report has a home that stays out of commits. Decisions needing the Managing Intelligence go through the Main Agent.
 
 ## Launching a Main Agent
 
