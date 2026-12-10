@@ -32,7 +32,7 @@ Run only when your Model Doc is `defined`, because review needs a written model.
 
 ## Steps
 
-1. **Review the Formal Model in your Model Doc.** Check that it matches the SR group it models, can expose the ordering bugs it's meant to catch, and keeps modelling assumptions separate from real product limits. Check that each check is gating or during-build as `~/.sdlc/install/workflow.md` defines them, and that each size comes from what the design claims to handle, with its reason recorded, rather than from a time cap. Review by reading it; don't run the checker, because model-writer runs it once your accepted findings are fixed.
+1. **Review the Formal Model in your Model Doc.** Check that it matches the SR group it models, can expose the ordering bugs it's meant to catch, and keeps modelling assumptions separate from real product limits. Check that each check is gating or during-build as `~/.sdlc/install/workflow.md` defines them, and that each size comes from what the design claims to handle, with its reason recorded, rather than from a time cap, and that runs split to fit a cap cover the original run, as that file's Model Check term says. Review by reading it; don't run the checker, because model-writer runs it once your accepted findings are fixed.
 
 ## Child Agents
 
