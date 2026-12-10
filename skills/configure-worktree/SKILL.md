@@ -1,6 +1,6 @@
 ---
 name: configure-worktree
-description: "Create or reuse a branch and worktree for an Idea, Tweak or Bug in every repo it changes, and record them on the Idea's Plan or the Tweak or Bug. Takes an Idea, Epic, Tweak or Bug ID."
+description: "Create or reuse a branch and worktree for an Idea, Tweak or Bug in every repo it changes, and record them on the Idea's Plan or the Epic, Tweak or Bug. Takes an Idea, Epic, Tweak or Bug ID."
 ---
 
 # configure-worktree
@@ -30,7 +30,7 @@ Run only when the Idea and its Plan, or the Tweak or Bug, are `defined` or `acti
 
 ## Steps
 
-1. **Create or reuse the worktrees and record them** on the Idea's Plan or the Tweak or Bug, or record `none` when the work changes no repo, as `~/.sdlc/install/workflow.md`'s Worktrees rule says.
+1. **Create or reuse the worktrees and record them** on the Idea's Plan or the Epic, Tweak or Bug input, or record `none` when the work changes no repo, as `~/.sdlc/install/workflow.md`'s Worktrees rule says.
 
 ## Child Agents
 
@@ -38,7 +38,7 @@ None: you prepare the worktrees yourself.
 
 ## Writes
 
-- **The Idea's Plan, or the Tweak or Bug:** its `## Worktrees` record.
+- **The Idea's Plan, or the Epic, Tweak or Bug input:** its `## Worktrees` record.
 - **Repos:** the ticket's branches and worktrees.
 
 ## Retrospective notes
@@ -50,6 +50,6 @@ While you work, note under `## Retrospective notes` on your ticket, with evidenc
 
 ## Done
 
-Report the ticket's ID and worktree paths, or `none`, and suggest the skill that needs them next: write-epic for a new Plan's first `draft` Epic, develop-epic if it sent you here, build-tweak for a Tweak, or fix-bug for a Bug.
+Report the ticket's ID and worktree paths, or `none`, and suggest the skill that needs them next: write-epic for a new Plan's first `draft` Epic or a `draft` Epic input, develop-epic for another Epic input or if it sent you here, build-tweak for a Tweak, or fix-bug for a Bug.
 
 End with Tool feedback, as `~/.sdlc/install/workflow.md` says.
