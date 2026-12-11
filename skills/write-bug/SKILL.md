@@ -41,7 +41,7 @@ None: you file the Bug yourself.
 
 ## Writes
 
-Each new Bug in the Bugs store, status `draft`, with `## Report` holding whatever `guide:bug-writing-guide.md` says a report contains. Keep the link or path the input came from as a Source Reference, through `protocol:ticket.md`, so define-bug can read the original, unless it carries a proposal.
+Each new Bug in the Bugs store, status `draft`, with `## Report` holding whatever `guide:bug-writing-guide.md` says a report contains. Keep the link or path the input came from as a Source Reference, through `protocol:ticket.md`, so define-bug can read the original.
 
 ## Retrospective notes
 

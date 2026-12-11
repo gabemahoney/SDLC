@@ -26,7 +26,7 @@ A Bug ID.
 
 - **Documentation:** the Project's user and internal docs, such as its README, `docs/`, architecture docs and the PRDs and SRDs behind the feature, for its intended behaviour.
 
-Also read linked Research as needed, and only the code and tests the reported behaviour runs through, because everything you read stays in your context. Read any Source References through the Intakes and Resolvers selection in `~/.sdlc/install/workflow.md`, so validation uses custom mappings when set and shipped Resolvers otherwise.
+Also read linked Research as needed, and only the code and tests the reported behaviour runs through, because everything you read stays in your context. Read any Source References through the Intakes and Resolvers selection in `~/.sdlc/install/workflow.md`, so validation uses custom mappings when set and shipped Resolvers otherwise, but only after recording what steps 1 and 2 found, as its Proposals rule says, because one may hold a proposal.
 
 ## Gate
 
