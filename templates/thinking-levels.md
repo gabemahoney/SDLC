@@ -16,6 +16,7 @@ write-epic: xhigh
 develop-epic: medium
 idea-review: high
 research: high
+rcca: high
 release: medium
 configure-worktree: medium
 teardown-worktree: medium

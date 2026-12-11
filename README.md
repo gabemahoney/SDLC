@@ -49,6 +49,7 @@ Start each skill in a fresh session, passing the ticket ID after intake; fix-bug
 - **Tweak** (a change in one area whose behaviour you've specified): write-idea → build-tweak.
 - **Bug:** write-bug → define-bug → fix-bug.
 - **Research:** research answers a question with a cited Report, revising it until you accept it.
+- **RCCA:** after a significant problem, rcca finds its root cause anywhere in your stack and proposes corrective actions, each with its costs and owner, for you to accept or reject; it implements none.
 
 Before write-idea for new work, follow the [Flows rule](workflow/workflow.md#flows), so its first draft reflects the agreed scope. Approve the Idea before write-prd, and approve the PRD and SRD before planning. Approve a Tweak once and set up its worktrees, yourself or with configure-worktree, before build-tweak, or record `none` under its `## Worktrees` when it changes no repo. Once you approve an SRD with Formal Models, run model-writer on each Model Doc alongside the build, for the model checks that didn't need to pass before coding. Send each violation it reports through write-srd, write-plan and write-epic, and accept the Idea only once every check passes. After implementation and review, test the Idea, Tweak or Bug, write its retrospective and accept it. Then run teardown-worktree, or for a Tweak or Bug merge its branch and remove its worktrees yourself, and run release. Your release guide controls what may ship.
 
