@@ -30,7 +30,7 @@ None: you create or revise an Idea or Tweak.
 
 ## Steps
 
-1. **Take in and classify the work.** Follow the intake's instructions for input it takes; otherwise, work out the Idea or change with the Managing Intelligence. Keep the choices settled under the Flows rule and ask the Managing Intelligence before changing them, because the User owns scope. If a `setting:related_projects` scope file places the work in another Project, file nothing and report that Project.
+1. **Take in and classify the work.** Follow the intake's instructions for input it takes; otherwise, work out the Idea or change with the Managing Intelligence. Check the kind you were given against the Flows rule and keep the other choices settled under it; when the input reads as the other kind or you would change a settled choice, ask the Managing Intelligence before filing, naming the rule, because the User owns scope. If a `setting:related_projects` scope file places the work in another Project, file nothing and report that Project.
 2. **File or revise the Idea or Tweak** as Writes describes.
 3. **Check it** against Idea body or Tweak body, so drift is fixed before approval.
 
