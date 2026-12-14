@@ -32,7 +32,7 @@ None: you create a new ticket.
 ## Steps
 
 1. **Take in the report.** If the input is the kind the intake takes, follow the intake's instructions. Otherwise, work out the report with the Managing Intelligence however you judge best.
-2. **Classify it.** If `~/.sdlc/install/workflow.md`'s Flows rule makes it an Idea or Tweak, file nothing and suggest write-idea. When the docs describe the reported behaviour as intended, report those docs in place of a Bug, because the behaviour is intended.
+2. **Classify it.** If `~/.sdlc/install/workflow.md`'s Flows rule makes it an Idea or Tweak, file nothing and suggest write-idea. When the docs describe the reported behaviour as intended, report those docs in place of a Bug, because the behaviour is intended. If a `setting:related_projects` scope file places it in another Project, file nothing and report that Project.
 3. **File the Bug** as Writes describes, grouping defects as `~/.sdlc/install/workflow.md`'s Bug flow says.
 
 ## Child Agents

@@ -30,7 +30,7 @@ Run only when the Idea and its Plan, or the Tweak or Bug, are `defined` or `acti
 
 ## Steps
 
-1. **Create or reuse the worktrees and record them** on the Idea's Plan or the Epic, Tweak or Bug input, or record `none` when the work changes no repo, as `~/.sdlc/install/workflow.md`'s Worktrees rule says.
+1. **Create or reuse the worktrees and record them** on the Idea's Plan or the Epic, Tweak or Bug input, or record `none` when the work changes no repo, as `~/.sdlc/install/workflow.md`'s Worktrees rule says, scope-file check first.
 
 ## Child Agents
 
@@ -39,6 +39,7 @@ None: you prepare the worktrees yourself.
 ## Writes
 
 - **The Idea's Plan, or the Epic, Tweak or Bug input:** its `## Worktrees` record.
+- **The Idea, Tweak or Bug:** each scope-file check's result under `## Progress`.
 - **Repos:** the ticket's branches and worktrees.
 
 ## Retrospective notes

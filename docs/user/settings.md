@@ -6,7 +6,7 @@ Run project-setup to choose settings, or edit the settings files yourself. Setti
 
 SDLC reads `<Project Folder>/.sdlc/project_settings.md` first, then `~/.sdlc/default_project_settings.md`. The Project Folder is the nearest ancestor of your working directory containing `.sdlc/project_settings.md`. Without one, SDLC uses the folder the Agent started in and reads only home defaults. Project Folders cannot nest.
 
-The first file naming a setting supplies its **whole value**. A Project's `levels`, `main_agent_levels` or `resolvers` block replaces the home block; their entries do not merge. Keep every entry that Project needs when overriding a block. Unmapped resolver kinds still use shipped files.
+The first file naming a setting supplies its **whole value**. A Project's `levels`, `main_agent_levels`, `resolvers` or `related_projects` block replaces the home block; their entries do not merge. Keep every entry that Project needs when overriding a block. Unmapped resolver kinds still use shipped files.
 
 Write one-line settings as `<name>: <value>`, or use a `## <name>` heading for a multi-line value. Store file and folder paths as absolute paths so they work from every checkout.
 
@@ -25,6 +25,7 @@ Write one-line settings as `<name>: <value>`, or use a `## <name>` heading for a
 | `main_agent_levels` | Optional block in the `levels` format for Main Agents, the skills you launch yourself. A level it omits, or all levels when it is unset, uses `levels`. Child Agents always use `levels`. |
 | `ticket_links` | Agreed instructions for Dependencies, Associations or Source References the selected ticket protocol does not cover. Only needed for uncovered link types. |
 | `child_watch_command` | Optional host command followed by Child Agent IDs. It must return when any child's state leaves `pending` or `working`, printing `<id> <state>`, or on a timeout print exactly one `timeout` line, exiting 0 either way. Setup offers it in home defaults; when unset or empty, the launcher protocol supplies status polling. |
+| `related_projects` | Optional Project block of `<Project Folder>: <scope file>` lines naming Projects that own some work. Each scope file says what belongs there and, under `## Before starting`, what to check first. Work it places there is handed over at intake, or reported by define-bug, write-srd and worktree setup. When unset, nothing is checked. |
 
 Setup suggestions are choices to save, not automatic runtime defaults. If a Run needs a setting absent from both files, it stops and points to project-setup. Another ticket system or launcher needs a corresponding protocol with the operations setup checks.
 
