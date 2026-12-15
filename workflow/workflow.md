@@ -128,7 +128,7 @@ The Managing Intelligence merges an accepted Bug or Tweak itself, because a few 
 - If your skill's Gate fails, change nothing and say why.
 - Gates guard a skill's own steps, not the preparation for them. The Managing Intelligence may have approved work done early or in parallel, such as drafting release notes during the last review, as long as each ticket has one writer and nothing irreversible (merge, push, release, deletion) happens before its Gate. The gated skill then re-checks that work.
 - The Managing Intelligence runs no skills itself. It assigns each workflow skill to a Main Agent, which launches the Child Agents its skill names.
-- After a compaction, re-read this workflow and the Protocol Files and Guidance Documents you loaded, because summaries can omit their rules.
+- After a compaction, re-read all of this workflow, as your skill says to read it, and the Protocol Files and Guidance Documents you loaded, because summaries can omit their rules.
 - Report pass, fail or not applicable for every required check and gate in the `SKILL.md` and its Guidance Documents, and name the Guidance Document copies or Default Fallback Files used.
 
 ### Steps sized to the work

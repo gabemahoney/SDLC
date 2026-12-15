@@ -13,7 +13,7 @@ A **Project Template** is a named bundle of setting values and Template Guides i
 
 ## Loading SDLC
 
-Read `~/.sdlc/install/workflow.md` first for shared rules, settings and file locations.
+Read all of `~/.sdlc/install/workflow.md` first for shared rules, settings and file locations, using a file-read tool or shell reads small enough not to be cut, because shells cut long output.
 
 ## Input
 

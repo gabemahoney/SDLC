@@ -11,7 +11,7 @@ You build a Tweak in the worktrees the Managing Intelligence set up, with one co
 
 ## Loading SDLC
 
-Read `~/.sdlc/install/workflow.md` first for shared rules, settings and file locations, and its Tweak flow for your place in it.
+Read all of `~/.sdlc/install/workflow.md` first for shared rules, settings and file locations, using a file-read tool or shell reads small enough not to be cut, because shells cut long output; its Tweak flow gives your place in it.
 
 ## Input
 
