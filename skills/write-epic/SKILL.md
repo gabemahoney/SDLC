@@ -51,7 +51,7 @@ Start each planner fresh for each Task and reuse it for edits to its Subtasks, s
 
 - **`code-writer-planner`:** Launch for each Task needing source code changes. Expect implementation Subtasks grounded in the code and engineering guidance.
 - **`test-writer-planner`:** Launch for each Task needing tests, once any implementation Subtasks it needs are available. Expect `test-writer` Subtasks for the unit and integration coverage `guide:test-guide.md` requires and fixture planning. develop-epic's `test-review` checks test quality independently.
-- **`doc-writer-planner`:** Launch for each Task affecting source, user-facing behaviour, installation, setup or documentation. Expect documentation Subtasks allowed by the doc-writing guide, or a reason none are needed.
+- **`doc-writer-planner`:** Launch for each Task affecting source, user-facing behaviour, installation, setup or documentation. Expect documentation Subtasks allowed by the doc-writing guide, or a reason none are needed. Skip it, recording the skip as `~/.sdlc/install/workflow.md`'s Steps sized to the work says, when another Task's `## Work` already owns all of this Task's docs, because its run would write nothing.
 - **`product-manager`:** Launch after saving the Epic's Tasks and Subtasks. Expect an independent check that the work meets (and does not exceed) the requirements and is in proportion to them, including duplicated tests, with references and suggested fixes.
 
 ## Writes
@@ -80,7 +80,7 @@ End with Tool feedback, as `~/.sdlc/install/workflow.md` says.
 
 - `## Context`: explain why the Task exists and what prerequisite work it assumes, and name what it serves: SRD requirements, Guidance Document rules, or in a Round Feedback Epic a PRD requirement or the teardown-worktree conflict it resolves, because develop-epic builds only work that approved requirements or guidance cover.
 - `## Guide exceptions` (only when one applies): quote the matching entries from the Epic, so planning preserves approved departures from the guides.
-- `## Work`: state the work and affected code folders, following the SRD's decisions.
+- `## Work`: state the work and affected code folders, following the SRD's decisions. When the Task changes existing behaviour, such as timing, defaults or outputs, name the change and tell its planners here to find the tests, docs and code comments that rely on the old behaviour and give each needed update a Subtask, because planners read only their Task and these updates would otherwise surface only at the commit check or a later review.
 - `## Dependencies`: name Tasks that must finish first and explain why.
 - `## Pipeline` (only for a single-executor Task): `single executor` and why, so develop-epic has one `code-writer` do its code, tests and docs and one `code-review` review them.
 
