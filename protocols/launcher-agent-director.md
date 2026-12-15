@@ -53,6 +53,8 @@ agent-director read-pane --instance-id '<id>' --n-lines 80
 
 `waiting` means its turn ended: read the pane for its report or question, and any file or section it names. `check_permission` means it needs a permission decision. `ended` or `missing` means it stopped. After you act on it, wait again while work is outstanding. A Codex Child Agent can stay `working` after a model error, so read its pane when the watcher reports it unchanged for a long time or keeps timing out, or, with fallback checks, once its state hasn't changed for a long time.
 
+The Managing Intelligence watches a Main Agent the same way, because agent-director reports both classes' states alike: pass the Main Agent's id to the host's watcher or the command `setting:child_watch_command` names, or use the fallback checks, then act on each state as above.
+
 ## Resuming a Child Agent
 
 Apply `~/.sdlc/install/workflow.md`'s Context rule for reuse first, because reuse depends on the Child Agent's remaining context. For an eligible `waiting` child, send its next assignment with `agent-director send-keys --instance-id '<id>' --text '<next assignment>'`. For one that has exited, run `agent-director resume --instance-id '<id>'` from your own session, read its pane until its input prompt appears, then send the assignment with `--allow-pending` before waiting on it, because a resumed row can stay `pending` until it gets input.
