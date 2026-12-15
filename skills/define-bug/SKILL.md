@@ -1,6 +1,6 @@
 ---
 name: define-bug
-description: "Check a draft Bug against the docs and reproduce it to confirm it's a real defect, record how to reproduce it, and mark it defined or invalid. Takes a Bug ID."
+description: "Check a draft Bug, or re-check a defined one, against the docs and reproduce it to confirm it's a real defect, record how to reproduce it, and mark it defined or invalid. Takes a Bug ID."
 ---
 
 # define-bug
@@ -32,21 +32,21 @@ Also read linked Research as needed, and only the code and tests the reported be
 
 Run only when all of these are true:
 
-- The Bug is `draft`. If it isn't, stop and report its status.
+- The Bug is `draft`, or `defined` and sent back by the Managing Intelligence for re-validation against current main, because fix-bug hasn't started it and main may have fixed or changed it. Otherwise, stop and report its status.
 - Every ticket the Bug depends on is `done`, so validation uses the completed prerequisites. If any isn't, stop and report the blocking ticket IDs.
 
 ## Steps
 
 1. **Check the expected behaviour.** Compare the report's expected result with what the Project's user and internal docs say the software should do, because behaviour the docs describe as a design choice isn't a Bug. If they show the reported behaviour is intended, mark it `invalid` as step 4 describes, citing the docs. The Managing Intelligence settles expected behaviour the docs leave unclear.
 
-2. **Reproduce the Bug** in the main checkouts, at the boundary where the real interaction happens and in the environment the Bug reports, because an isolated component test or a cleaner environment can miss the reported failure. Put scratch scripts and inputs in `<Project Folder>/.scratch/<Bug ID>/`, so tracked repository files stay unchanged; build output in the checkouts is fine. If reproducing it would need tracked repository files edited, use source evidence instead, citing the code and why it proves the conclusion. Record what ran and what it showed, keeping what you saw separate from what you infer. Size a suspected flaky test by running it the number of times `guide:test-guide.md` sets, or 50 times when it sets none, matching the default test guide, in the Project's configured check environment where `guide:build-commands.md` runs its tests, and record the run count, environment, failure rate and conditions of each failure under `## Reproduction`, so every flake is measured the same way and fix-bug can repeat the measurement. If a `setting:related_projects` scope file places its cause or fix in another Project, record why under `## Reproduction`, leave the Bug `draft` and report that Project in place of steps 3 and 4.
+2. **Reproduce the Bug** in the main checkouts, at the boundary where the real interaction happens and in the environment the Bug reports, because an isolated component test or a cleaner environment can miss the reported failure. Put scratch scripts and inputs in `<Project Folder>/.scratch/<Bug ID>/`, so tracked repository files stay unchanged; build output in the checkouts is fine. If reproducing it would need tracked repository files edited, use source evidence instead, citing the code and why it proves the conclusion. Record what ran and what it showed, keeping what you saw separate from what you infer. Size a suspected flaky test by running it the number of times `guide:test-guide.md` sets, or 50 times when it sets none, matching the default test guide, in the Project's configured check environment where `guide:build-commands.md` runs its tests, and record the run count, environment, failure rate and conditions of each failure under `## Reproduction`, so every flake is measured the same way and fix-bug can repeat the measurement. If a `setting:related_projects` scope file places its cause or fix in another Project, record why under `## Reproduction`, set or leave the Bug `draft` and report that Project in place of steps 3 and 4.
 
 3. **Write up the report** using `guide:bug-writing-guide.md`, from the original report and what you found, so fix-bug has one current account of the defect. Keep its defects grouped as `~/.sdlc/install/workflow.md`'s Bug flow says, and suggest any split to the Managing Intelligence, because you update only this Bug.
 
 4. **Record the outcome** using the Bug sections below.
    - Confirmed by reproduction, source evidence or the Managing Intelligence's decision: set its Thinking Level tag (below), then set it `defined` for fix-bug.
    - The docs, evidence or a Managing Intelligence decision establish that the behaviour is intended or cannot happen: set `invalid`, with the reason.
-   - Inconclusive: leave it `draft`, record what you couldn't establish, and ask the Managing Intelligence for guidance.
+   - Inconclusive: set or leave it `draft`, so fix-bug can't start on it, record what you couldn't establish, and ask the Managing Intelligence for guidance.
 
 ## Child Agents
 
@@ -54,7 +54,7 @@ None: you validate the Bug yourself.
 
 ## Writes
 
-Update the Bug in the Bugs store, setting its status in step 4:
+Update the Bug in the Bugs store, setting its status as the Steps describe:
 
 - `## Report`: the current write-up, holding whatever `guide:bug-writing-guide.md` says a report contains.
 - `## Validation`: evidence, conclusion and anything you couldn't establish.
