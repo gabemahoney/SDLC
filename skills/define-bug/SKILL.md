@@ -37,7 +37,7 @@ Run only when all of these are true:
 
 ## Steps
 
-1. **Check the expected behaviour.** Compare the report's expected result with what the Project's user and internal docs say the software should do, because behaviour the docs describe as a design choice isn't a Bug. If they show the reported behaviour is intended, mark it `invalid` as step 4 describes, citing the docs. The Managing Intelligence settles expected behaviour the docs leave unclear.
+1. **Check the expected behaviour.** Compare the report's expected result with what the Project's user and internal docs say the software should do, because behaviour the docs describe as a design choice isn't a Bug. If they show the reported behaviour is intended, mark it `invalid` as step 4 describes, citing the docs, even against a Managing Intelligence decision, and report that only the User may change it, as a Tweak or Idea. Record under `## Validation` each User direction you find, with its source, and take a conflict with one, or one routing the fix through a PRD, SRD or Formal Model, to the Managing Intelligence for the User, as `~/.sdlc/install/workflow.md`'s Protected rules says; the Managing Intelligence routes the answer through the Flows. The Managing Intelligence settles expected behaviour the docs leave unclear.
 
 2. **Reproduce the Bug** in the main checkouts, at the boundary where the real interaction happens and in the environment the Bug reports, because an isolated component test or a cleaner environment can miss the reported failure. Put scratch scripts and inputs in `<Project Folder>/.scratch/<Bug ID>/`, so tracked repository files stay unchanged; build output in the checkouts is fine. If reproducing it would need tracked repository files edited, use source evidence instead, citing the code and why it proves the conclusion. Record what ran and what it showed, keeping what you saw separate from what you infer. Size a suspected flaky test by running it the number of times `guide:test-guide.md` sets, or 50 times when it sets none, matching the default test guide, in the Project's configured check environment where `guide:build-commands.md` runs its tests, and record the run count, environment, failure rate and conditions of each failure under `## Reproduction`, so every flake is measured the same way and fix-bug can repeat the measurement. If a `setting:related_projects` scope file places its cause or fix in another Project, record why under `## Reproduction`, set or leave the Bug `draft` and report that Project in place of steps 3 and 4.
 
@@ -46,7 +46,7 @@ Run only when all of these are true:
 4. **Record the outcome** using the Bug sections below.
    - Confirmed by reproduction, source evidence or the Managing Intelligence's decision: set its Thinking Level tag (below), then set it `defined` for fix-bug.
    - The docs, evidence or a Managing Intelligence decision establish that the behaviour is intended or cannot happen: set `invalid`, with the reason.
-   - Inconclusive: set or leave it `draft`, so fix-bug can't start on it, record what you couldn't establish, and ask the Managing Intelligence for guidance.
+   - Inconclusive, or waiting on the User as step 1 says: set or leave it `draft`, so fix-bug can't start on it, record what you couldn't establish, and ask the Managing Intelligence for guidance.
 
 ## Child Agents
 

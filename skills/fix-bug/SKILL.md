@@ -37,7 +37,7 @@ Run only when all of these are true:
 
 2. **Set up worktrees** for each repo the fix changes, now or later, as `~/.sdlc/install/workflow.md`'s Worktrees rule says.
 
-3. **Choose the pipeline** from Fix pipelines below and record it with your reason under `## Progress`. If the Bug's record doesn't show how big the fix is, launch the `code-writer` first and ask it where the fix goes, with `file:line` evidence, before it changes anything. When the fix must choose an approach, record it there and check it against the guides before any code, because a rejected design throws the build away; ask the Managing Intelligence first when the guides don't settle it or it changes behaviour others rely on.
+3. **Choose the pipeline** from Fix pipelines below and record it with your reason under `## Progress`. If the Bug's record doesn't show how big the fix is, launch the `code-writer` first and ask it where the fix goes, with `file:line` evidence, before it changes anything. When the fix must choose an approach, record it there before any code, with each protected rule it touches (guide rule, design principle or User direction on the Bug) marked fit or conflict, because a rejected design throws the build away; have `code-review` check the list. Take a conflict to the Managing Intelligence for the User, and ask the Managing Intelligence first when the guides don't settle it or it changes behaviour others rely on.
 
 4. **Write a test that catches the Bug.** Before the fix, have the code-writer in Small, or test-writers in Full, add each failing regression test that Regression evidence below requires and that doesn't exist yet.
 
@@ -83,8 +83,8 @@ End with Tool feedback, as `~/.sdlc/install/workflow.md` says.
 For each finding from code-review, test-review or doc-review:
 
 - **Fix it:** return it to the executor that owns the files, or to your helper, as `~/.sdlc/install/workflow.md`'s Child Agents rule says.
-- **Decline it:** use your judgement to decline findings that are minor or trivial, and record each one with its reason under `## Declined findings` and in the Done report.
-- **Ask the Managing Intelligence:** for expected behaviour, or conflicts with the Bug's report and decisions, because those are theirs to decide.
+- **Decline it:** use your judgement to decline findings that are minor or trivial, and record each one with its reason under `## Declined findings` and in the Done report. Never decline one that the fix departs from a protected rule.
+- **Ask the Managing Intelligence:** for expected behaviour, or conflicts with the Bug's report and decisions, because those are theirs to decide, and for the User's decision on a protected-rule departure you don't fix.
 
 ## Fix pipelines
 
