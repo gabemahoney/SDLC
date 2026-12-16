@@ -1,6 +1,6 @@
 # Guides
 
-Guides tell SDLC how you want work done. Use project-setup to choose or write them, or to apply one approved change to named guides without a full setup. You can keep rules in a guide or point it at an existing document in your repository.
+Guides tell SDLC how you want work done. Use project-setup to choose or write them, or to draft one approved change to named guides without a full setup. You can keep rules in a guide or point it at an existing document in your repository.
 
 ## The seven guides
 
@@ -20,9 +20,13 @@ Check code guides (engineering rules, tests and build commands) into the reposit
 
 SDLC reads a named guide from the main checkout's `.sdlc/`, then parent `.sdlc/` folders, then `~/.sdlc/`. Outside a repository, the walk starts at the current code folder. Work in a worktree still reads guides from the main checkout, so unfinished guide changes do not govern their own review.
 
-Copies **combine cumulatively**; a nearer file does not replace an inherited one. The Managing Intelligence settles conflicts. With no user copy anywhere in the walk, SDLC uses `~/.sdlc/<name>-default-fallback.md`. For example, the fallback for `test-guide.md` is `test-guide-default-fallback.md`. Installed fallback files are replaced on upgrades; put your own rules in the user guide filename.
+Copies **combine cumulatively**; a nearer file does not replace an inherited one. You settle conflicts. With no user copy anywhere in the walk, SDLC uses `~/.sdlc/<name>-default-fallback.md`. For example, the fallback for `test-guide.md` is `test-guide-default-fallback.md`. Installed fallback files are replaced on upgrades; put your own rules in the user guide filename.
 
 Put shared Project guidance in `<Project Folder>/.sdlc/`, code-folder-specific guidance in that folder's `.sdlc/`, and personal defaults in `~/.sdlc/`. Project-wide release and research guidance belongs in the Project Folder's `.sdlc/`, even without a code folder. A shared Research store still uses the requesting Project's research guide.
+
+## Protected rules
+
+Only you change or waive your rules: the files the `protected_rules` setting lists (by default every guide copy and both settings files), documented product design and your recorded directions, such as approved Idea, Tweak or PRD text. Agents never edit a listed file or decline a finding that work breaks one of these rules, however small; they report the change they need, with its text. An AI Managing Intelligence tells you why, then makes the edit in the main checkout once you approve; your host may enforce this with read-only sandboxes and a permission prompt only you answer. A branch that changes a listed file merges only with your recorded OK. Put directions meant for later work into a guide this way, because agents read guides, not every ticket.
 
 ## Example: point to repository guidance
 
