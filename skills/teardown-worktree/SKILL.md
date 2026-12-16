@@ -31,7 +31,7 @@ Run only when all of these are true:
 - The Idea's Plan or the Tweak or Bug has a `## Worktrees` record. Otherwise, stop and tell the Managing Intelligence, because there is nothing recorded to merge. If it says `none`, change nothing and suggest release, because no repo changed.
 - The main checkouts and worktrees still to merge are on their recorded branches with no uncommitted changes, because merging could otherwise mix in or lose someone's work. Otherwise, stop and tell the Managing Intelligence which ones aren't.
 - No agent is still working in its worktrees, because you remove them. Otherwise, stop and tell the Managing Intelligence.
-- In each repo, `git diff --name-only <base>...<branch>` lists no file `setting:protected_rules` names, unless the ticket records the User's OK for it, because only the User changes those (`~/.sdlc/install/workflow.md`'s Protected rules). Otherwise, stop and tell the Managing Intelligence which files changed; once it makes any wanted change itself and merges the base into the branch, keeping the base's copy, the diff clears.
+- In each repo, `git diff --name-only --no-renames <base>...<branch>` lists no file `setting:protected_rules` names, unless the ticket records the User's OK for it, because only the User changes those (`~/.sdlc/install/workflow.md`'s Protected rules). Otherwise, stop and tell the Managing Intelligence which files changed; once it makes any wanted change itself and merges the base into the branch, keeping the base's copy, the diff clears.
 
 ## Steps
 

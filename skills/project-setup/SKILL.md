@@ -51,7 +51,7 @@ None.
 
 ## Writes
 
-Write the files your Run creates; for any other file `setting:protected_rules` lists, report the exact change for the Managing Intelligence to make, as `~/.sdlc/install/workflow.md`'s Protected rules says.
+Write the files your Run creates; for any other file `setting:protected_rules` lists, report the exact change for the Managing Intelligence to make, as `~/.sdlc/install/workflow.md`'s Protected rules says, and stop before any step that depends on it, because the saved configuration is unchanged until then.
 
 - Project settings and agreed default settings, including `setting:ticket_links` when needed.
 - Ideas, Plans and Bugs stores, and Research at `setting:research_location`.
@@ -97,7 +97,7 @@ For `guide:research-guide.md`, offer existing guidance, a guide written with the
 
 ## Project Templates
 
-A template's manifest, `~/.sdlc/templates/<name>/template.md`, writes settings in the `<setting>: <value>` lines and `## <setting>` blocks of `<Project Folder>/.sdlc/project_settings.md`, so you can copy each value into the Project's settings as written. Its `## guides` section lists Template Guides, one `<guide file>: link <path>` or `<guide file>: copy <path>` line each. A relative path is relative to the template folder, so a template can carry its own guide files. A template holds as much or as little as its author wants, and you settle everything it leaves out as you would without one. Leave `setting:child_watch_command`, `setting:related_projects` and `guide:build-commands.md` out of templates, both when applying and when saving, because the first belongs to the host, the second names one Project's neighbours and the third's commands are per code folder.
+A template's manifest, `~/.sdlc/templates/<name>/template.md`, writes settings in the `<setting>: <value>` lines and `## <setting>` blocks of `<Project Folder>/.sdlc/project_settings.md`, so you can copy each value into the Project's settings as written. Its `## guides` section lists Template Guides, one `<guide file>: link <path>` or `<guide file>: copy <path>` line each. A relative path is relative to the template folder, so a template can carry its own guide files. A template holds as much or as little as its author wants, and you settle everything it leaves out as you would without one. Leave `setting:child_watch_command`, `setting:related_projects`, `setting:protected_rules` and `guide:build-commands.md` out of templates, both when applying and when saving, because the first belongs to the host, the second and third name one Project's neighbours or files and the fourth's commands are per code folder.
 
 Apply each Template Guide in the Project Folder's `.sdlc`, because a template can't know a Project's code folders:
 
