@@ -1,6 +1,6 @@
 ---
 name: project-setup
-description: "Set up or repair a Project's settings, ticket stores and Guidance Documents, from a Project Template or an interview, apply one approved guidance change to named files, or save a Project as a Project Template."
+description: "Set up or repair a Project's settings, ticket stores and Guidance Documents, from a Project Template or an interview, apply or draft one approved guidance change to named files, or save a Project as a Project Template."
 ---
 
 # project-setup
@@ -17,7 +17,7 @@ Read all of `~/.sdlc/install/workflow.md` first for shared rules, settings and f
 
 ## Input
 
-The Project Folder resolved by `~/.sdlc/install/workflow.md`, and the Managing Intelligence's request. The request may name a Project Template in plain words, such as "set up ~/projects/foo using the github-intake template"; treat that name as the template's, never the Project's. It may instead ask you to save the Project as a named template; then follow Saving a Project Template instead of the Steps. It may instead ask you to apply one approved guidance change, such as a guide or a repo's `CLAUDE.md` approvals, to named files; then follow Applying a guidance change instead of the Steps. Interview the Managing Intelligence for everything a template leaves out.
+The Project Folder resolved by `~/.sdlc/install/workflow.md`, and the Managing Intelligence's request. The request may name a Project Template in plain words, such as "set up ~/projects/foo using the github-intake template"; treat that name as the template's, never the Project's. It may instead ask you to save the Project as a named template; then follow Saving a Project Template instead of the Steps. It may instead ask you to apply or draft one approved guidance change, such as a guide or a repo's `CLAUDE.md` approvals, to named files; then follow Applying a guidance change instead of the Steps. Interview the Managing Intelligence for everything a template leaves out.
 
 ## Required Reading
 
@@ -51,15 +51,17 @@ None.
 
 ## Writes
 
+Write the files your Run creates; for any other file `setting:protected_rules` lists, report the exact change for the Managing Intelligence to make, as `~/.sdlc/install/workflow.md`'s Protected rules says.
+
 - Project settings and agreed default settings, including `setting:ticket_links` when needed.
 - Ideas, Plans and Bugs stores, and Research at `setting:research_location`.
 - User Guidance Documents at the agreed locations, including Template Guides in the Project Folder's `.sdlc`.
 - A Project Template in `~/.sdlc/templates/<name>/`, only when the request asks you to save one.
-- Only the named files, for a guidance change.
+- Only the named files, or their drafted text, for a guidance change.
 
 ## Done
 
-For a guidance change, report only the named files and what changed in each. Otherwise, report the Project Folder, the Project Template applied or saved, any `thinking_levels` block you removed, any incomplete setup or failed installation checks, and an unset or empty `setting:child_watch_command`. Guidance written in repos needs a commit by the Managing Intelligence, because you make no commits. Next: write-idea or write-bug, or project-setup with the saved template for another Project.
+For a guidance change, report only the named files and what changed, or the drafted text, for each. Otherwise, report the Project Folder, the Project Template applied or saved, any `thinking_levels` block you removed, any incomplete setup or failed installation checks, and an unset or empty `setting:child_watch_command`. Guidance written in repos needs a commit by the Managing Intelligence, because you make no commits. Next: write-idea or write-bug, or project-setup with the saved template for another Project.
 
 End with Tool feedback, as `~/.sdlc/install/workflow.md` says.
 
@@ -77,12 +79,13 @@ Apply and save only settings named in this skill. Remove a `## thinking_levels` 
 - **`setting:research_location`:** offer the existing `setting:research_location`; otherwise recommend a shared location such as `~/research/tickets`, because answers can serve other Projects. A shared choice goes in default settings with the Project override removed; a Project-local choice goes in Project settings. Store folder locations as absolute paths so all working directories resolve them alike.
 - **`setting:child_watch_command`:** offer it when the host ships a command that waits on Child Agents, as a home default in `~/.sdlc/default_project_settings.md`, because it belongs to the host rather than the Project. Check it meets `protocol:launcher.md ## Knowing when a Child Agent's state changes`: it takes Child Agent ids, returns when any leaves `pending` or `working`, and prints `<id> <state>`, or on a timeout prints exactly one `timeout` line, exiting 0 either way. If the host ships no qualifying command, leave it unset and report it in Done, because the Launcher Protocol File's fallback fills context with a model turn on every re-check.
 - **`setting:related_projects`:** offer it in Project settings when another Project owns some of this Project's likely work, and check each scope file exists.
+- **`setting:protected_rules`:** have the User choose the list, offering the default in `~/.sdlc/install/workflow.md`'s Protected rules, and add the target of every guide that points to another file, because the target holds that guide's rules.
 
 ## Guidance
 
 Use existing copies as the starting point. Locate each guide as `~/.sdlc/install/workflow.md` describes. When a guide points to another file, resolve its path relative to the pointer file's folder.
 
-For `guide:engineering-best-practices.md`, `guide:test-guide.md` and `guide:doc-writing-guide.md`, use the template's Template Guide or have the Managing Intelligence choose their own guide or the default. Offer defaults together before individual choices. If inherited user copies prevent a chosen default from applying, they decide whether to keep or remove them. With no user copies, check that the Default Fallback File exists and is readable; use it without writing a user copy. If unavailable, the Managing Intelligence supplies a guide so setup leaves usable guidance. Store a shared user guide in the Project's `.sdlc/`, or a code-folder-specific guide in that folder's `.sdlc/`, as rules or a pointer. Change existing guides only as agreed.
+For `guide:engineering-best-practices.md`, `guide:test-guide.md` and `guide:doc-writing-guide.md`, use the template's Template Guide or have the Managing Intelligence choose their own guide or the default. Offer defaults together before individual choices. If inherited user copies prevent a chosen default from applying, they decide whether to keep or remove them. With no user copies, check that the Default Fallback File exists and is readable; use it without writing a user copy. If unavailable, the Managing Intelligence supplies a guide so setup leaves usable guidance. Store a shared user guide in the Project's `.sdlc/`, or a code-folder-specific guide in that folder's `.sdlc/`, as rules or a pointer. Change existing guides only as the User agreed.
 
 For `guide:build-commands.md`, propose commands from each code folder and have the Managing Intelligence settle them. Use the four required sections in `~/.sdlc/install/workflow.md`'s Build Commands, each with a command or `none` and a reason for every code folder, and a blocking wait and non-blocking status check for any Build Command, `## Model check` included, that runs outside the session, so every required check is accounted for. Offer optional `guide:build-commands.md ## Fast checks`, so commit checks run the Project's own targeted tests and quick guards. Agree a shared or per-folder copy; shared sections identify each folder's commands. Offer optional `guide:build-commands.md ## Model check` with the modelling language, checker command, parse-only command, gating time cap and any longer during-build cap, within the Model Check term's limits, and arrange installation of its checker on the host. Tell the Managing Intelligence that model-writer and model-review take modelling practices from `guide:test-guide.md`, so a Project with its own test guide copies in any of the default's practices it wants. Preserve other Project sections with instructions for their use.
 
@@ -105,7 +108,7 @@ When the Project already has that guide, show both and have the Managing Intelli
 
 ## Applying a guidance change
 
-Make the approved change in the named files, starting from their current text, and leave settings, stores, other guidance and the installation as they are, because the approval covers only that change and a full setup runs its own checks. Ask the Managing Intelligence before any wording or file the approval doesn't cover.
+Make the approved change from the named files' current text, drafting it for listed files as Writes says, and leave settings, stores, other guidance and the installation as they are, because the approval covers only that change and a full setup runs its own checks. Ask the Managing Intelligence before any wording or file the approval doesn't cover.
 
 ## Saving a Project Template
 
