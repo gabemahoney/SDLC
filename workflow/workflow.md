@@ -44,7 +44,7 @@
 - **Protocol Files:** the SDLC Ticket System, Launcher and Agent Protocol Files, each holding everything specific to one ticket system, Launcher or Agent. `protocol:ticket.md` means the Ticket System Protocol File selected by `setting:ticket_system`.
 - **Dependency:** a link meaning one ticket can't start until another is `done`, such as between Epics or between Tasks.
 - **Association:** a link between related tickets where neither waits on the other, such as a Plan and its Idea, or an SRD and a Research ticket it cites.
-- **Source Reference:** a link to a ticket's origin outside the ticket system, such as a GitHub issue or file. write-prd and define-bug use it to establish requirements. Downstream skills use the requirements on the tickets so external changes cannot silently change their scope.
+- **Source Reference:** a link to a ticket's origin outside the ticket system, such as a GitHub issue or file, or a chat message quoted as Intakes and Resolvers says. write-prd and define-bug use it to establish requirements. Downstream skills use the requirements on the tickets so external changes cannot silently change their scope.
 - **Resolver:** the instructions for reading one kind of Source Reference, selected by its kind, with optional overrides in `setting:resolvers` (a GitHub URL uses `github`, a file path uses `file`).
 - **Intake:** the file of instructions for taking in new Ideas, Tweaks or Bugs, whose path `setting:new_idea_intake` or `setting:new_bug_intake` holds. write-idea and write-bug also always accept plain text describing the work or defect.
 - **Run:** one execution of a skill, from its first steps to its report.
@@ -177,6 +177,8 @@ support: /home/you/.sdlc/resolvers/support.md
 ```
 
 Use the mapped file when the kind has an entry; otherwise use `~/.sdlc/install/resolvers/<kind>.md`, including when `setting:resolvers` is unset, so existing Projects can read shipped source kinds without new settings. Stop if neither a mapping nor a shipped Resolver exists, because the source has no reading instructions. Check the selected file and its prerequisites before using it, because access depends on the source.
+
+A chat message, such as on Slack, needs no Resolver: the Managing Intelligence gives write-idea or write-bug its words verbatim, and they record them quoted exactly as its Source Reference, with its channel and timestamp or link, leaving out any proposal as Proposals says. Later skills read those words from the ticket, because Agents can't read chat and a paraphrase drifts from what the User said.
 
 ### Proposals
 
