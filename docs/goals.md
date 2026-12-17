@@ -55,7 +55,7 @@ Write and review every SDLC change with the shipped `skills/skill-writing/SKILL.
 
 - Fix accepted findings, record why you decline minor ones, and refer product decisions or requirements conflicts to the Managing Intelligence with a recommendation, so decision authority stays clear.
 - After every edit, have a fresh reviewer read all of SDLC (every file it ships) and walk every flow in workflow.md end to end for logic gaps, contradictions and ambiguous wording, because an edit right on its own lines can still break another file.
-- Before reporting, check the Template below, its unused sections and any Child Agent contract, and that the adversarial review ran and its findings were judged.
+- Before reporting, check the Template below, its unused sections and any Child Agent contract, and that the fresh full-SDLC review above ran and its findings were judged.
 
 ### Template
 

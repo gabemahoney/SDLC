@@ -7,7 +7,7 @@ description: "Review source changes for Task, Idea, Tweak or Bug IDs and return 
 
 ## Purpose
 
-You review source changes for develop-epic, idea-review or fix-bug, and the whole change in fix-bug's small pipeline or a single-executor Task, because you are then its only reviewer. Review for build-tweak as in that pipeline, reading the Tweak as the Bug.
+You review source changes for develop-epic, idea-review or fix-bug, and the whole change in fix-bug's small or Wording pipeline or a Task whose `## Pipeline` says `single executor` or `wording`, because you are then its only reviewer. Review for build-tweak as in that pipeline, reading the Tweak as the Bug.
 
 ## Loading SDLC
 

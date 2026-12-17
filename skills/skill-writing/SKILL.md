@@ -28,15 +28,15 @@ You use these rules to write or review text a Project ships for Agents to follow
 
 ## Review with judgement
 
-- Review against the brief, approved intent, the Project's guides and the actual files, because a document or finding alone can misrepresent the work.
+- Review against the assignment, approved intent, the Project's guides and the actual files, because a document or finding alone can misrepresent the work.
 - Read the changed text with every file that states, relies on or hands off to its rules, walking each flow it takes part in end to end, because a change right on its own lines can still break another file.
-- Classify findings as blocker (wrong: contradicts another rule, breaks a flow, or loses a needed rule), suggestion (fragile, ambiguous or confusing) or nit (style), so the writer can weigh consequences.
+- Classify findings as blocker (wrong: contradicts another rule, breaks a flow, or loses a needed rule), suggestion (fragile, ambiguous or confusing) or nit (style), so whoever acts on them can weigh consequences.
 - Read the revision cold and compare it with the previous version, so useful meaning survives.
 - Stop at trivial findings or cuts that would lose information, because reviews can always produce another wording change.
 
 ## Checklist
 
-Check each section above and these after each review round and before reporting, so review covers the rules without a second copy:
+Check these before you hand back your writing or your review, and after each review round you run, so review covers the rules without a second copy. As a reviewer, report cuts and word counts as findings rather than making them.
 
 - [ ] Keep what matters: preservation, scope and current requirements.
 - [ ] Write plainly: meaning, reasons and terminology.
