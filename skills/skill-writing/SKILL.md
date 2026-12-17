@@ -1,0 +1,45 @@
+---
+name: skill-writing
+description: "Use when writing, revising or reviewing plain-English text an Agent follows, such as a skill, prompt or agent guide: a Project's Wording work."
+---
+
+# skill-writing
+
+You use these rules to write or review text an Agent follows, such as a Project's skills, prompts and agent guides, in place of engineering and test guidance, because tests can't show that such text is clear or consistent. In SDLC this is Wording work, as `~/.sdlc/install/workflow.md` defines it.
+
+## Keep what matters
+
+- Start from the current text, the instructions it absorbs, the approved decisions and the Project's goals, because older drafts may describe a superseded design.
+- Keep proven workflow, ownership, outcomes and guards against likely harm, because capable Agents need consequential rules rather than craft tutorials, rare edge cases or routine recovery instructions.
+- State current requirements and only the limits the User set; leave counts, sizes and thresholds to the Agent's judgement, because an invented limit becomes a hard rule.
+
+## Write plainly
+
+- Use short, complete sentences, clear subjects and concrete verbs; rewrite unclear paragraphs around their purpose, because brevity must preserve meaning.
+- Give each rule its reason in the same sentence, so the reader can apply it with judgement.
+- Address the reader as "you", use the Project's defined terms consistently and define novel terms before use, so responsibilities and concepts stay clear.
+
+## Give each rule one home
+
+- Put each rule in the one file that owns it and point to it from the others, because repeated rules drift.
+- After a wording change, search its key terms in the other files that state, rely on or hand off to the same rule, and fix any that now disagree, so the text stays logically consistent.
+- Make writers and readers of a handoff agree, and derive checks from stated requirements, so handoffs add no hidden obligations.
+- Name what the reader must read with its purpose, and separate reading needed only in some cases, so each reader loads what it needs.
+
+## Review with judgement
+
+- Review against the brief, approved intent, the Project's guides and the actual files, because a document or finding alone can misrepresent the work.
+- Read the changed text with every file that states, relies on or hands off to its rules, walking each flow it takes part in end to end, because a change right on its own lines can still break another file.
+- Classify findings as blocker (wrong: contradicts another rule, breaks a flow, or loses a needed rule), suggestion (fragile, ambiguous or confusing) or nit (style), so the writer can weigh consequences.
+- Read the revision cold and compare it with the previous version, so useful meaning survives.
+- Stop at trivial findings or cuts that would lose information, because reviews can always produce another wording change.
+
+## Checklist
+
+Check each section above and these before reporting, so review covers the rules without a second copy:
+
+- [ ] Keep what matters: preservation, scope and current requirements.
+- [ ] Write plainly: meaning, reasons and terminology.
+- [ ] Give each rule one home: ownership, consistency with other files, handoffs and reading.
+- [ ] Review with judgement: evidence, flows walked, severity, revision and stopping.
+- [ ] Succinctness: in a separate pass, cut every sentence that repeats another or carries no rule or reason, and report word counts before and after with a reason for any growth, because text grows with every revision.

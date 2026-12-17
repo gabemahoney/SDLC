@@ -33,6 +33,7 @@ code-review: high
 test-review: high
 doc-review: high
 product-manager: high
+skill-writing: high
 ```
 
 ## Agents, models and effort

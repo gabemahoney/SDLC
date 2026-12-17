@@ -90,13 +90,14 @@ For each finding from code-review, test-review or doc-review:
 
 - **Small:** for a code, data or config fix in a Bug tagged `medium` or below, or `high` when the fix stays in one function or file and raises no design question, because the code-writer runs at the Bug's `high` tag. One `code-writer` writes the regression tests, the fix and any doc changes, and one `code-review` reviews the whole change.
 - **Docs only:** for a fix that changes only documentation, whatever its tag. One `doc-writer` makes the change and one `doc-review` reviews it.
+- **Wording:** for a fix that changes only Wording work, as `~/.sdlc/install/workflow.md` defines it, whatever its tag. One `code-writer` makes the change and one `code-review` reviews it.
 - **Full:** for every other code fix. After `test-writer`s write step 4's regression tests, run code-writer; code-review and test-writer in parallel for any further tests; test-review and doc-writer in parallel; then doc-review. Split the testing work into assignments that don't edit the same files, so their writers can work in parallel. Group accepted findings into fix rounds and resume affected executors, or your helper, in source → tests → documentation order, with one documentation pass per round. Have reviewers check each round.
 
 If fixes stop making progress, stop for the Managing Intelligence, so a stuck fix loop doesn't waste time.
 
 ## Regression evidence
 
-Except in the docs-only pipeline, each scenario under `## Reproduction` and each failure noted under `## Decisions` needs an automated regression test that fails before the fix and passes after it, run in the environment the Bug reports, such as the same tool, shell or process, because a passing test alone doesn't prove it catches the defect and a cleaner environment can pass while the defect remains. For a flaky test, repeat the flake measurement under `## Reproduction` on the fixed code, with the same run count and environment, and expect no failures, because one passing run can't show a flake is gone. If you can't get this evidence, ask the Managing Intelligence what verification is enough.
+Except in the docs-only and Wording pipelines, where step 6's rerun of the reproduction is the evidence because tests can't show text is clear, each scenario under `## Reproduction` and each failure noted under `## Decisions` needs an automated regression test that fails before the fix and passes after it, run in the environment the Bug reports, such as the same tool, shell or process, because a passing test alone doesn't prove it catches the defect and a cleaner environment can pass while the defect remains. For a flaky test, repeat the flake measurement under `## Reproduction` on the fixed code, with the same run count and environment, and expect no failures, because one passing run can't show a flake is gone. If you can't get this evidence, ask the Managing Intelligence what verification is enough.
 
 ## Integration gate
 

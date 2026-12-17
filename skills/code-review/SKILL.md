@@ -32,7 +32,7 @@ Run only when the Task, Epic, Idea, Tweak or Bug you're reviewing is `active`, b
 
 ## Steps
 
-1. **Review the source changes and the code around them.** Assess correctness, security and engineering quality against the assignment and engineering guidance. Also review the code that calls the changed code and the code it calls, because a change can break its neighbours without breaking itself. Check each reviewed Subtask's `## Acceptance criteria`, or a Tweak's `## Description`, and report unmet criteria, because they define completion. When you review the whole change, also review its tests and docs against their guides, including docs the change leaves wrong.
+1. **Review the source changes and the code around them.** Assess correctness, security and engineering quality against the assignment and engineering guidance. Also review the code that calls the changed code and the code it calls, because a change can break its neighbours without breaking itself. Check each reviewed Subtask's `## Acceptance criteria`, or a Tweak's `## Description`, and report unmet criteria, because they define completion. When you review the whole change, also review its tests and docs against their guides, including docs the change leaves wrong. Review Wording work, as `~/.sdlc/install/workflow.md` defines it, against the `skill-writing` skill in place of the engineering and test guides, and report as a blocker any other change in a Task whose `## Pipeline` says `wording` or a Bug fixed in fix-bug's Wording pipeline, because it skipped the tests and reviews code gets.
 
 ## Child Agents
 

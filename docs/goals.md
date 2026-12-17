@@ -31,3 +31,97 @@ Read this before changing any skill. Today's SDLC is effective and its skills ar
 The b.v38 PRD Docs are background only; use the Acceptance baseline for checks.
 
 Read the existing skill and any legacy agent instructions it absorbs from the main checkout. Apply these goals, so the revision preserves useful guidance and follows the current design.
+
+Write and review every SDLC change with the shipped `skills/skill-writing/SKILL.md`, adding these SDLC-only rules, which `install.sh` doesn't ship because they fit no other Project.
+
+### One home
+
+- Put skill-specific gates and transitions in the skill, shared workflow in workflow.md, craft in Guidance Documents and Default Fallback Files, and configuration logic in templates or Protocol Files, because repeated rules drift.
+- Keep shipped skills to rules that fit any Project, and put Project- or product-specific rules in that Project's Guidance Documents, settings or templates, because every Project shares them.
+
+### References and reading
+
+- Use `setting:<name>`, `guide:<file>` and `protocol:<file>`, with ` ## <Section>` inside the same backticks when needed, or full paths for fixed files, as workflow.md's References says, so references resolve consistently.
+- Identify selected files by their setting or resolved protocol reference, and read Guidance Documents from the main checkout, so a Run uses the intended configuration and guidance.
+
+### Handoffs and delegation
+
+- Use ticket IDs as inputs and keep findings, decisions, progress and handoffs on the affected tickets, so later Agents have one durable record.
+- Delegate for independence, scale or parallel work, with the Child Agents contract below, so each launch has a purpose and lifecycle.
+- Give parallel writers distinct files and return revisions to the original planner, so work avoids conflicts and keeps its planning context.
+- Make Main Agents own combined checks and executors own targeted checks, so validation has an owner at each level.
+
+### Review
+
+- Fix accepted findings, record why you decline minor ones, and refer product decisions or requirements conflicts to the Managing Intelligence with a recommendation, so decision authority stays clear.
+- After every edit, have a fresh reviewer read all of SDLC (every file it ships) and walk every flow in workflow.md end to end for logic gaps, contradictions and ambiguous wording, because an edit right on its own lines can still break another file.
+- Before reporting, check the Template below, its unused sections and any Child Agent contract, and that the adversarial review ran and its findings were judged.
+
+### Template
+
+Use this shape for workflow skills, keeping core sections in order and writing "None: <why>" for unused sections, so readers can find each contract. Add sections for ticket bodies, review judgement or integration gates where needed, so skill-specific contracts have a home.
+
+```markdown
+---
+name: <skill>
+description: "<What you do and the input you take.>"
+---
+
+# <skill>
+
+## Purpose
+
+You <deliver this outcome at this point in the workflow>.
+
+## Loading SDLC
+
+Read all of `~/.sdlc/install/workflow.md` first for shared rules, settings and file locations, using a file-read tool or shell reads small enough not to be cut, because shells cut long output.
+
+## Input
+
+<Ticket IDs, or creation input for a setup or intake skill.>
+
+## Required Reading
+
+- **<Name>:** <reference>, for <purpose>.
+
+<One closing line for reading needed as the work requires.>
+
+## Gate
+
+Run only when <input ticket and necessary prerequisite states>, because <reason>.
+Otherwise, <response to failure>.
+
+## Steps
+
+1. **<Outcome>.** <Work and reason.>
+
+## Child Agents
+
+- **`<skill>`:** <Launch timing and expected result. Fresh or reused, scope and reason.>
+
+## Writes
+
+- **<Ticket or file>:** <Store or path, contents, owned status changes, decision owner and reason. Define ticket bodies in their writing skills.>
+
+## Done
+
+Report <ticket IDs and unresolved work with reasons>.
+Suggest <next step>.
+End with Tool feedback, as `~/.sdlc/install/workflow.md` says.
+```
+
+For a Child Agent, open Required Reading with these sources, so it knows its assignment and reporting relationship:
+
+```markdown
+- **Launcher:** `protocol:launcher.md`, for how you work as a Child Agent and report to your Main Agent.
+- **Protocols:** `protocol:ticket.md` and your supplied Agent Protocol File, for ticket operations and Agent rules.
+- **Your <assigned ticket>:** it holds everything you need to do.
+```
+
+Use its assigned ticket's allowed states in Gate and this Done form, so the Main Agent receives the handoff:
+
+```markdown
+Report the ticket IDs, unresolved work with reasons, any questions and the next step to your Main Agent as `protocol:launcher.md` describes.
+End with Tool feedback, as `~/.sdlc/install/workflow.md` says.
+```
