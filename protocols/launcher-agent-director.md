@@ -8,7 +8,7 @@ If your shell can't run agent-director, such as under a sandbox that denies its 
 
 ## Main Agents and Child Agents
 
-Both run in their own agent-director sessions. The Managing Intelligence launches Main Agents; a Main Agent launches its Child Agents. A Main Agent sends work at launch and follow-ups with `send-keys`. In a prompt you send, name a secret without `$` or keep any `$` inside single quotes, and check each such command for `$` before running it, because your shell expands `$NAME` outside single quotes and the value then reaches the prompt, agent-director's records and the transcript. A Child Agent ends its turn with its report or question, or where it saved a long one, and its Main Agent reads it from the pane. In each launch, a Main Agent names a report file outside any repo, so a long report has a home that stays out of commits. Decisions needing the Managing Intelligence go through the Main Agent.
+Both run in their own agent-director sessions. The Managing Intelligence launches Main Agents; a Main Agent launches its Child Agents. A Main Agent sends work at launch and follow-ups with `send-keys`. In a prompt you send, name a secret without `$` or keep any `$` inside single quotes, and check each such command for `$` before running it, because your shell expands `$NAME` outside single quotes and the value then reaches the prompt, agent-director's records and the transcript. A Child Agent ends its turn with its report or question, or where it saved a long one, and its Main Agent reads the report file it was given at launch, or the pane for a short report. Decisions needing the Managing Intelligence go through the Main Agent.
 
 ## Launching a Main Agent
 
@@ -28,9 +28,11 @@ Then send the skill prompt with `agent-director send-keys --instance-id '<id>' -
 
 Resolve the Child Agent's Thinking Level through `setting:levels` alone and use the selected Agent's protocol, template and launch steps above from the Main Agent's own session, so agent-director keeps the parent–child relationship even when the Agents differ. Check `agent-director get --instance-id '<id>'` shows the right `parent_id`.
 
+For any Child Agent whose report may run long, such as a reviewer or a researcher, name a report file in the prompt after the skill's arguments, because a pane keeps only about its last screen and a long report read from it comes back cut off. Give it as a literal absolute path, with no variable such as `$TMPDIR`, so the child needn't resolve one: either in the ticket's `artifacts/` folder, named as `protocol:ticket.md` says for attaching a file, or in a scratch folder of your own outside any repo that the child can write, so the report stays out of code commits. Give each report a new name, such as one with its round, so you never read an old report as a new one.
+
 ## Reporting to your Main Agent
 
-End your turn with your report or question as the final message, so your Main Agent can read it. If it is longer than a short message, write all of it, Tool feedback included, to the file your Main Agent named, or to a ticket section where your skill already records that content, and make the final message its location and a one-line summary, because a pane may keep only its last screen. Any Child Agent may write that file, whatever its skill's Writes allow, because writing it is reporting.
+End your turn with your report or question as the final message, so your Main Agent can read it. If your Main Agent named a report file, or your report is longer than a short message, write all of it, Tool feedback included, to that file at the path given, or to a ticket section where your skill already records that content, and make the final message its location and a one-line summary, because a pane may keep only its last screen. If a long report has neither home, ask your Main Agent for a path rather than guessing one. Any Child Agent may write that file, whatever its skill's Writes allow, because writing it is reporting.
 
 ## Knowing when a Child Agent's state changes
 
@@ -48,7 +50,7 @@ On any other state, read that Child Agent's pane:
 agent-director read-pane --instance-id '<id>' --n-lines 80
 ```
 
-`waiting` means its turn ended: read the pane for its report or question, and any file or section it names. `check_permission` means it needs a permission decision. `ended` or `missing` means it stopped. After you act on it, wait again while work is outstanding. A Codex Child Agent can stay `working` after a model error, so read its pane when the watcher reports it unchanged for a long time or keeps timing out, or, with fallback checks, once its state hasn't changed for a long time.
+`waiting` means its turn ended: read the report file you named, or any file or section the pane names, rather than taking a long report from the pane; read the pane for a short report or a question. `check_permission` means it needs a permission decision. `ended` or `missing` means it stopped. After you act on it, wait again while work is outstanding. A Codex Child Agent can stay `working` after a model error, so read its pane when the watcher reports it unchanged for a long time or keeps timing out, or, with fallback checks, once its state hasn't changed for a long time.
 
 The Managing Intelligence watches a Main Agent the same way, because agent-director reports both classes' states alike: pass the Main Agent's id to the host's watcher or the command `setting:child_watch_command` names, or use the fallback checks, then act on each state as above.
 
