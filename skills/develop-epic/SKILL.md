@@ -100,7 +100,7 @@ For each finding from code-review, test-review, doc-review or product-manager:
 
 ## Task pipeline
 
-Run code-writer; code-review and test-writer in parallel; test-review and doc-writer in parallel; then doc-review, followed by product-manager so it sees the combined result. A Task whose `## Pipeline` says `single executor` or `wording` runs one code-writer, then one code-review; if its real diff, or a test its code-writer reports or the commit check shows must change or be added, shows the shape fits or doesn't, change `## Pipeline`, giving the reason (a `wording` Task whose only other change updates the tests that read its text becomes `single executor`, whatever its size), and reassign its unfinished Subtasks to match before relaunching executors. Run checks before each review as the Checks rule says.
+Run code-writer; code-review and test-writer in parallel; test-review and doc-writer in parallel; then doc-review, followed by product-manager so it sees the combined result. A Task whose `## Pipeline` says `single executor` or `wording` runs one code-writer, then one code-review; if its real diff, or a test its code-writer reports or the commit check shows must change or be added, shows the shape fits or doesn't, change `## Pipeline`, giving the reason (a `wording` Task whose only other change is tests that read its text, that a Guidance Document rule requires, or that code loading the text relies on becomes `single executor`, whatever its size), and reassign its unfinished Subtasks to match before relaunching executors. Run checks before each review as the Checks rule says.
 
 Keep testing Subtasks from editing the same file so their writers can work in parallel. Tests that share a helper the Task changes go in one Subtask.
 
