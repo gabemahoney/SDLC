@@ -24,7 +24,7 @@ Assigned Subtask IDs, or Bug or Tweak IDs.
 - **Launcher:** `protocol:launcher.md`, for how you work as a Child Agent and report to your Main Agent.
 - **Protocols:** Read `protocol:ticket.md` and your supplied Agent Protocol File for ticket operations and Agent rules.
 - **Your Subtask, Bug or Tweak:** it holds everything you need to do.
-- **Guidance:** Read `guide:engineering-best-practices.md` and `guide:build-commands.md` for implementation standards and checks, and, when you also write tests or docs, `guide:test-guide.md` and `guide:doc-writing-guide.md`. For Wording work, follow the `skill-writing` skill as `~/.sdlc/install/workflow.md`'s Wording work says, writing tests for it only where some tests read it, except that in a `wording` Task or fix-bug's Wording pipeline you report any test that must change to your Main Agent, because neither plans test work.
+- **Guidance:** Read `guide:engineering-best-practices.md` and `guide:build-commands.md` for implementation standards and checks, and, when you also write tests or docs, `guide:test-guide.md` and `guide:doc-writing-guide.md`. For Wording work, follow the `skill-writing` skill as `~/.sdlc/install/workflow.md`'s Wording work says, updating only the tests that read it, because tests can't show wording is clear, except that in a `wording` Task or fix-bug's Wording pipeline you report any test that must change to your Main Agent, because neither plans test work.
 
 Also read the Project's code, tests and any linked Research tickets as the work needs.
 

@@ -32,7 +32,7 @@ The b.v38 PRD Docs are background only; use the Acceptance baseline for checks.
 
 Read the existing skill and any legacy agent instructions it absorbs from the main checkout. Apply these goals, so the revision preserves useful guidance and follows the current design.
 
-Write and review every SDLC change with the shipped `skills/skill-writing/SKILL.md`, adding these SDLC-only rules, which `install.sh` doesn't ship because they fit no other Project.
+Write and review every change to SDLC's instruction text with the shipped `skills/skill-writing/SKILL.md`, adding these SDLC-only rules, which `install.sh` doesn't ship because they fit no other Project.
 
 ### One home
 
@@ -54,7 +54,7 @@ Write and review every SDLC change with the shipped `skills/skill-writing/SKILL.
 ### Review
 
 - Fix accepted findings, record why you decline minor ones, and refer product decisions or requirements conflicts to the Managing Intelligence with a recommendation, so decision authority stays clear.
-- After every edit, have a fresh reviewer read all of SDLC (every file it ships) and walk every flow in workflow.md end to end for logic gaps, contradictions and ambiguous wording, because an edit right on its own lines can still break another file.
+- After every edit, have a fresh reviewer read all of SDLC (every file in the repo) and walk every flow in workflow.md end to end for logic gaps, contradictions and ambiguous wording, because an edit right on its own lines can still break another file.
 - Before reporting, check the Template below, its unused sections and any Child Agent contract, and that the fresh full-SDLC review above ran and its findings were judged.
 
 ### Template

@@ -101,7 +101,7 @@ Follow the Guidance Documents when writing each Task and Subtask.
 A Task's tag sets how hard its `code-writer`, `test-writer` and `doc-writer` think, so match it to how hard the engineering or wording problem in that Task is and how bad a mistake would be:
 - `low`: trivial, mechanical changes such as typo fixes or config values, where a mistake is obvious and easy to fix.
 - `medium`: routine work that follows an established pattern, such as adding a field or a small, well-understood change.
-- `high`: work that needs real design judgement, touches several modules, or changes behaviour other code, or instructions other files hand off to, rely on.
+- `high`: work that needs real design judgement, touches several modules, or changes behaviour other code relies on or instructions other files rely on or hand off to.
 - `xhigh`: work where a mistake is serious or hard to spot, such as concurrency, security, data migrations or an interface between components.
 - `max`: the hardest, highest-risk Tasks only, because it is the slowest.
 
