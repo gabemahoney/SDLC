@@ -1,6 +1,6 @@
 # Intakes and resolvers
 
-An **intake** tells write-idea or write-bug how to turn your input into a ticket. A **resolver** tells write-prd or define-bug how to read the ticket's original source, called a Source Reference. Both intake skills also accept plain text describing the work or defect, unless you set `intake_required: yes`; then a new ticket needs input the intake takes, so with the GitHub intake you open an issue first. A fix, design or implementation you suggest stays off the ticket unless you state it as a requirement, so it doesn't steer planners or fixers; the Managing Intelligence keeps it, and write-srd, fix-bug, build-tweak and research compare their own design with it before any adopts it. Outcomes and constraints you set, and your answers to the skills' questions, go on the ticket.
+An **intake** tells write-idea or write-bug how to turn your input into a ticket. A **resolver** tells write-prd or define-bug how to read the ticket's original source, called a Source Reference. Both intake skills also accept plain text describing the work or defect, unless you set `intake_required: yes`; then a new ticket needs input the intake takes, so with the GitHub intake you open an issue first. A fix, design or implementation you suggest, even in answer to a skill's question, stays off the ticket unless you state it as a requirement, so it doesn't steer planners or fixers; the Managing Intelligence keeps it, and write-prd, write-srd, fix-bug, build-tweak and research compare their own work with it before any adopts it. Outcomes and constraints you set, a Tweak's behaviour you confirm as required, and your decisions in answer to the skills' questions go on the ticket.
 
 ## Choose files
 
@@ -23,7 +23,7 @@ new_idea_intake: /home/you/.sdlc/install/resolvers/github.md
 new_bug_intake: /home/you/.sdlc/install/resolvers/github.md
 ```
 
-Run project-setup to check the files and prerequisites, then give write-idea or write-bug an issue URL. The intake records the issue's facts and URL on the ticket, leaving out any fix or design it proposes. write-prd, or define-bug once it has recorded its own findings, later reads it through the `github` resolver; downstream skills use the ticket's established requirements.
+Run project-setup to check the files and prerequisites, then give write-idea or write-bug an issue URL. The intake records the issue's facts and URL on the ticket, leaving out any fix or design it proposes. write-prd or define-bug, once it has recorded its own draft or findings, later reads it through the `github` resolver; downstream skills use the ticket's established requirements.
 
 ## Write your own
 

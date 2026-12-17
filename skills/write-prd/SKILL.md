@@ -33,7 +33,7 @@ A revision that adds scope the Idea doesn't describe stops and returns to the Ma
 
 ## Steps
 
-1. **Gather requirements** from the Idea, Source References, existing Docs and recorded change requests, letting the Idea's approved text win where a Source Reference conflicts, as `~/.sdlc/install/workflow.md`'s Source Reference term says. Leave any proposal from these or the interview out of the PRD and `srd-leads.md`, as its Proposals rule says, because write-srd compares its own design with it.
+1. **Gather requirements** from the Idea, existing Docs and recorded change requests. Leave any proposal from these, the interview or Source References out of the PRD and `srd-leads.md`, as `~/.sdlc/install/workflow.md`'s Proposals rule says, because you compare your draft with it in step 5 and write-srd compares its design.
 
 2. **Interview the Managing Intelligence.** Settle the problem, outcomes, acceptance criteria, boundaries, edge cases, errors, UI/UX, performance, security and dependencies as the Idea needs. Establish users, operators and deployment constraints that affect the product. Follow dependent decisions only where they change product behaviour. Look up facts; ask the Managing Intelligence for decisions. Finish when they confirm the shared understanding; decisions they leave unresolved become Open Questions.
 
@@ -44,7 +44,7 @@ A revision that adds scope the Idea doesn't describe stops and returns to the Ma
    - State what people need from the product; software design belongs in the SRD.
    - Include a boundary from a dropped idea only if the Managing Intelligence wants it stated.
 
-5. **Save the PRD** as described under Writes.
+5. **Save the PRD** as described under Writes. Then read the Source References, letting the Idea's approved text win where one conflicts, as `~/.sdlc/install/workflow.md`'s Source Reference term says, and take any proposal, as its Proposals rule says. Record how a proposal's behaviour compares with yours under the PRD's `## Progress`, leaving out its design, because write-srd reads the PRD before taking it. Fold any change in through steps 3 and 4, then save again.
 
 6. **Review the PRD with `req-review`.** Take every conflict with `guide:engineering-best-practices.md`, `guide:doc-writing-guide.md` or `guide:test-guide.md` to the Managing Intelligence as a major finding for the User, because only the User may settle it. Judge other findings: fix them, decline minor findings that break no respected rule with reasons, or take product questions to the Managing Intelligence. Record each design lead you accept as one line on what's open in `srd-leads.md`, attached to the PRD through `protocol:ticket.md` and linked under the PRD's `## Artifacts`, because you own the PRD record. write-srd settles each lead, so the PRD text and Idea stay free of design. Expect many PRD findings to need product decisions. Save revisions and review again while the remaining findings are worth another round. Then hand the PRD to the Managing Intelligence for approval, reporting declined findings with their reasons.
 
@@ -56,7 +56,7 @@ A revision that adds scope the Idea doesn't describe stops and returns to the Ma
 
 Record each approved guide exception once under `## Guide exceptions` on the PRD or SRD it concerns, stating the guide rule, what the spec does instead, why and the User's approval, quoted with its date, so later work preserves the decision.
 
-Create or update the Idea's Doc titled `PRD`. Set it `draft` because a new or revised PRD needs approval. Record repaired review findings under `## Progress`, and declined or unaddressed ones with their reasons under `## Declined findings`, on the PRD.
+Create or update the Idea's Doc titled `PRD`. Set it `draft` because a new or revised PRD needs approval. Record repaired review findings and any proposal comparison under `## Progress`, and declined or unaddressed ones with their reasons under `## Declined findings`, on the PRD.
 
 ## Retrospective notes
 

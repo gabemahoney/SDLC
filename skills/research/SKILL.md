@@ -42,7 +42,7 @@ Run only when the question, whether given to you or on the Research ticket, is c
 
 2. **Research.** Research the question, or your reviewer's latest request, following `guide:research-guide.md`. Update the Report with the answer, so there is always one current answer.
 
-3. **Review.** Take any proposal, as `~/.sdlc/install/workflow.md`'s Proposals rule says, then present the Report to your reviewer.
+3. **Review.** In the first round, unless write-srd launched you, take any proposal, as `~/.sdlc/install/workflow.md`'s Proposals rule says. Present the Report to your reviewer.
    - If they ask for more, go back to step 2.
    - If they accept it, set both tickets `done`, then do whatever `guide:research-guide.md` requires after acceptance.
 
