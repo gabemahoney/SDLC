@@ -40,7 +40,7 @@ Revise the existing Plan; create one only if absent, so the Idea keeps one Plan.
 
 2. **Write the Plan and Epics.** First state in a sentence what changes for the user or system when the Idea is done, from the PRD's goals, acceptance criteria and constraints. If you can't, stop and raise it with the Managing Intelligence, because Epics cut without a clear outcome won't add up to one. Follow the SRD's software requirements, technology choices and architecture. Write each ticket as "What to write in each ticket" below says, and follow the Planning guidance.
    - If the Idea has no Plan, create one and its Epics as `draft`.
-   - If the Idea already has a Plan, bring it up to date with the SRD; `## SRD changes` on the Plan says which SRs changed. Update every Epic the SRD change affects, whatever its status, and set it to `draft` so write-epic replans it, first having the Managing Intelligence stop an unpaused Epic's Runs and adding it to `## Paused Epics`, as `~/.sdlc/install/workflow.md`'s SRD revisions rule says. Add new Epics as `draft`, also to `## Paused Epics` during a revision, remove any no longer needed except Round Feedback Epics, and leave the rest as they are.
+   - If the Idea already has a Plan, bring it up to date with the SRD; `## SRD changes` on the Plan says which SRs changed. For a change an idea-review round sent to write-srd, as the Idea's `## Review rounds` records, put its work in that round's Round Feedback Epic, as `~/.sdlc/install/workflow.md`'s Idea flow says. Otherwise, update every Epic the SRD change affects, whatever its status, and set it to `draft` so write-epic replans it, first having the Managing Intelligence stop an unpaused Epic's Runs and adding it to `## Paused Epics`, as `~/.sdlc/install/workflow.md`'s SRD revisions rule says. Add new Epics as `draft`, also to `## Paused Epics` during a revision, remove any no longer needed except Round Feedback Epics, and leave the rest as they are.
 
 3. **Check the Plan with the `product-manager`.** Save the Plan and Epics, then launch `product-manager`. Judge every finding under the shared rule and review again after significant changes. Then check the whole Plan against the Quality checklist below.
 
@@ -113,7 +113,7 @@ Plan documentation as `guide:doc-writing-guide.md` guides, including which doc f
 - [ ] Engineering and testing work required by the Guidance Documents belongs to the Epics it supports.
 - [ ] Every planned documentation change is allowed by the doc-writing guide.
 - [ ] Every planned requirement is grounded in the Idea's Docs, supplied decisions or applicable Guidance Documents.
-- [ ] A revision covers every changed SR, and every Epic it affects is back in `draft`.
+- [ ] A revision covers every changed SR, and every Epic it affects is back in `draft`, or, for a change from idea-review, its work is in that round's `draft` Round Feedback Epic.
 - [ ] The `product-manager` has checked the Plan, or its skip is recorded, and every finding has been judged and accepted fixes applied.
 
 ## What not to include
