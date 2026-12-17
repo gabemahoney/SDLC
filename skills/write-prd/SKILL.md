@@ -69,7 +69,7 @@ While you work, note under `## Retrospective notes` on your ticket, with evidenc
 
 Report the PRD's ID and anything left unaddressed with the reason.
 
-The PRD remains `draft` and awaits the Managing Intelligence's approval. The Managing Intelligence sets it `defined` on approval. If the Idea has an SRD, suggest write-srd's revision next, as `~/.sdlc/install/workflow.md`'s SRD revisions rule says.
+The PRD remains `draft` and awaits the Managing Intelligence's approval. The Managing Intelligence sets it `defined` on approval. If the Idea has an SRD, suggest write-srd's revision next and no build work before it, as `~/.sdlc/install/workflow.md`'s SRD revisions rule says.
 
 End with Tool feedback, as `~/.sdlc/install/workflow.md` says.
 
