@@ -31,5 +31,6 @@ When a skill says to:
 - **Mark a Tweak:** use a `tweak` tag.
 - **Delete a ticket:** first remove other tickets' Dependency and Association links to it and its children.
 - **Retain Research:** keep the Research hive out of automatic archiving, so accepted Reports and artifacts stay readable.
+- **Change bees records kept in a repo:** for a hive inside a checkout that `list-hives` doesn't show you, such as another Project's test hive in your worktree, write a temporary bees config in your temporary folder outside any repo, such as `{"schema_version": "4.0", "scopes": {"/**": {"hives": {"<hive name>": {"path": "<absolute hive folder>"}}}}}`, run the bees CLI with `--config <that file>`, then delete it, because editing ticket files directly skips bees' checks and the shared bees config isn't yours to change. The `/**` scope lets the command run from any folder; take the hive name from its `.hive/identity.json`.
 
 Skills often need a ticket's children (`{stages: [[parent=<id>]], report: [title, ticket_status]}`) and its prerequisites (`{stages: [[id=<id>], [up_dependencies]]}`).
