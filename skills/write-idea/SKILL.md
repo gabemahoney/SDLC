@@ -1,6 +1,6 @@
 ---
 name: write-idea
-description: "File or revise an Idea or Tweak from what the Managing Intelligence gives you: plain text describing the work, or input for the Project's `setting:new_idea_intake`."
+description: "File or revise an Idea or Tweak from what the Managing Intelligence gives you: input for the Project's `setting:new_idea_intake`, or plain text describing the work unless `setting:intake_required` limits new tickets to the intake."
 ---
 
 # write-idea
@@ -15,7 +15,7 @@ Read all of `~/.sdlc/install/workflow.md` first for shared rules, settings and f
 
 ## Input
 
-Plain text describing the work, or input of the kind `setting:new_idea_intake` takes, such as a link. To revise, also the Idea's or Tweak's ID.
+Input of the kind `setting:new_idea_intake` takes, such as a link, or plain text describing the work unless `setting:intake_required` is `yes`. To revise, the Idea's or Tweak's ID and the changes in any form, because that setting limits only new tickets.
 
 ## Required Reading
 
@@ -30,7 +30,7 @@ None: you create or revise an Idea or Tweak.
 
 ## Steps
 
-1. **Take in and classify the work.** Follow the intake's instructions for input it takes; otherwise, work out the Idea or change with the Managing Intelligence. Check the kind you were given against the Flows rule and keep the other choices settled under it; when the input reads as the other kind or you would change a settled choice, ask the Managing Intelligence before filing, naming the rule, because the User owns scope. If a `setting:related_projects` scope file places the work in another Project, file nothing and report that Project.
+1. **Take in and classify the work.** Follow the intake's instructions for input it takes. Otherwise, for new work, when `setting:intake_required` is `yes`, file nothing and return the input as `~/.sdlc/install/workflow.md`'s Intakes and Resolvers says; else, or for a revision, work out the Idea or change with the Managing Intelligence. Check the kind you were given against the Flows rule and keep the other choices settled under it; when the input reads as the other kind or you would change a settled choice, ask the Managing Intelligence before filing, naming the rule, because the User owns scope. If a `setting:related_projects` scope file places the work in another Project, file nothing and report that Project.
 2. **File or revise the Idea or Tweak** as Writes describes.
 3. **Check it** against Idea body or Tweak body, so drift is fixed before approval.
 

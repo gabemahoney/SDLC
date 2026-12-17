@@ -1,6 +1,6 @@
 ---
 name: write-bug
-description: "File a new Bug from what the Managing Intelligence gives you: plain text describing the defect, or input for the Project's `setting:new_bug_intake`."
+description: "File a new Bug from what the Managing Intelligence gives you: input for the Project's `setting:new_bug_intake`, or plain text describing the defect unless `setting:intake_required` is `yes`."
 ---
 
 # write-bug
@@ -15,7 +15,7 @@ Read all of `~/.sdlc/install/workflow.md` first for shared rules, settings and f
 
 ## Input
 
-Whatever the Managing Intelligence gives you about the defect: either plain text describing it, or input of the kind `setting:new_bug_intake` takes, such as a link.
+Whatever the Managing Intelligence gives you about the defect: input of the kind `setting:new_bug_intake` takes, such as a link, or plain text describing it unless `setting:intake_required` is `yes`.
 
 ## Required Reading
 
@@ -31,7 +31,7 @@ None: you create a new ticket.
 
 ## Steps
 
-1. **Take in the report.** If the input is the kind the intake takes, follow the intake's instructions. Otherwise, work out the report with the Managing Intelligence however you judge best.
+1. **Take in the report.** If the input is the kind the intake takes, follow the intake's instructions. Otherwise, when `setting:intake_required` is `yes`, file nothing and return the input as `~/.sdlc/install/workflow.md`'s Intakes and Resolvers says; else work out the report with the Managing Intelligence however you judge best.
 2. **Classify it.** If `~/.sdlc/install/workflow.md`'s Flows rule makes it an Idea or Tweak, file nothing and suggest write-idea. When the docs describe the reported behaviour as intended, report those docs in place of a Bug, because the behaviour is intended. If a `setting:related_projects` scope file places it in another Project, file nothing and report that Project.
 3. **File the Bug** as Writes describes, grouping defects as `~/.sdlc/install/workflow.md`'s Bug flow says.
 

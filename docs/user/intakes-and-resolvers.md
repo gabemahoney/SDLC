@@ -1,6 +1,6 @@
 # Intakes and resolvers
 
-An **intake** tells write-idea or write-bug how to turn your input into a ticket. A **resolver** tells write-prd or define-bug how to read the ticket's original source, called a Source Reference. Both intake skills always accept plain text describing the work or defect.
+An **intake** tells write-idea or write-bug how to turn your input into a ticket. A **resolver** tells write-prd or define-bug how to read the ticket's original source, called a Source Reference. Both intake skills also accept plain text describing the work or defect, unless you set `intake_required: yes`; then a new ticket needs input the intake takes, so with the GitHub intake you open an issue first.
 
 ## Choose files
 
@@ -12,7 +12,7 @@ Set `new_idea_intake` and `new_bug_intake` independently to the chosen file's ab
 | `install/resolvers/github.md` | Takes a GitHub issue URL as an intake; also resolves GitHub Source References. |
 | `install/resolvers/file.md` | Resolves a file Source Reference by reading it, finding a ticket's file through the ticket protocol. It has no intake instructions. |
 
-`resolvers` is optional: add or override a source kind with a `<kind>: <absolute path>` line under `## resolvers`. GitHub URLs use `github`; file paths use `file`. A kind without a mapping uses `~/.sdlc/install/resolvers/<kind>.md`, even when the setting is unset. If neither a mapping nor a shipped resolver exists, the Run stops. The selected file and its prerequisites must be available. A chat message, such as on Slack, needs no resolver: give write-idea or write-bug its exact words, and the ticket records them quoted, with the message's channel and timestamp or link.
+`resolvers` is optional: add or override a source kind with a `<kind>: <absolute path>` line under `## resolvers`. GitHub URLs use `github`; file paths use `file`. A kind without a mapping uses `~/.sdlc/install/resolvers/<kind>.md`, even when the setting is unset. If neither a mapping nor a shipped resolver exists, the Run stops. The selected file and its prerequisites must be available. Where plain text is accepted, a chat message, such as on Slack, needs no resolver: give write-idea or write-bug its exact words, and the ticket records them quoted, with the message's channel and timestamp or link.
 
 ## Example: GitHub Issues
 

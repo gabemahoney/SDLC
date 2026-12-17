@@ -19,6 +19,7 @@ Write one-line settings as `<name>: <value>`, or use a `## <name>` heading for a
 | `prd_template` | Path to the PRD layout. Setup suggests `~/.sdlc/install/doc-templates/prd.md`, expanded to your home path. |
 | `new_idea_intake` | Path to the instructions for new Ideas. Setup suggests the shipped interview intake. See [Intakes and resolvers](intakes-and-resolvers.md). |
 | `new_bug_intake` | Path to the instructions for new Bugs, chosen independently of the Idea intake. |
+| `intake_required` | Optional `yes` or `no`. At `yes`, write-idea and write-bug file a new ticket only from input its intake takes, such as a GitHub issue URL, and send other input back to you to open that source first. Unset or `no`, they also take plain text. |
 | `resolvers` | Optional block of `<kind>: <absolute path>` lines adding or overriding Source Reference kinds. An unmapped kind uses `~/.sdlc/install/resolvers/<kind>.md`, including when this setting is unset. |
 | `research_location` | Absolute folder path for Research tickets, Reports and artifacts, located through the ticket protocol. A home default shares research across Projects; a Project override selects a separate store. Research uses the requesting Project's guide. |
 | `levels` | A block mapping all five Thinking Levels to an Agent, model, effort or mode and any launch template. See [Thinking Levels](thinking-levels.md). |
