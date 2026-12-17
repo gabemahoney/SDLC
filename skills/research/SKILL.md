@@ -64,7 +64,7 @@ While you work, note under `## Retrospective notes` on your ticket, with evidenc
 
 ## Done
 
-Report the Research ticket ID, the Report's ID, and any after-acceptance work left unfinished with the reason.
+Report the Research ticket ID, the Report's ID, any proposed answer you left out of the question, and any after-acceptance work left unfinished with the reason.
 
 If the round is waiting on your reviewer, say so; their answer continues it.
 
@@ -72,5 +72,5 @@ End with Tool feedback, as `~/.sdlc/install/workflow.md` says.
 
 ## Research ticket record
 
-- `## Question`: state the question in the requester's words where possible.
+- `## Question`: state the question in the requester's words where possible, leaving out any proposed answer, as `~/.sdlc/install/workflow.md`'s Proposals rule says.
 - `## Scope`: record who asked, why, and the supplied constraints and boundaries. State when none were given.

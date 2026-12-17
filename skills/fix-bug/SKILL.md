@@ -37,11 +37,11 @@ Run only when all of these are true:
 
 2. **Set up worktrees** for each repo the fix changes, now or later, as `~/.sdlc/install/workflow.md`'s Worktrees rule says.
 
-3. **Choose the pipeline** from Fix pipelines below and record it with your reason under `## Progress`. If the Bug's record doesn't show how big the fix is, launch the `code-writer` first and ask it where the fix goes, with `file:line` evidence, before it changes anything. When the fix must choose an approach, record it there before any code, with each respected rule it touches (guide rule, design principle or User direction on the Bug) marked fit or conflict, because a rejected design throws the build away; have `code-review` check the list. Take a conflict to the Managing Intelligence for the User, and ask the Managing Intelligence first when the guides don't settle it or it changes behaviour others rely on.
+3. **Choose the pipeline** from Fix pipelines below and record it with your reason under `## Progress`. If the Bug's record doesn't show how big the fix is, launch the `code-writer` first and ask it where the fix goes, with `file:line` evidence, before it changes anything. When the fix must choose an approach, record it there before any code, with each respected rule it touches (guide rule, design principle or User direction on the Bug) marked fit or conflict, because a rejected design throws the build away; have `code-review` check the list. Take a conflict to the Managing Intelligence for the User, and ask the Managing Intelligence first when the guides don't settle it or it changes behaviour others rely on. Then, before any code, take any proposal, as `~/.sdlc/install/workflow.md`'s Proposals rule says.
 
 4. **Write a test that catches the Bug.** Before the fix, have the code-writer in Small, or test-writers in Full, add each failing regression test that Regression evidence below requires and that doesn't exist yet.
 
-5. **Fix and review.** Follow your pipeline until accepted findings are fixed, running checks before each review as `~/.sdlc/install/workflow.md`'s Checks rule says. Once the fix is built, take any proposal before its first review, as `~/.sdlc/install/workflow.md`'s Proposals rule says, so no Agent sees it before the fix exists.
+5. **Fix and review.** Follow your pipeline until accepted findings are fixed, running checks before each review as `~/.sdlc/install/workflow.md`'s Checks rule says.
 
    **Run the commit check yourself** for every code folder the fix changed, as the Checks rule says. Send failures back through your pipeline until it passes.
 

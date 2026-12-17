@@ -33,7 +33,7 @@ A revision that adds scope the Idea doesn't describe stops and returns to the Ma
 
 ## Steps
 
-1. **Gather requirements** from the Idea, Source References, existing Docs and recorded change requests, letting the Idea's approved text win where a Source Reference conflicts, as `~/.sdlc/install/workflow.md`'s Source Reference term says.
+1. **Gather requirements** from the Idea, Source References, existing Docs and recorded change requests, letting the Idea's approved text win where a Source Reference conflicts, as `~/.sdlc/install/workflow.md`'s Source Reference term says. Leave any proposal from these or the interview out of the PRD and `srd-leads.md`, as its Proposals rule says, because write-srd compares its own design with it.
 
 2. **Interview the Managing Intelligence.** Settle the problem, outcomes, acceptance criteria, boundaries, edge cases, errors, UI/UX, performance, security and dependencies as the Idea needs. Establish users, operators and deployment constraints that affect the product. Follow dependent decisions only where they change product behaviour. Look up facts; ask the Managing Intelligence for decisions. Finish when they confirm the shared understanding; decisions they leave unresolved become Open Questions.
 
@@ -67,7 +67,7 @@ While you work, note under `## Retrospective notes` on your ticket, with evidenc
 
 ## Done
 
-Report the PRD's ID and anything left unaddressed with the reason.
+Report the PRD's ID, anything left unaddressed with the reason, and each proposal you left out, with its source.
 
 The PRD remains `draft` and awaits the Managing Intelligence's approval. The Managing Intelligence sets it `defined` on approval. If the Idea has an SRD, suggest write-srd's revision next and no build work before it, as `~/.sdlc/install/workflow.md`'s SRD revisions rule says.
 
