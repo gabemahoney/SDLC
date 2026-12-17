@@ -78,7 +78,7 @@ While you work, note under `## Retrospective notes` on your ticket, with evidenc
 
 ## Done
 
-Report the Bug's ID, status and unresolved work with reasons.
+Report the Bug's ID, status, unresolved work with reasons and what `## Validation` couldn't establish, so the Managing Intelligence sees its gaps.
 
 - If it's `defined`, suggest fix-bug.
 - If it's still `draft`, report what is needed to settle it.
