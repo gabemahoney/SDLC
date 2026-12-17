@@ -44,7 +44,7 @@
 - **Protocol Files:** the SDLC Ticket System, Launcher and Agent Protocol Files, each holding everything specific to one ticket system, Launcher or Agent. `protocol:ticket.md` means the Ticket System Protocol File selected by `setting:ticket_system`.
 - **Dependency:** a link meaning one ticket can't start until another is `done`, such as between Epics or between Tasks.
 - **Association:** a link between related tickets where neither waits on the other, such as a Plan and its Idea, or an SRD and a Research ticket it cites.
-- **Source Reference:** a link to a ticket's origin outside the ticket system, such as a GitHub issue or file, or a chat message quoted as Intakes and Resolvers says. write-prd and define-bug use it to establish requirements. Downstream skills use the requirements on the tickets so external changes cannot silently change their scope.
+- **Source Reference:** a link to a ticket's origin outside the ticket system, such as a GitHub issue or file, or a chat message quoted as Intakes and Resolvers says. write-prd and define-bug use it to establish requirements. Where it conflicts with an Idea's or Tweak's approved text, the approved text wins, because write-idea's revisions record the User's later direction. Downstream skills use the requirements on the tickets so external changes cannot silently change their scope.
 - **Resolver:** the instructions for reading one kind of Source Reference, selected by its kind, with optional overrides in `setting:resolvers` (a GitHub URL uses `github`, a file path uses `file`).
 - **Intake:** the file of instructions for taking in new Ideas, Tweaks or Bugs, whose path `setting:new_idea_intake` or `setting:new_bug_intake` holds. write-idea and write-bug also accept plain text describing the work or defect unless `setting:intake_required` is `yes` (see Intakes and Resolvers).
 - **Run:** one execution of a skill, from its first steps to its report.
@@ -86,6 +86,8 @@ Each transition has exactly one owner. Change only the tickets and statuses your
 Executors set their Subtasks `active` and `done`; only develop-epic sets a `done` Subtask back to `active`, to reopen it for a repair.
 
 The Managing Intelligence records the User's approval on an Idea before write-prd, because the approved Idea bounds the PRD, and on a Tweak, setting it `defined`. It sets PRDs and SRDs `defined` on approval, and a `draft` Idea `defined` once both are approved. It sets Ideas, Tweaks and Bugs `done` on acceptance, sets them back to `active` when their merge hits a conflict (fix-bug or build-tweak resolves it for a Bug or Tweak; for an Idea, idea-review files it as a Round Feedback Epic), sets a Tweak `draft` when it becomes an Idea, sets a Bug `done` once an Idea or Tweak the User put in its place is accepted, and manages Docs other than the PRD, SRD and Model Docs.
+
+When write-idea revises the scope of an approved Idea or Tweak, it removes the approval recorded on it and sets a Tweak, or a `done` Idea, `draft`, because the User approved only the text they read and a `defined` Tweak would pass build-tweak's Gate unreviewed. The Managing Intelligence then records the User's approval of the revision as above. A `done` Idea resumes the Idea flow at write-prd and becomes `defined` again once its revised PRD and SRD are approved.
 
 ### Managing Intelligence retrospectives
 

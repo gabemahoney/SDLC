@@ -49,7 +49,7 @@ Set or replace a Tweak's `thinking_level:<label>` tag, through `protocol:ticket.
 
 When unsure between two levels, choose the higher one.
 
-Revise in place, so the body shows only the current direction, and link its history under `## Artifacts`, so it survives. A revision keeps sections other skills own, such as `## Review rounds`, `## Declined findings` and `## Retrospective notes`. To refile a Tweak as an Idea, remove its mark and Thinking Level tag and rewrite its body.
+Revise in place, so the body shows only the current direction, and link its history under `## Artifacts`, so it survives. A revision keeps sections other skills own, such as `## Review rounds`, `## Declined findings` and `## Retrospective notes`. A revision of an approved Idea's or Tweak's scope resets its approval and status as `~/.sdlc/install/workflow.md`'s Status Ownership says. To refile a Tweak as an Idea, remove its mark and Thinking Level tag and rewrite its body.
 
 ## Retrospective notes
 

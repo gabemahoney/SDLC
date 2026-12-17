@@ -33,7 +33,7 @@ A revision that adds scope the Idea doesn't describe stops and returns to the Ma
 
 ## Steps
 
-1. **Gather requirements** from the Idea, Source References, existing Docs and recorded change requests.
+1. **Gather requirements** from the Idea, Source References, existing Docs and recorded change requests, letting the Idea's approved text win where a Source Reference conflicts, as `~/.sdlc/install/workflow.md`'s Source Reference term says.
 
 2. **Interview the Managing Intelligence.** Settle the problem, outcomes, acceptance criteria, boundaries, edge cases, errors, UI/UX, performance, security and dependencies as the Idea needs. Establish users, operators and deployment constraints that affect the product. Follow dependent decisions only where they change product behaviour. Look up facts; ask the Managing Intelligence for decisions. Finish when they confirm the shared understanding; decisions they leave unresolved become Open Questions.
 
