@@ -36,7 +36,7 @@ Write and review every change to SDLC's instruction text with the shipped `skill
 
 ### One home
 
-- Put skill-specific gates and transitions in the skill, shared workflow in workflow.md, craft in Guidance Documents and Default Fallback Files, and configuration logic in templates or Protocol Files, because repeated rules drift.
+- Put skill-specific gates and transitions in the skill, shared workflow in workflow.md, craft in Guidance Documents and Default Fallback Files, except `skill-writing` as What to keep says, and configuration logic in templates or Protocol Files, because repeated rules drift.
 - Keep shipped skills to rules that fit any Project, and put Project- or product-specific rules in that Project's Guidance Documents, settings or templates, because every Project shares them.
 
 ### References and reading

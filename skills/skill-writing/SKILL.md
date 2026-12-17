@@ -9,9 +9,10 @@ You use these rules to write or review text a Project ships for Agents to follow
 
 ## Keep what matters
 
-- Start from the current text, the instructions it absorbs, the approved decisions and the Project's goals, because older drafts may describe a superseded design.
+- Start from the current text, any instructions it replaces, the approved decisions and the Project's goals, because older drafts may describe a superseded design.
 - Keep proven workflow, ownership, outcomes and guards against likely harm, because capable Agents need consequential rules rather than craft tutorials, rare edge cases or routine recovery instructions.
 - State current requirements and only the limits the User set; leave counts, sizes and thresholds to the Agent's judgement, because an invented limit becomes a hard rule.
+- Check every command the text tells Agents to run for correctness and security, because an Agent runs it as written.
 
 ## Write plainly
 
@@ -21,7 +22,7 @@ You use these rules to write or review text a Project ships for Agents to follow
 
 ## Give each rule one home
 
-- Put each rule in the one file that owns it and point to it from the others, because repeated rules drift.
+- Put each rule in the one file that owns it and point to it from the others, because repeated rules drift; where a reader can't open the other file, such as a prompt code loads on its own, repeat the rule and keep the copies identical, because a pointer it can't follow loses the rule.
 - After a wording change, search its key terms in the other files that state, rely on or hand off to the same rule, and fix any that now disagree, so the text stays logically consistent.
 - Make writers and readers of a handoff agree, and derive checks from stated requirements, so handoffs add no hidden obligations.
 - Name what the reader must read with its purpose, and separate reading needed only in some cases, so each reader loads what it needs.
@@ -38,8 +39,8 @@ You use these rules to write or review text a Project ships for Agents to follow
 
 Check these before you hand back your writing or your review, and after each review round you run, so review covers the rules without a second copy. As a reviewer, report cuts and word counts as findings rather than making them.
 
-- [ ] Keep what matters: preservation, scope and current requirements.
+- [ ] Keep what matters: preservation, scope, current requirements and commands.
 - [ ] Write plainly: meaning, reasons and terminology.
 - [ ] Give each rule one home: ownership, consistency with other files, handoffs and reading.
 - [ ] Review with judgement: evidence, flows walked, severity, revision and stopping.
-- [ ] Succinctness: in a separate pass, cut every sentence that repeats another or carries no rule or reason, and report word counts before and after with a reason for any growth, because text grows with every revision.
+- [ ] Succinctness: in a separate pass, cut every sentence that repeats another within what one reader sees or carries no rule or reason, and report word counts before and after with a reason for any growth, because text grows with every revision.
