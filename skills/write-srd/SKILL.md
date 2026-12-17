@@ -108,7 +108,7 @@ If an unresolved decision or unfinished model stops a check below from passing, 
 - [ ] The SRD agrees with the PRD and uses its defined terms consistently.
 - [ ] References to existing code name real modules and patterns, and anything new is marked as new.
 - [ ] Numeric constraints have a stated basis, and modelling bounds remain modelling assumptions.
-- [ ] Each modelled SR group has a Formal Model that matches the final SRD and passes its gating checks, and any during-build check rerun in this revision, with the checker named in `guide:build-commands.md ## Model check`.
+- [ ] Each modelled SR group has a Formal Model that matches the final SRD and passes its gating checks, and any during-build check rerun in this revision, with the checkers named in `guide:build-commands.md ## Model check`.
 
 ## What not to include
 
