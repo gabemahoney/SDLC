@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-Tickets live in bees, and you know how to use it. bees only shows a hive to commands run inside that hive's scope, so run them from the Project Folder or a checkout under it. Shared Research has its own scope, set when it was created.
+Tickets live in bees, and you know how to use it. bees only shows a hive to commands run inside that hive's scope, so run them from the Project Folder or a folder under it. Shared Research has its own scope, set when it was created.
 
 ## Create or check stores
 
