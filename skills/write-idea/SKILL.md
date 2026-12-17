@@ -42,6 +42,8 @@ None: you file the Idea yourself.
 
 A new `draft` Idea in the Ideas store, with `## Description` saying what the work is. Keep the link or path the input came from, or a chat message's quoted words as `~/.sdlc/install/workflow.md`'s Intakes and Resolvers says, as a Source Reference, through `protocol:ticket.md`, so write-prd can read the original.
 
+Leave any proposal off a new or revised Idea or Tweak, such as a design the User suggests without requiring it, as `~/.sdlc/install/workflow.md`'s Proposals rule says, so it doesn't steer planners or builders.
+
 Set or replace a Tweak's `thinking_level:<label>` tag, through `protocol:ticket.md`, because it sets how hard build-tweak's `code-writer` thinks. Use `medium`, `high` or `xhigh`, matching how hard the change is and how bad a mistake would be:
 - `medium`: routine changes in one place that follow an established pattern, including trivial ones such as wording or a config value.
 - `high`: changes that need care or change behavior other code relies on.
