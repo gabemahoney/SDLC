@@ -95,7 +95,7 @@ End with Tool feedback, as `~/.sdlc/install/workflow.md` says.
 For each finding from code-review, test-review, doc-review or product-manager:
 
 - **Fix it:** return it to the executor that owns the files, or to your helper, as `~/.sdlc/install/workflow.md`'s Child Agents rule says.
-- **Decline it:** use your judgement to decline findings that are minor or trivial, and record each one with its reason under `## Declined findings` on the Task or Epic and in the Done report, so the Managing Intelligence sees what was left.
+- **Decline it:** use your judgement to decline findings that are minor or trivial and break no respected rule, and record each one with its reason under `## Declined findings` on the Task or Epic and in the Done report, so the Managing Intelligence sees what was left.
 - **Ask the Managing Intelligence:** for product questions or conflicts with the PRD or SRD, because those are their approved decisions.
 
 ## Task pipeline

@@ -57,7 +57,7 @@ For each finding:
 
 - **Fix it:** group all findings worth fixing, including any merge conflict teardown-worktree reported in the Plan's `## Worktrees`, into one `Round <N> Feedback` Epic for write-epic and develop-epic, so corrections receive planning and review. A non-trivial finding is an unmet PRD requirement or acceptance criterion, a real defect in the Idea's work, or a broken Guidance Document rule.
 - **Route it to write-srd:** send an unmet PRD requirement that no SRD requirement covers to the Managing Intelligence, to route through write-srd, because the SRD must define the software before it's planned.
-- **Decline it:** use your judgement to decline findings that are minor or trivial, and record each one with its reason under `## Declined findings` on the Idea for the Managing Intelligence.
+- **Decline it:** use your judgement to decline findings that are minor or trivial and break no respected rule, and record each one with its reason under `## Declined findings` on the Idea for the Managing Intelligence.
 - **Ask the Managing Intelligence:** for product questions or PRD/SRD conflicts, because they own those decisions.
 
 ## Writes

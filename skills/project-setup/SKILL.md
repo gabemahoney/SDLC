@@ -51,7 +51,7 @@ None.
 
 ## Writes
 
-Write the files your Run creates; for any other file `setting:protected_rules` lists, report the exact change for the Managing Intelligence to make, as `~/.sdlc/install/workflow.md`'s Protected rules says, and stop before any step that depends on it, because the saved configuration is unchanged until then.
+Write the files your Run creates; for any other file `setting:locked_files` lists, report the exact change for the Managing Intelligence to make, as `~/.sdlc/install/workflow.md`'s Locked files says, and stop before any step that depends on it, because the saved configuration is unchanged until then.
 
 - Project settings and agreed default settings, including `setting:ticket_links` when needed.
 - Ideas, Plans and Bugs stores, and Research at `setting:research_location`.
@@ -79,7 +79,7 @@ Apply and save only settings named in this skill. Remove a `## thinking_levels` 
 - **`setting:research_location`:** offer the existing `setting:research_location`; otherwise recommend a shared location such as `~/research/tickets`, because answers can serve other Projects. A shared choice goes in default settings with the Project override removed; a Project-local choice goes in Project settings. Store folder locations as absolute paths so all working directories resolve them alike.
 - **`setting:child_watch_command`:** offer it when the host ships a command that waits on Child Agents, as a home default in `~/.sdlc/default_project_settings.md`, because it belongs to the host rather than the Project. Check it meets `protocol:launcher.md ## Knowing when a Child Agent's state changes`: it takes Child Agent ids, returns when any leaves `pending` or `working`, and prints `<id> <state>`, or on a timeout prints exactly one `timeout` line, exiting 0 either way. If the host ships no qualifying command, leave it unset and report it in Done, because the Launcher Protocol File's fallback fills context with a model turn on every re-check.
 - **`setting:related_projects`:** offer it in Project settings when another Project owns some of this Project's likely work, and check each scope file exists.
-- **`setting:protected_rules`:** have the User choose the list, offering the default in `~/.sdlc/install/workflow.md`'s Protected rules, and offering to add each file a guide points to that holds rules, because the default leaves pointed-to files out and many are ordinary docs.
+- **`setting:locked_files`:** have the User choose which rule files to lock, offering the default in `~/.sdlc/install/workflow.md`'s Locked files and each file a guide points to that holds rules, because the default leaves pointed-to files out and many are ordinary docs.
 
 ## Guidance
 
@@ -97,7 +97,7 @@ For `guide:research-guide.md`, offer existing guidance, a guide written with the
 
 ## Project Templates
 
-A template's manifest, `~/.sdlc/templates/<name>/template.md`, writes settings in the `<setting>: <value>` lines and `## <setting>` blocks of `<Project Folder>/.sdlc/project_settings.md`, so you can copy each value into the Project's settings as written. Its `## guides` section lists Template Guides, one `<guide file>: link <path>` or `<guide file>: copy <path>` line each. A relative path is relative to the template folder, so a template can carry its own guide files. A template holds as much or as little as its author wants, and you settle everything it leaves out as you would without one. Leave `setting:child_watch_command`, `setting:related_projects`, `setting:protected_rules` and `guide:build-commands.md` out of templates, both when applying and when saving, because the first belongs to the host, the second and third name one Project's neighbours or files and the fourth's commands are per code folder.
+A template's manifest, `~/.sdlc/templates/<name>/template.md`, writes settings in the `<setting>: <value>` lines and `## <setting>` blocks of `<Project Folder>/.sdlc/project_settings.md`, so you can copy each value into the Project's settings as written. Its `## guides` section lists Template Guides, one `<guide file>: link <path>` or `<guide file>: copy <path>` line each. A relative path is relative to the template folder, so a template can carry its own guide files. A template holds as much or as little as its author wants, and you settle everything it leaves out as you would without one. Leave `setting:child_watch_command`, `setting:related_projects`, `setting:locked_files` and `guide:build-commands.md` out of templates, both when applying and when saving, because the first belongs to the host, the second and third name one Project's neighbours or files and the fourth's commands are per code folder.
 
 Apply each Template Guide in the Project Folder's `.sdlc`, because a template can't know a Project's code folders:
 

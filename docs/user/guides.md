@@ -24,9 +24,13 @@ Copies **combine cumulatively**; a nearer file does not replace an inherited one
 
 Put shared Project guidance in `<Project Folder>/.sdlc/`, code-folder-specific guidance in that folder's `.sdlc/`, and personal defaults in `~/.sdlc/`. Project-wide release and research guidance belongs in the Project Folder's `.sdlc/`, even without a code folder. A shared Research store still uses the requesting Project's research guide.
 
-## Protected rules
+## Respected rules
 
-Only you change or waive your rules: the files the `protected_rules` setting lists (by default every guide copy and both settings files; list a file a guide points to if you want it protected too), documented product design and your recorded directions, such as approved Idea, Tweak or PRD text. Agents never edit a listed file or decline a finding that work breaks one of these rules, however small; they report the change they need, with its text. An AI Managing Intelligence tells you why, then makes the edit itself once you approve; your host may enforce this with read-only sandboxes and a permission prompt only you answer. A branch that changes a listed file merges only with your recorded OK. Put directions meant for later work into a guide this way, because agents read guides, not every ticket.
+Every agent follows your rules: every guide, the files guides point to, documented product design and your recorded directions, such as approved Idea, Tweak or PRD text. Only you change or waive one, so agents never decline a finding that work breaks one, however small, locked file or not. Put directions meant for later work into a guide or a file it points to, because agents read guides, not every ticket.
+
+## Locked files
+
+Agents never edit a file the `locked_files` setting lists, by default both settings files and every guide copy that holds rules itself, so no agent rewrites the rules its work is judged by. A pointer guide isn't locked; list a file a guide points to if you want it locked too. Agents report the change they need, with its text. An AI Managing Intelligence tells you why, then makes the edit itself once you approve; your host may enforce this with read-only sandboxes and a permission prompt only you answer. A branch that changes a locked file merges only with your recorded OK.
 
 ## Example: point to repository guidance
 
