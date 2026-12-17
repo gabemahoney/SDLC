@@ -6,26 +6,19 @@ Use agent-director, with each launch's template chosen as the Agent Protocol Fil
 
 ## Main Agents and Child Agents
 
-Both run in their own agent-director sessions. The Managing Intelligence launches Main Agents; a Main Agent launches its Child Agents. A Main Agent sends work at launch and follow-ups with `send-keys`. In a prompt you send with `spawn` or `send-keys`, name a secret without `$` or keep any `$` inside single quotes, and check each such command for `$` before running it, because your shell expands `$NAME` outside single quotes and the value then reaches the prompt, agent-director's stored arguments and the transcript. A Child Agent ends its turn with its report or question, or where it saved a long one, and its Main Agent reads it from the pane. In each launch, a Main Agent names a report file outside any repo, so a long report has a home that stays out of commits. Decisions needing the Managing Intelligence go through the Main Agent.
+Both run in their own agent-director sessions. The Managing Intelligence launches Main Agents; a Main Agent launches its Child Agents. A Main Agent sends work at launch and follow-ups with `send-keys`. In a prompt you send, name a secret without `$` or keep any `$` inside single quotes, and check each such command for `$` before running it, because your shell expands `$NAME` outside single quotes and the value then reaches the prompt, agent-director's records and the transcript. A Child Agent ends its turn with its report or question, or where it saved a long one, and its Main Agent reads it from the pane. In each launch, a Main Agent names a report file outside any repo, so a long report has a home that stays out of commits. Decisions needing the Managing Intelligence go through the Main Agent.
 
 ## Launching a Main Agent
 
-Use the Managing Intelligence's recorded skill and ticket, with the settings resolved for a Main Agent through `~/.sdlc/install/workflow.md`'s Thinking Levels, which try `setting:main_agent_levels` before `setting:levels`, so the session uses the configured Agent, model and effort or mode. Read the selected `protocol:agent-<agent>.md`, use the template its `## Launch template` selects for the resolved level and the matching command below, and invoke the skill installed for that Agent, so the session receives that tool's instructions and configuration:
+Use the Managing Intelligence's recorded skill and ticket, with the settings resolved for a Main Agent through `~/.sdlc/install/workflow.md`'s Thinking Levels, which try `setting:main_agent_levels` before `setting:levels`, so the session uses the configured Agent, model and effort or mode. Read the selected `protocol:agent-<agent>.md` and use the template its `## Launch template` selects for the resolved level, with `claude`, `codex` or `cursor` as `<agent>`:
 
 ```sh
-# Claude Code (agent: claude-code)
-agent-director spawn --template '<template>' --agent claude --cwd '<checkout>' -- --model '<model>' --effort '<effort>' '/<skill> <arguments>'
-# Codex
-agent-director spawn --template '<template>' --agent codex --cwd '<checkout>'
-# Cursor
-agent-director spawn --template '<template>' --agent cursor --cwd '<checkout>' -- --model '<model>' '/<skill> <arguments>'
+agent-director spawn --template '<template>' --agent '<agent>' --cwd '<checkout>'
 ```
 
-For Cursor, pass the resolved model and, when configured, `--mode '<mode>'` before the prompt, because agent-director accepts model, mode and an initial prompt for interactive Cursor sessions, with no effort flag.
+Put nothing after `--`, because the template alone supplies the agent's arguments, its model and effort or mode included: agent-director releases after 0.21.1 that have `ErrAgentArgsPerCall` refuse arguments there, and older ones let them replace the template's whole list, dropping its sandbox and settings. Record the returned `instance_id`.
 
-Arguments after `--` replace the template's whole `agent_args`, so include those too, or the agent loses its sandbox and prompt. Record the returned `instance_id`.
-
-For Codex, pass nothing after `--`, because its template sets its model, effort, sandbox and approval. Read its pane until its input prompt appears, then send `$<skill> <arguments>` with `agent-director send-keys --instance-id '<id>' --allow-pending --text '<prompt>'` before waiting on it, because a fresh Codex row stays `pending` until it gets input.
+Then invoke the skill installed for that Agent, `/<skill> <arguments>` for Claude Code and Cursor or `$<skill> <arguments>` for Codex, with `agent-director send-keys --instance-id '<id>' --allow-pending --text '<prompt>'`, so the session receives that tool's instructions. Before sending, wait until a Claude Code or Cursor row is `waiting`, as `## Knowing when a Child Agent's state changes` says, or read a Codex pane until its input prompt appears, because text sent before the Agent is ready can be lost and a fresh Codex row stays `pending` until it gets input. With a template whose `delivery` is `busy_send`, start a Claude Code prompt with a word, such as `Run /<skill> <arguments>`, because busy send refuses text starting with `/`.
 
 ## Launching a Child Agent
 
