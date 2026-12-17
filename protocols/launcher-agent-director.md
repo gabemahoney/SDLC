@@ -15,8 +15,10 @@ Both run in their own agent-director sessions. The Managing Intelligence launche
 Use the Managing Intelligence's recorded skill and ticket, with the settings resolved for a Main Agent through `~/.sdlc/install/workflow.md`'s Thinking Levels, which try `setting:main_agent_levels` before `setting:levels`, so the session uses the configured Agent, model and effort or mode. Read the selected `protocol:agent-<agent>.md` and use the template its `## Launch template` selects for the resolved level, with `claude` (for `claude-code`), `codex` or `cursor` as `<agent>`:
 
 ```sh
-agent-director spawn --template '<template>' --agent '<agent>' --cwd '<checkout>'
+agent-director spawn --template '<template>' --agent '<agent>' --cwd '<folder>'
 ```
+
+For an Agent that writes in a ticket's worktrees, `<folder>` is the one `~/.sdlc/install/workflow.md`'s Launch folder rule gives; otherwise, it is the checkout or folder the Agent works in.
 
 Put nothing after `--` or in `spawn`'s `agent_args`, because the template alone supplies the agent's arguments, its model and effort or mode included: agent-director 0.22.0 and later refuse arguments there, and older ones let them replace the template's whole list, dropping its sandbox and settings. Record the returned `instance_id`.
 
