@@ -24,8 +24,8 @@ For example, the illustrative `levels` block SDLC ships mixes Agents:
 
 ```text
 ## levels
-max: {agent: claude-code, model: claude-opus-5-5, effort: max}
-xhigh: {agent: claude-code, model: claude-opus-5-5, effort: high}
+max: {agent: claude-code, model: claude-opus-5-5, effort: max, template: CLAUDE_WORKER_MAX}
+xhigh: {agent: claude-code, model: claude-opus-5-5, effort: high, template: CLAUDE_WORKER_HIGH}
 high: {agent: cursor, model: claude-opus-5-5-high}
 medium: {agent: codex, model: gpt-6-astra, effort: xhigh, template: CODEX_WORKER_XHIGH}
 low: {agent: codex, model: gpt-6-astra, effort: low, template: CODEX_WORKER_LOW}
@@ -39,8 +39,8 @@ An optional `main_agent_levels` block in the same format applies only to Main Ag
 
 ```text
 ## main_agent_levels
-high: {agent: claude-code, model: claude-opus-5-5, effort: high}
-medium: {agent: claude-code, model: claude-opus-5-5, effort: medium}
+high: {agent: claude-code, model: claude-opus-5-5, effort: high, template: CLAUDE_WORKER_HIGH}
+medium: {agent: claude-code, model: claude-opus-5-5, effort: medium, template: CLAUDE_WORKER_MEDIUM}
 ```
 
 A Project's `main_agent_levels` replaces the home block, as `levels` does. The two settings resolve separately, so a Project that overrides only `levels` still uses your home `main_agent_levels`.

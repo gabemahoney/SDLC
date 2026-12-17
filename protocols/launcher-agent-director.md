@@ -10,7 +10,7 @@ Both run in their own agent-director sessions. The Managing Intelligence launche
 
 ## Launching a Main Agent
 
-Use the Managing Intelligence's recorded skill and ticket, with the settings resolved for a Main Agent through `~/.sdlc/install/workflow.md`'s Thinking Levels, which try `setting:main_agent_levels` before `setting:levels`, so the session uses the configured Agent, model and effort or mode. Read the selected `protocol:agent-<agent>.md` and use the template its `## Launch template` selects for the resolved level, with `claude`, `codex` or `cursor` as `<agent>`:
+Use the Managing Intelligence's recorded skill and ticket, with the settings resolved for a Main Agent through `~/.sdlc/install/workflow.md`'s Thinking Levels, which try `setting:main_agent_levels` before `setting:levels`, so the session uses the configured Agent, model and effort or mode. Read the selected `protocol:agent-<agent>.md` and use the template its `## Launch template` selects for the resolved level, with `claude` (for `claude-code`), `codex` or `cursor` as `<agent>`:
 
 ```sh
 agent-director spawn --template '<template>' --agent '<agent>' --cwd '<checkout>'
@@ -18,7 +18,7 @@ agent-director spawn --template '<template>' --agent '<agent>' --cwd '<checkout>
 
 Put nothing after `--`, because the template alone supplies the agent's arguments, its model and effort or mode included: agent-director releases after 0.21.1 that have `ErrAgentArgsPerCall` refuse arguments there, and older ones let them replace the template's whole list, dropping its sandbox and settings. Record the returned `instance_id`.
 
-Then invoke the skill installed for that Agent, `/<skill> <arguments>` for Claude Code and Cursor or `$<skill> <arguments>` for Codex, with `agent-director send-keys --instance-id '<id>' --allow-pending --text '<prompt>'`, so the session receives that tool's instructions. Before sending, wait until a Claude Code or Cursor row is `waiting`, as `## Knowing when a Child Agent's state changes` says, or read a Codex pane until its input prompt appears, because text sent before the Agent is ready can be lost and a fresh Codex row stays `pending` until it gets input. With a template whose `delivery` is `busy_send`, start a Claude Code prompt with a word, such as `Run /<skill> <arguments>`, because busy send refuses text starting with `/`.
+Then invoke the skill installed for that Agent, `/<skill> <arguments>` for Claude Code and Cursor or `$<skill> <arguments>` for Codex, with `agent-director send-keys --instance-id '<id>' --allow-pending --text '<prompt>'`, so the session receives that tool's instructions. Before sending, wait until a Claude Code or Cursor row is `waiting`, as `## Knowing when a Child Agent's state changes` says, or read a Codex pane until its input prompt appears, because text sent before the Agent is ready can be lost and some Codex rows stay `pending` until they get input. With a Claude Code template whose `delivery` is `busy_send`, start the prompt with a word, such as `Run /<skill> <arguments>`, because busy send refuses text starting with `/`, and leave its `confirmed_delivery` unset or false, because these sends carry no `caller_uuid`, which confirmed delivery requires.
 
 ## Launching a Child Agent
 

@@ -41,8 +41,8 @@ Use this shape for `setting:levels`, with an Agent, model and its own effort at 
 
 ```text
 ## levels
-max: {agent: claude-code, model: claude-opus-5-5, effort: max}
-xhigh: {agent: claude-code, model: claude-opus-5-5, effort: high}
+max: {agent: claude-code, model: claude-opus-5-5, effort: max, template: CLAUDE_WORKER_MAX}
+xhigh: {agent: claude-code, model: claude-opus-5-5, effort: high, template: CLAUDE_WORKER_HIGH}
 high: {agent: cursor, model: claude-opus-5-5-high}
 medium: {agent: codex, model: gpt-6-astra, effort: xhigh, template: CODEX_WORKER_XHIGH}
 low: {agent: codex, model: gpt-6-astra, effort: low, template: CODEX_WORKER_LOW}
@@ -54,6 +54,6 @@ Use the same shape for optional `setting:main_agent_levels`, which Main Agent la
 
 ```text
 ## main_agent_levels
-high: {agent: claude-code, model: claude-opus-5-5, effort: high}
-medium: {agent: claude-code, model: claude-opus-5-5, effort: medium}
+high: {agent: claude-code, model: claude-opus-5-5, effort: high, template: CLAUDE_WORKER_HIGH}
+medium: {agent: claude-code, model: claude-opus-5-5, effort: medium, template: CLAUDE_WORKER_MEDIUM}
 ```
