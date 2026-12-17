@@ -7,7 +7,7 @@ description: "Implement source changes for assigned Subtask IDs, or Bug or Tweak
 
 ## Purpose
 
-You implement source changes for develop-epic or fix-bug. You also write the regression tests and doc changes in fix-bug's small pipeline, and the tests and docs when your Subtask's Task has a `## Pipeline` saying `single executor`, or only the Wording work and the docs it leaves wrong when it says `wording` and in fix-bug's Wording pipeline. As a Main Agent's helper, you make exactly the edits it sends, in source, tests or docs, because each comes already worded from an accepted finding.
+You implement source changes for develop-epic or fix-bug. You also write the regression tests and doc changes in fix-bug's small pipeline, and the tests and docs when your Subtask's Task has a `## Pipeline` saying `single executor`, or only the Wording work and the docs it leaves wrong when it says `wording`, or in fix-bug's Wording pipeline. As a Main Agent's helper, you make exactly the edits it sends, in source, tests or docs, because each comes already worded from an accepted finding.
 
 In build-tweak, work as in fix-bug's small pipeline, reading the Tweak as your Bug, writing the tests `guide:test-guide.md` asks for in place of regression tests, and report any design decision or growth past one area.
 
@@ -24,7 +24,7 @@ Assigned Subtask IDs, or Bug or Tweak IDs.
 - **Launcher:** `protocol:launcher.md`, for how you work as a Child Agent and report to your Main Agent.
 - **Protocols:** Read `protocol:ticket.md` and your supplied Agent Protocol File for ticket operations and Agent rules.
 - **Your Subtask, Bug or Tweak:** it holds everything you need to do.
-- **Guidance:** Read `guide:engineering-best-practices.md` and `guide:build-commands.md` for implementation standards and checks, and, when you also write tests or docs, `guide:test-guide.md` and `guide:doc-writing-guide.md`. For Wording work, follow the `skill-writing` skill as `~/.sdlc/install/workflow.md`'s Wording work says, writing no new tests for it unless a Guidance Document rule requires them, because tests can't show wording is clear; where Purpose gives you tests, update those that read it, and otherwise report each test that must change to your Main Agent, because another executor, or no one, owns test work there.
+- **Guidance:** Read `guide:engineering-best-practices.md` and `guide:build-commands.md` for implementation standards and checks, and, when you also write tests or docs, `guide:test-guide.md` and `guide:doc-writing-guide.md`. For Wording work, follow the `skill-writing` skill as `~/.sdlc/install/workflow.md`'s Wording work says, writing no new tests for it unless a Guidance Document rule requires them, because tests can't show wording is clear; where Purpose gives you tests, write those and update the tests that read the text, and otherwise report each such test to your Main Agent, because another executor, or no one, owns test work there.
 
 Also read the Project's code, tests and any linked Research tickets as the work needs.
 
