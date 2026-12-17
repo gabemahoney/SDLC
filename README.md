@@ -30,7 +30,7 @@ If you use agent-director, have your host operator configure a default worker te
 | Codex CLI | `CODEX_WORKER` |
 | Cursor CLI | `CURSOR_WORKER` |
 
-These templates supply worker permissions and host configuration. Cursor needs Linux, CLI 2026.10.08 or later and an operator-configured login. Choose an account model with `cursor-agent --list-models`.
+These templates supply worker permissions and host configuration. Register agent-director's MCP server with any tool whose sandbox can't run `agent-director`, or it can't launch or watch Child Agents. Cursor needs Linux, CLI 2026.10.08 or later and an operator-configured login. Choose an account model with `cursor-agent --list-models`.
 
 ## Set up a Project
 
