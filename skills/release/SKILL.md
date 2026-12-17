@@ -35,9 +35,11 @@ Run only when all of these are true:
 
 ## Steps
 
-1. **Follow the release process** in the guide's order, with its readiness checks and permissions. Stop at any unmet condition, because the Project controls release readiness. For a step that needs a named human's approval, stop and ask the Managing Intelligence to get it, and continue only on that human's answer, because an AI acting as Managing Intelligence can't give it.
+1. **Find what a new gate would block.** When the release adds or tightens a gate that other work runs under, such as a merge check, a locked-file list or default, a required setting or a review rule that blocks, run it against the pending work of each Project it will govern: its open tickets and its branches under `<Project Folder>/.worktrees/`. Find those Projects by their `.sdlc/project_settings.md` on each host the release installs to. Continue only when the list is empty, or when the Managing Intelligence confirms each block is intended and its Project's owner has been told, because a gate installed onto pending work stops other Projects at once.
 
-2. **Check the result** as the guide requires, so the report reflects what was released.
+2. **Follow the release process** in the guide's order, with its readiness checks and permissions. Stop at any unmet condition, because the Project controls release readiness. For a step that needs a named human's approval, stop and ask the Managing Intelligence to get it, and continue only on that human's answer, because an AI acting as Managing Intelligence can't give it.
+
+3. **Check the result** as the guide requires, so the report reflects what was released.
 
 ## Child Agents
 
@@ -49,6 +51,6 @@ The files, release artifacts and ticket changes specified by `guide:release-guid
 
 ## Done
 
-Report the version released and its commit, the Idea, Tweak and Bug IDs it includes, the IDs of any compatibility check jobs, whether a schema or record format changed, the prior version to roll back to, anything left incomplete, and the next step from the guide, because whoever coordinates releases needs these to schedule the release and roll it back.
+Report the version released and its commit, the Idea, Tweak and Bug IDs it includes, the IDs of any compatibility check jobs, the work any new gate blocks, whether a schema or record format changed, the prior version to roll back to, anything left incomplete, and the next step from the guide, because whoever coordinates releases needs these to schedule the release and roll it back.
 
 End with Tool feedback, as `~/.sdlc/install/workflow.md` says.
