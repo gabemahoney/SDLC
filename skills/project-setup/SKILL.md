@@ -91,7 +91,7 @@ For `guide:build-commands.md`, propose commands from each code folder and have t
 
 For `guide:bug-writing-guide.md`, agree the report format with the Managing Intelligence, using an existing guide, a user copy or an available Default Fallback File so write-bug and define-bug have their required guidance.
 
-For `guide:release-guide.md`, write or point to the guide in the Project's `.sdlc/`. Agree permissions without a human (including pushing and releasing), human approvals and the release process.
+For `guide:release-guide.md`, write or point to the guide in the Project's `.sdlc/`. Agree permissions without a human (including pushing and releasing), human approvals, the release process and, if the user docs pair versions with other tools, the one "works with" doc that states those pairings, which release updates, and any command that checks them, which release runs.
 
 For `guide:research-guide.md`, offer existing guidance, a guide written with the Managing Intelligence, a pointer to their guide or the default. Cover sources, depth, evidence, Report shape, work required after acceptance and human involvement. Agree its location; Project-wide guidance belongs in the Project's `.sdlc/`. Settle inherited copies as for other defaults. Research uses the requesting Project's guidance even when its store is shared.
 

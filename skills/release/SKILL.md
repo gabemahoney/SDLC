@@ -23,6 +23,7 @@ The IDs of the Ideas, Tweaks and Bugs to release, chosen by the Managing Intelli
 - **Settings and protocol:** Project and default settings, and `protocol:ticket.md`, for ticket operations.
 - **The Ideas, Tweaks and Bugs:** their status, and the `## Worktrees` records on the Tweaks, the Bugs and the Ideas' Plans, for the Gate.
 - **Guidance:** `guide:release-guide.md` and the files it points to, for the release process, permissions and approvals.
+- **User docs:** the README and user guides, for step 3's version statements.
 
 ## Gate
 
@@ -32,14 +33,17 @@ Run only when all of these are true:
 - Each Idea, Tweak and Bug is `done`, because only accepted work ships. Otherwise, stop and name the ones the Managing Intelligence hasn't accepted.
 - The `## Worktrees` record on each Tweak, each Bug and each Idea's Plan shows every repo merged and its worktrees removed, or says `none`, because unmerged work isn't in the release. Otherwise, stop and suggest teardown-worktree, or the Managing Intelligence's merge for a Tweak or Bug.
 - Each main checkout in those `## Worktrees` records is on the branch the guide releases from, with no uncommitted changes to tracked files, so the release holds only merged work. Otherwise, stop and tell the Managing Intelligence which ones aren't.
+- The guide names the Project's "works with" spot, the one user doc stating which versions of other tools each release works with, or the user docs state no such pairing, because scattered pairings go stale apart. Otherwise, stop and suggest project-setup to name one.
 
 ## Steps
 
 1. **Find what a new gate would block.** When the release adds or tightens a gate that other work runs under, such as a merge check, a locked-file list or default, a required setting or a review rule that blocks, check the new rule against the pending work of each Project it will govern: its open tickets and its branches under `<Project Folder>/.worktrees/`. Check on copies when a check writes, because that work belongs to other Runs. Find those Projects by their `.sdlc/project_settings.md` or `.worktrees/` folder on each host the release installs to, and ask the Managing Intelligence for any others, because a Project using only default settings may have neither. Continue only when it blocks nothing, or when the Managing Intelligence confirms each block is intended and its Project's owner has been told, because a gate installed onto pending work stops other Projects at once.
 
-2. **Follow the release process** in the guide's order, with its readiness checks and permissions. Stop at any unmet condition, because the Project controls release readiness. For a step that needs a named human's approval, stop and ask the Managing Intelligence to get it, and continue only on that human's answer, because an AI acting as Managing Intelligence can't give it.
+2. **Follow the release process** in the guide's order, with its readiness checks and permissions, doing step 3 before its first publishing step. Stop at any unmet condition, because the Project controls release readiness. For a step that needs a named human's approval, stop and ask the Managing Intelligence to get it, and continue only on that human's answer, because an AI acting as Managing Intelligence can't give it.
 
-3. **Check the result** as the guide requires, so the report reflects what was released.
+3. **Update version statements**, because users install what the docs name. Run any command the guide names for checking the docs' version statements, stopping if it fails, and check by hand only what it doesn't cover, because the Project already checks the rest. Set any "works with" spot to the version you release and, for each paired tool, its current version or a pointer to where that tool publishes which versions it works with, because a restated version goes stale when that tool releases; ask the Managing Intelligence for any version the guide's checks don't confirm, and commit the spot into the release as the guide's permissions allow, stopping if they don't, because an uncommitted edit doesn't ship. Every other user-doc statement of the current version must name the version you release, and every other pairing must point to the spot rather than repeat versions, because copies drift; stop on any that doesn't, naming it, so the Managing Intelligence routes its fix through doc review. Changelog entries are history.
+
+4. **Check the result** as the guide requires, so the report reflects what was released.
 
 ## Child Agents
 
@@ -47,7 +51,7 @@ None: you follow the guide yourself.
 
 ## Writes
 
-The files, release artifacts and ticket changes specified by `guide:release-guide.md`. Leave Idea, Tweak and Bug statuses unchanged, because the Managing Intelligence owns them.
+The files, release artifacts and ticket changes specified by `guide:release-guide.md`, its "works with" spot included. Leave Idea, Tweak and Bug statuses unchanged, because the Managing Intelligence owns them.
 
 ## Done
 
