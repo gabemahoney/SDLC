@@ -26,7 +26,7 @@ Put shared Project guidance in `<Project Folder>/.sdlc/`, code-folder-specific g
 
 ## Protected rules
 
-Only you change or waive your rules: the files the `protected_rules` setting lists (by default every guide copy, the files they point to and both settings files), documented product design and your recorded directions, such as approved Idea, Tweak or PRD text. Agents never edit a listed file or decline a finding that work breaks one of these rules, however small; they report the change they need, with its text. An AI Managing Intelligence tells you why, then makes the edit itself once you approve; your host may enforce this with read-only sandboxes and a permission prompt only you answer. A branch that changes a listed file merges only with your recorded OK. Put directions meant for later work into a guide this way, because agents read guides, not every ticket.
+Only you change or waive your rules: the files the `protected_rules` setting lists (by default every guide copy and both settings files; list a file a guide points to if you want it protected too), documented product design and your recorded directions, such as approved Idea, Tweak or PRD text. Agents never edit a listed file or decline a finding that work breaks one of these rules, however small; they report the change they need, with its text. An AI Managing Intelligence tells you why, then makes the edit itself once you approve; your host may enforce this with read-only sandboxes and a permission prompt only you answer. A branch that changes a listed file merges only with your recorded OK. Put directions meant for later work into a guide this way, because agents read guides, not every ticket.
 
 ## Example: point to repository guidance
 

@@ -188,7 +188,7 @@ A proposal is a reporter's or source's suggested fix, implementation or answer, 
 
 Protected rules are the files `setting:protected_rules` lists, documented product design and the User's recorded directions: approved Idea, Tweak or PRD text and any direction a ticket attributes to the User. Only the User changes or waives one, however small the departure, because they are the User's decisions. A waiver counts only when the ticket quotes the User with a date, under `## Guide exceptions` for a guide rule.
 
-`setting:protected_rules` lists one file per line, absolute or relative to the Project Folder, a repo file's path covering its worktree copies, and each pointer guide's target. Unset, it means every Guidance Document copy, the files they point to and both settings files.
+`setting:protected_rules` lists one file per line, absolute or relative to the Project Folder, a repo file's path covering its worktree copies. Unset, it means every Guidance Document copy and both settings files, not the files guides point to, because many of those are ordinary docs; list a pointed-to file to protect it.
 
 - No Main Agent or Child Agent edits a listed file, except one project-setup creates; one needing a change reports it as a gap, with the proposed text. An AI Managing Intelligence tells the User why, then makes the edit itself once the User approves, committing a repo file in its main checkout; a host may enforce this with read-only sandboxes and a permission prompt only the User answers. A person acting as Managing Intelligence is the User.
 - A branch that changes a listed file merges only with the User's recorded OK; teardown-worktree's Gate checks this, as the Managing Intelligence does before its own merges.
