@@ -72,7 +72,7 @@ Ordinary-test rules exclude models, because percentages and test economy cannot 
 ### TLA+ and Apalache
 
 - Never accept a verdict from `--smt-encoding=arrays`, because 0.63.0 reported a spurious counterexample under it.
-- Never use Apalache's deadlock check, including in place of `ENABLED`, because 0.63.0 missed a known deadlock and its manual calls deadlock detection imprecise.
+- Never use Apalache's deadlock check, including in place of `ENABLED`, because 0.63.0 missed a known deadlock: it reports one only when no state in the checked set has a step.
 - Beyond the checks `~/.sdlc/install/workflow.md`'s Inductive check term requires, typecheck; run consecution from a field-wise generator of every typed state, and again under `--smt-encoding=funArrays`; check each action property as an action invariant `P \/ v' = v`; and write each `ENABLED` by hand, with a negative control that must fail, because each pass alone can be vacuous or an encoding bug.
 - Replay any counterexample that decides a verdict as a concrete initial state, because a trace or its decoding can be wrong.
 - Check a copy rewritten for Apalache, which doesn't support `CHOOSE`, `ENABLED` or recursion as TLC does and needs typed values. Mark every edit `APA-<n>` in it, because review must show the copy keeps the original's meaning. Replace `CHOOSE` with an IF-chain or fold, checked equal to the original on its inputs; replace `<<>>` with a typed sentinel; type sets of records field by field, checked equivalent to the record-set form; and give constants with `OVERRIDE_*` and `--cinit` ranging over every scenario, so one run covers them all.
