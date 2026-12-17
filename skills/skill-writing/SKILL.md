@@ -1,11 +1,11 @@
 ---
 name: skill-writing
-description: "Use when writing, revising or reviewing plain-English text an Agent follows, such as a skill, prompt or agent guide: a Project's Wording work."
+description: "Use when writing, revising or reviewing plain-English text a Project ships for Agents to follow, such as a skill, prompt or agent guide: a Project's Wording work."
 ---
 
 # skill-writing
 
-You use these rules to write or review text an Agent follows, such as a Project's skills, prompts and agent guides, in place of engineering and test guidance, because tests can't show that such text is clear or consistent. In SDLC this is Wording work, as `~/.sdlc/install/workflow.md` defines it.
+You use these rules to write or review text a Project ships for Agents to follow, such as its skills, prompts and agent guides, in place of engineering and test guidance written for code, alongside any rule the Project's own guides set for such text, because tests can't show that such text is clear or consistent. In SDLC this is Wording work, as `~/.sdlc/install/workflow.md` defines it.
 
 ## Keep what matters
 
@@ -36,7 +36,7 @@ You use these rules to write or review text an Agent follows, such as a Project'
 
 ## Checklist
 
-Check each section above and these before reporting, so review covers the rules without a second copy:
+Check each section above and these after each review round and before reporting, so review covers the rules without a second copy:
 
 - [ ] Keep what matters: preservation, scope and current requirements.
 - [ ] Write plainly: meaning, reasons and terminology.

@@ -18,7 +18,7 @@ Read this before changing any skill. Today's SDLC is effective and its skills ar
 - **Opinionated where it matters, flexible where it doesn't.** Fixed: ticket categories, the store hierarchy, status ownership, and the gates. Swappable: ticket system, intake, toolchain and Launcher, which live in settings, Guidance Documents and Protocol Files.
 
 ## What to keep from today's skills
-- **Proven guidance:** keep workflow and ticket contracts in skills; place craft in Guidance Documents and their default fallbacks so Projects can customize it.
+- **Proven guidance:** keep workflow and ticket contracts in skills; place craft in Guidance Documents and their default fallbacks so Projects can customize it. The exception is the shipped `skill-writing` method for Wording work, alongside which a Project's own guide rules for that text still apply.
 - **Proven process steps,** unless a goal above changes them.
 - **Strip only:**
   - bees-, tmux- or Claude-Code-specific mechanics, which move to Protocol Files;
@@ -59,7 +59,7 @@ Write and review every SDLC change with the shipped `skills/skill-writing/SKILL.
 
 ### Template
 
-Use this shape for workflow skills, keeping core sections in order and writing "None: <why>" for unused sections, so readers can find each contract. Add sections for ticket bodies, review judgement or integration gates where needed, so skill-specific contracts have a home.
+Use this shape for workflow skills, keeping core sections in order and writing "None: <why>" for unused sections, so readers can find each contract; a method skill no one launches, such as `skill-writing`, keeps its own shape. Add sections for ticket bodies, review judgement or integration gates where needed, so skill-specific contracts have a home.
 
 ```markdown
 ---
