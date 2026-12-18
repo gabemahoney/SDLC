@@ -41,9 +41,11 @@ Run only when all of these are true:
 2. **Plan each draft Task's Subtasks.** Launch the planners the Task needs, described below. Each reads its part's code, tests or docs and writes its Subtasks as `draft`, so your context lasts through the Epic. A small Task in one area with no open design choice may run as build-tweak does, with one `code-writer` and one `code-review` (see `## Pipeline` in the Task template); have the `code-writer-planner` plan it, or write its Subtask yourself when the Epic already specifies it. A Task that changes only Wording work, as `~/.sdlc/install/workflow.md` defines it, and the docs it leaves wrong is planned and runs that way too, with `## Pipeline` saying `wording`, and gets no test or doc planner, because tests can't show wording is clear and its executor fixes the docs it leaves wrong; when a Guidance Document rule requires tests for it, or code that loads the text relies on what it changes, such as a format the code parses, make it `single executor` instead. Review all of the Task's Subtasks together for overlaps, gaps, order and file conflicts between testing Subtasks. Send edits back to the planner that wrote them. Set the Subtasks `defined` when they are right. When a planner reports a rule this Task sets up that later Tasks must follow, put it in each affected Task's `## Context`, so its executors and reviewers see it. Assign each draft Task a `thinking_level:<label>` tag using the Thinking Level guidance below, because develop-epic uses it for the Task's executors.
    - If planning raises a product question or conflicts with the SRD, ask the Managing Intelligence, because planning follows the defined requirements.
 
-3. **Check the whole Epic with the `product-manager`.** Launch `product-manager` to review the saved Tasks and Subtasks. Judge every finding under the shared rule and review again after significant revisions. Check the Quality checklist below.
+3. **Map coverage.** Under `## Coverage map` on the Epic, list each of its acceptance criteria and each requirement its `## Work` or `## Findings` names, each against the Task and the test level from `guide:test-guide.md` that covers it, or for work tests can't check, such as a wording or documentation Task, the review that does, because a hole found here costs less than one found in review. Plan work for any row left uncovered, and update the map whenever you revise the Tasks.
 
-4. **Finalize the Epic.** Re-check the Plan's Gate condition, because an SRD revision may have paused planning. Only once any `product-manager` findings you accepted are fixed and the Quality checklist passes, set draft Subtasks and Tasks `defined`, then the Epic `defined`.
+4. **Check the whole Epic with the `product-manager`.** Launch `product-manager` to review the saved Tasks and Subtasks and check the coverage map against them. Judge every finding under the shared rule and review again after significant revisions. Check the Quality checklist below.
+
+5. **Finalize the Epic.** Re-check the Plan's Gate condition, because an SRD revision may have paused planning. Only once any `product-manager` findings you accepted are fixed and the Quality checklist passes, set draft Subtasks and Tasks `defined`, then the Epic `defined`.
 
 ## Child Agents
 
@@ -52,14 +54,14 @@ Start each planner fresh for each Task and reuse it for edits to its Subtasks, s
 - **`code-writer-planner`:** Launch for each Task needing source code changes. Expect implementation Subtasks grounded in the code and engineering guidance.
 - **`test-writer-planner`:** Launch for each Task needing tests, once any implementation Subtasks it needs are available. Expect `test-writer` Subtasks for the unit and integration coverage `guide:test-guide.md` requires and fixture planning. develop-epic's `test-review` checks test quality independently.
 - **`doc-writer-planner`:** Launch for each Task affecting source, user-facing behaviour, installation, setup or documentation. Expect documentation Subtasks allowed by the doc-writing guide, or a reason none are needed. Skip it, recording the skip as `~/.sdlc/install/workflow-agents.md`'s Steps sized to the work says, when another Task's `## Work` already owns all of this Task's docs, because its run would write nothing.
-- **`product-manager`:** Launch after saving the Epic's Tasks and Subtasks. Expect an independent check that the work meets (and does not exceed) the requirements and is in proportion to them, including duplicated tests, with references and suggested fixes.
+- **`product-manager`:** Launch after saving the Epic's Tasks, Subtasks and coverage map. Expect an independent check that the work meets (and does not exceed) the requirements and is in proportion to them, including duplicated tests, with references and suggested fixes.
 
 ## Writes
 
 - **Tasks:** children of the Epic in the Plans store. New and revised Tasks start `draft`. Each gets a `thinking_level:<label>` tag. Record Dependencies so execution follows the required order.
 - **Subtasks:** planners, or you for a single-executor or wording Task, write them as `draft` children of their Tasks, using the planners' Subtask templates. You review them and set them `defined` in step 2. Record Dependencies so execution follows the required order.
 - **Revised work:** reset affected Tasks and Subtasks to `draft`, even if previously `active` or `done`, so develop-epic executes the revised work. Have planners revise the Subtasks. Delete obsolete unimplemented work.
-- **The Epic and its draft children:** set to `defined` in step 4. Record unfinished writing under `## Progress` on the Epic, so a later Run can resume it. Record repaired review findings under `## Progress`, and declined or unaddressed ones with reasons under `## Declined findings`, on the Task or Epic they concern.
+- **The Epic and its draft children:** set to `defined` in step 5. Record unfinished writing under `## Progress` on the Epic, so a later Run can resume it. Record repaired review findings under `## Progress`, and declined or unaddressed ones with reasons under `## Declined findings`, on the Task or Epic they concern.
 
 ## Retrospective notes
 
@@ -109,7 +111,7 @@ When unsure between two levels, choose the higher one.
 
 ## Quality checklist
 
-- [ ] The Tasks cover the Epic's acceptance criteria and follow the PRD, SRD and recorded Managing Intelligence decisions.
+- [ ] The coverage map gives every acceptance criterion and requirement the Epic names a Task and a test level or review, and the Tasks follow the PRD, SRD and recorded Managing Intelligence decisions.
 - [ ] Every planned change serves the requirements or applicable Guidance Documents, and its size fits the outcome.
 - [ ] Each Task's `## Context` names what it serves, as the Task template says.
 - [ ] Prerequisite and sibling Epic work is accounted for, and each Task has a coherent outcome, a bundled Task's being its listed fixes, and the Dependencies it needs.
