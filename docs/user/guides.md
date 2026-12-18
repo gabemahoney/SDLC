@@ -26,7 +26,7 @@ Put shared Project guidance in `<Project Folder>/.sdlc/`, code-folder-specific g
 
 ## Respected rules
 
-Every agent follows your rules: every guide, the files guides point to, documented product design and your recorded directions, such as approved Idea, Tweak or PRD text. Only you change or waive one, so agents never decline a finding that work breaks one, however small, locked file or not. A waiver of any of these counts only when a ticket the work belongs to quotes you with a date under `## Guide exceptions`, so later agents can check it. Put directions meant for later work into a guide or a file it points to, because agents read guides, not every ticket.
+Every agent follows your rules: every guide, the files guides point to, documented product design and your recorded directions, such as approved Idea, Tweak or PRD text. Documented product design is the design your Project's docs and SRDs describe. Only you change or waive one of these rules, so agents never decline a finding that work breaks one, however small, locked file or not. Within the scope of an Idea's approved PRD, though, the software design (what an SRD covers) that docs and SRDs describe, an earlier accepted Idea's included, is not one of these rules, apart from your directions it records; guides and the files they point to stay yours even where they set software design. The Managing Intelligence changes that design and has write-srd record the change on that Idea's SRD. A waiver of any of these counts only when a ticket the work belongs to quotes you with a date under `## Guide exceptions`, so later agents can check it. Put directions meant for later work into a guide or a file it points to, because agents read guides, not every ticket.
 
 ## Locked files
 

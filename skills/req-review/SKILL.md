@@ -23,7 +23,7 @@ A PRD or SRD Doc ID.
 - **Settings:** supplied by the Main Agent, for configuration.
 - **Protocols:** your Agent Protocol File (`protocol:agent-claude-code.md`, `protocol:agent-codex.md` or `protocol:agent-cursor.md`) and the Ticket System Protocol File selected by `setting:ticket_system`, supplied by the Main Agent, for operations.
 - **Doc, Idea and supporting Docs:** for requirements, context and decisions; the approved PRD and Model Docs for SRD coverage and modelling evidence.
-- **Guidance:** `guide:engineering-best-practices.md`, `guide:doc-writing-guide.md` and `guide:test-guide.md` for Project constraints in both PRD and SRD reviews, with the files they point to, documented product design and the User's directions on the Idea and its Docs, for the other respected rules.
+- **Guidance:** `guide:engineering-best-practices.md`, `guide:doc-writing-guide.md` and `guide:test-guide.md` for Project constraints in both PRD and SRD reviews, with the files they point to, documented product design and the User's directions on the Idea and its Docs, for the other respected rules, less the software design that `~/.sdlc/install/workflow.md`'s Respected rules leaves to the Managing Intelligence.
 
 Also read the Project's code, tests and any linked Research tickets as the work needs.
 
@@ -56,7 +56,7 @@ Value content over form. Prefer concise, direct requirements and clear organizat
 
 Check the relevant code and docs as well as the requirements. Review for:
 
-- **Respected-rule conflicts:** Check both PRDs and SRDs against the respected rules Required Reading names. Report as **major** every conflict that neither a User change replaces nor a `## Guide exceptions` entry waives, as `~/.sdlc/install/workflow.md`'s Respected rules says, so the User settles it, through the Managing Intelligence, before approval.
+- **Respected-rule conflicts:** Check both PRDs and SRDs against the respected rules Required Reading names. Report as **major** every conflict that neither a User change replaces nor a `## Guide exceptions` entry waives, as `~/.sdlc/install/workflow.md`'s Respected rules says, so the User settles it, through the Managing Intelligence, before approval. Report an SRD's departure from an earlier accepted Idea's SR or documented software design that it doesn't record as a Managing Intelligence decision, so the Managing Intelligence decides it.
 - **Consistency:** statements agree, terms keep their meanings, and control flows have complete outcomes without unintended gaps or cycles. When an SRD is reviewed, it agrees with the PRD and covers every PRD acceptance criterion.
 - **Completeness:** requirements state the dependencies, assumptions, boundaries and expected behaviour for relevant edge cases and errors. Cover the decisions this change needs in proportion to the Idea.
 - **Testability:** each requirement has clear acceptance criteria and observable outcomes. Performance, security, scalability and other non-functional requirements have measures grounded in a stated need or existing constraint.
