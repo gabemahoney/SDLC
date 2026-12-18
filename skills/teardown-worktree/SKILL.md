@@ -15,13 +15,13 @@ Read these whole first, with a file-read tool or shell reads small enough not to
 
 ## Input
 
-An Idea, Tweak or Bug ID.
+An Idea, Tweak or Bug ID. For a bundle, any one of its IDs, because each ticket's `## Worktrees` lists every bundled ID.
 
 ## Required Reading
 
 - **Settings:** Project and defaults, for configuration.
 - **Protocols:** your Agent Protocol File (`protocol:agent-claude-code.md`, `protocol:agent-codex.md` or `protocol:agent-cursor.md`), `protocol:launcher.md` and `protocol:ticket.md`, for operations.
-- **The Idea's Plan, or the Tweak or Bug:** its `## Worktrees` record, for each repo's worktree, branch and base branch, and what earlier Runs already did.
+- **The Idea's Plan, or the Tweak or Bug:** its `## Worktrees` record, for each repo's worktree, branch and base branch, any bundled tickets, and what earlier Runs already did.
 
 ## Gate
 
@@ -49,6 +49,6 @@ None: you merge and clean up yourself.
 
 ## Done
 
-Report the ticket's ID, which repos merged (locally, not pushed), and anything left with the reason. Once every repo has merged, suggest release.
+Report each ticket's ID, which repos merged (locally, not pushed), and anything left with the reason. Once every repo has merged, suggest release.
 
 End with Tool feedback, as `~/.sdlc/install/workflow.md` says.

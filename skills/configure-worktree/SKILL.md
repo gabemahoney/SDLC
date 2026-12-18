@@ -1,6 +1,6 @@
 ---
 name: configure-worktree
-description: "Create or reuse a branch and worktree for an Idea, Tweak or Bug in every repo it changes, and record them on the Idea's Plan or the Epic, Tweak or Bug. Takes an Idea, Epic, Tweak or Bug ID."
+description: "Create or reuse a branch and worktree for an Idea, Tweak or Bug in every repo it changes, and record them on the Idea's Plan or the Epic, Tweak or Bug. Takes an Idea, Epic, Tweak or Bug ID, or a bundle's Tweak or Bug IDs."
 ---
 
 # configure-worktree
@@ -11,11 +11,11 @@ You give an Idea, Tweak or Bug its own branch and worktree in every repo it chan
 
 ## Loading SDLC
 
-Read these whole first, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations and `~/.sdlc/install/workflow-worktrees.md` for worktrees and merges. For an Epic input, also read `~/.sdlc/install/workflow-flows.md` for SRD revisions.
+Read these whole first, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations and `~/.sdlc/install/workflow-worktrees.md` for worktrees and merges. For an Epic input or a bundle, also read `~/.sdlc/install/workflow-flows.md` for SRD revisions and Bundles.
 
 ## Input
 
-An Idea, Tweak or Bug ID, and any repos the caller names. Given an Epic ID instead, give that Epic its own worktrees, as `~/.sdlc/install/workflow-worktrees.md`'s Parallel Epics says.
+An Idea, Tweak or Bug ID, and any repos the caller names. Given an Epic ID instead, give that Epic its own worktrees, as `~/.sdlc/install/workflow-worktrees.md`'s Parallel Epics says. Given several Tweak or Bug IDs, set up one bundle's shared worktrees as `~/.sdlc/install/workflow-flows.md`'s Bundles rule says; then each must pass the Gate, and every step and record covers each ticket.
 
 ## Required Reading
 
@@ -51,6 +51,6 @@ While you work, note under `## Retrospective notes` on your ticket, with evidenc
 
 ## Done
 
-Report the ticket's ID and worktree paths, or `none`, and suggest the skill that needs them next: write-epic for a new Plan's first `draft` Epic or a `draft` Epic input, develop-epic for another Epic input or if it sent you here, build-tweak for a Tweak, or fix-bug for a Bug.
+Report each ticket's ID and worktree paths, or `none`, and suggest the skill that needs them next: write-epic for a new Plan's first `draft` Epic or a `draft` Epic input, develop-epic for another Epic input or if it sent you here, build-tweak for a Tweak, or fix-bug for a Bug.
 
 End with Tool feedback, as `~/.sdlc/install/workflow.md` says.
