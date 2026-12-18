@@ -28,10 +28,11 @@ An Idea, Tweak or Bug ID. For a bundle, any one of its IDs, because each ticket'
 Run only when all of these are true:
 
 - The Idea, Tweak or Bug is `done`, and so is every ticket bundled on its branch, because only accepted work goes back to the base branch. Otherwise, stop and report which isn't.
-- The Idea's Plan or the Tweak or Bug has a `## Worktrees` record, and for a bundle every bundled ticket's record names the same repos and branches, because you merge from one of them. Otherwise, stop and tell the Managing Intelligence, because there is nothing recorded to merge. If it says `none`, change nothing and suggest release, because no repo changed.
+- The Idea's Plan or the Tweak or Bug has a `## Worktrees` record. Otherwise, stop and tell the Managing Intelligence, because there is nothing recorded to merge. If it says `none`, change nothing and suggest release, because no repo changed.
+- For a bundle, every bundled ticket's record names the same repos, branches, base branches and bundled IDs. Otherwise, stop and tell the Managing Intelligence which differ, because records that disagree can't show what to merge.
 - The main checkouts and worktrees still to merge are on their recorded branches with no uncommitted changes, because merging could otherwise mix in or lose someone's work. Otherwise, stop and tell the Managing Intelligence which ones aren't.
 - No agent is still working in its worktrees, because you remove them. Otherwise, stop and tell the Managing Intelligence.
-- In each repo, `git diff --name-only --no-renames <base>...<branch>` lists no file `setting:locked_files` names, unless a ticket on the branch records the User's OK for it, because only the User changes those (`~/.sdlc/install/workflow.md`'s Locked files). Otherwise, stop and tell the Managing Intelligence which files changed; once it makes any wanted change itself and merges the base into the branch, keeping the base's copy, the diff clears.
+- In each repo, `git diff --name-only --no-renames <base>...<branch>` lists no file `setting:locked_files` names, unless the ticket, or for a bundle any bundled ticket, records the User's OK for it, because only the User changes those (`~/.sdlc/install/workflow.md`'s Locked files). Otherwise, stop and tell the Managing Intelligence which files changed; once it makes any wanted change itself and merges the base into the branch, keeping the base's copy, the diff clears.
 
 ## Steps
 

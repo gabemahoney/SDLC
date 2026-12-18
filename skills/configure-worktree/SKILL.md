@@ -15,7 +15,7 @@ Read these whole first, with a file-read tool or shell reads small enough not to
 
 ## Input
 
-An Idea, Tweak or Bug ID, and any repos the caller names. Given an Epic ID instead, give that Epic its own worktrees, as `~/.sdlc/install/workflow-worktrees.md`'s Parallel Epics says. Given several Tweak IDs or several Bug IDs, set up one bundle's shared worktrees as `~/.sdlc/install/workflow-flows.md`'s Bundles rule says; then each must pass the Gate, and every step and record covers each ticket.
+An Idea, Tweak or Bug ID, and any repos the caller names. Given an Epic ID instead, give that Epic its own worktrees, as `~/.sdlc/install/workflow-worktrees.md`'s Parallel Epics says. Given several Tweak IDs or several Bug IDs, set up a new bundle's shared worktrees as `~/.sdlc/install/workflow-flows.md`'s Bundles rule says; then each must pass the Gate, and every step and record covers each ticket.
 
 ## Required Reading
 

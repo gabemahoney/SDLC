@@ -15,7 +15,7 @@ Read these whole first, with a file-read tool or shell reads small enough not to
 
 ## Input
 
-A Bug ID, or several as `~/.sdlc/install/workflow-flows.md`'s Bundles rule describes; then each must pass the Gate, every step and record covers each Bug, and you use the Small pipeline, stopping at step 3 if a Bug doesn't fit it.
+A Bug ID, or several as `~/.sdlc/install/workflow-flows.md`'s Bundles rule describes. For several, or a Bug whose `## Worktrees` names a bundle, each must pass the Gate, every step and record covers each Bug, and you use the Small pipeline, stopping at step 3 if a Bug doesn't fit it.
 
 ## Required Reading
 
@@ -60,7 +60,7 @@ Start executors fresh each Run and reuse them for its fix rounds, so they keep t
 
 ## Writes
 
-Your Bugs, and the `## Worktrees` of the others in their bundle as `~/.sdlc/install/workflow-flows.md`'s Bundles says, are the only tickets you change, and no Child Agent writes them, because several work on them at once. Leave them `active` for the Managing Intelligence to test. Keep their `## Worktrees`, `## Progress` (including the deviations and documentation effects executors report), `## Regression evidence`, `## Checks` and `## Declined findings` current.
+Your Bugs are the only tickets you change, except each other bundled Bug's `## Worktrees`, as `~/.sdlc/install/workflow-flows.md`'s Bundles says, and no Child Agent writes them, because several work on them at once. Leave your Bugs `active` for the Managing Intelligence to test. Keep their `## Worktrees`, `## Progress` (including the deviations and documentation effects executors report), `## Regression evidence`, `## Checks` and `## Declined findings` current.
 
 ## Retrospective notes
 
