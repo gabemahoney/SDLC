@@ -50,7 +50,7 @@ End with Tool feedback, as `~/.sdlc/install/workflow.md` says.
 
 ## Review judgement
 
-Report every Guidance Document breach, however small, including of a budget or invariant its ticket doesn't mention, because a change can pass its ticket and still break one. Skip those an entry in `## Guide exceptions` covers on the ticket you're reviewing or its parents, so review respects the User's exceptions, approved through the Managing Intelligence.
+Report every Guidance Document breach, however small, including of a budget or invariant its ticket doesn't mention, because a change can pass its ticket and still break one. Skip any breach of a respected rule that an entry in `## Guide exceptions` covers where `~/.sdlc/install/workflow.md`'s Respected rules says a waiver counts, so review respects the User's exceptions, approved through the Managing Intelligence.
 
 Focus on substantive, actionable issues in the assigned changes, in proportion to the requirements. Separate engineering defects from personal style preferences so review does not create unnecessary work.
 

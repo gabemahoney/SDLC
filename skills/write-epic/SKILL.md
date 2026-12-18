@@ -79,7 +79,7 @@ End with Tool feedback, as `~/.sdlc/install/workflow.md` says.
 ## Task template
 
 - `## Context`: explain why the Task exists and what prerequisite work it assumes, and name what it serves: SRD requirements, Guidance Document rules, or in a Round Feedback Epic a PRD requirement or the teardown-worktree conflict it resolves, because develop-epic builds only work that approved requirements or guidance cover.
-- `## Guide exceptions` (only when one applies): quote the matching entries from the Epic, so planning preserves approved departures from the guides.
+- `## Guide exceptions` (only when one applies): quote the matching entries from the Epic, so planning preserves approved departures from respected rules.
 - `## Work`: state the work and affected code folders, following the SRD's decisions. When the Task changes existing behaviour, such as timing, defaults or outputs, name the change and tell its planners here to find the tests, docs, Wording work and code comments that rely on the old behaviour and give each needed update a Subtask, because planners read only their Task and these updates would otherwise surface only at the commit check or a later review.
 - `## Dependencies`: name Tasks that must finish first and explain why.
 - `## Pipeline` (only for a single-executor or wording Task): `single executor` and why, so develop-epic has one `code-writer` do its code, tests and docs and one `code-review` review them, or `wording`, so they do only its Wording work and the docs it leaves wrong.

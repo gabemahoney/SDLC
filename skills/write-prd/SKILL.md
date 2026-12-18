@@ -46,7 +46,7 @@ A revision that adds scope the Idea doesn't describe stops and returns to the Ma
 
 5. **Save the PRD** as described under Writes. Then read the Source References, letting the Idea's approved text win where one conflicts, as `~/.sdlc/install/workflow.md`'s Source Reference term says, and take any proposal, as its Proposals rule says. Record how a proposal's behaviour compares with yours under the PRD's `## Progress`, leaving out its design, because write-srd reads the PRD before taking it. Fold any change in through steps 3 and 4, then save again.
 
-6. **Review the PRD with `req-review`.** Take every conflict with `guide:engineering-best-practices.md`, `guide:doc-writing-guide.md` or `guide:test-guide.md` to the Managing Intelligence as a major finding for the User, because only the User may settle it. Judge other findings: fix them, decline minor findings that break no respected rule with reasons, or take product questions to the Managing Intelligence. Record each design lead you accept as one line on what's open in `srd-leads.md`, attached to the PRD through `protocol:ticket.md` and linked under the PRD's `## Artifacts`, because you own the PRD record. write-srd settles each lead, so the PRD text and Idea stay free of design. Expect many PRD findings to need product decisions. Save revisions and review again while the remaining findings are worth another round. Then hand the PRD to the Managing Intelligence for approval, reporting declined findings with their reasons.
+6. **Review the PRD with `req-review`.** Fix each respected-rule conflict in the Doc, or take one you keep to the Managing Intelligence as a major finding for the User, because only the User may waive the rule. Judge other findings: fix them, decline minor findings that break no respected rule with reasons, or take product questions to the Managing Intelligence. Record each design lead you accept as one line on what's open in `srd-leads.md`, attached to the PRD through `protocol:ticket.md` and linked under the PRD's `## Artifacts`, because you own the PRD record. write-srd settles each lead, so the PRD text and Idea stay free of design. Expect many PRD findings to need product decisions. Save revisions and review again while the remaining findings are worth another round. Then hand the PRD to the Managing Intelligence for approval, reporting declined findings with their reasons.
 
 ## Child Agents
 
@@ -54,7 +54,7 @@ A revision that adds scope the Idea doesn't describe stops and returns to the Ma
 
 ## Writes
 
-Record each approved guide exception once under `## Guide exceptions` on the PRD or SRD it concerns, stating the guide rule, what the spec does instead, why and the User's approval, quoted with its date, so later work preserves the decision.
+Record each waiver of a respected rule once under `## Guide exceptions` on the PRD, stating the rule, what the spec does instead, why and the User's approval, quoted with its date, so later work preserves the decision.
 
 Create or update the Idea's Doc titled `PRD`. Set it `draft` because a new or revised PRD needs approval. Record repaired review findings and any proposal comparison under `## Progress`, and declined or unaddressed ones with their reasons under `## Declined findings`, on the PRD.
 

@@ -117,9 +117,9 @@ A proposal is a suggested fix, design or implementation, or a suggested answer t
 
 ### Respected rules
 
-Respected rules are every guide in use, the files guides point to, documented product design and the User's recorded directions: approved Idea, Tweak or PRD text and any direction a ticket attributes to the User; a proposal, as Proposals defines it, is not a direction. Every Agent and the Managing Intelligence follows them, locked or not, and only the User changes or waives one, however small the departure, because they are the User's decisions. A waiver counts only when the ticket quotes the User with a date, under `## Guide exceptions` for a guide rule.
+Respected rules are every guide in use, the files guides point to, documented product design and the User's recorded directions: approved Idea, Tweak or PRD text and any direction a ticket attributes to the User; a proposal, as Proposals defines it, is not a direction. Every Agent and the Managing Intelligence follows them, locked or not, and only the User changes or waives one, however small the departure, because they are the User's decisions. A change the User makes through approved Idea, Tweak or PRD text, or a later direction, replaces the rule and needs no waiver. A waiver of any respected rule counts only when a ticket the work belongs to (its own ticket, its parents, its Idea and the Idea's PRD and SRD, and, for a whole Idea, any ticket in its Plan) quotes the User with a date under `## Guide exceptions`, naming the rule, so writers record and reviewers check every waiver in one section.
 
-- No Main Agent or AI Managing Intelligence declines or settles a finding that work breaks a respected rule: fix the work, or the Managing Intelligence asks the User and records the answer, because declining it would waive the rule for the User.
+- No Main Agent or AI Managing Intelligence declines or settles a finding that work breaks a respected rule: fix the work, or the Managing Intelligence asks the User, because declining it would waive the rule for the User. Whoever owns the ticket's record, or the Managing Intelligence when no Run does, writes any waiver under its `## Guide exceptions`, not `## Decisions`.
 - Record a User direction meant for later work in a guide or a file it points to, because gates read guides, not every ticket.
 
 ### Locked files

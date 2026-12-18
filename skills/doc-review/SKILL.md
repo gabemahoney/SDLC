@@ -59,7 +59,7 @@ End with Tool feedback, as `~/.sdlc/install/workflow.md` says.
 
 ## Review judgement
 
-Report every Guidance Document breach, however small, except those an entry in `## Guide exceptions` covers on the ticket you're reviewing or its parents, so review respects the User's exceptions, approved through the Managing Intelligence.
+Report every Guidance Document breach, however small, except those an entry in `## Guide exceptions` covers where `~/.sdlc/install/workflow.md`'s Respected rules says a waiver counts, so review respects the User's exceptions, approved through the Managing Intelligence.
 
 Tag every finding with one level, so your Main Agent can weigh it:
 - **blocker:** it's wrong: false, outdated, or missing something a reader needs.
