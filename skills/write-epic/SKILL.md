@@ -72,7 +72,7 @@ While you work, note under `## Retrospective notes` on your ticket, with evidenc
 
 Report the Epic's ID, and any `product-manager` findings left unaddressed with the reason.
 
-Suggest develop-epic on this Epic once every Epic it depends on is `done` and merged.
+Suggest develop-epic on this Epic once every Epic it depends on is `done` and merged, as `~/.sdlc/install/workflow-worktrees.md`'s Parallel Epics says.
 
 End with Tool feedback, as `~/.sdlc/install/workflow.md` says.
 

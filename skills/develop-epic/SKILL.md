@@ -110,7 +110,7 @@ In a Task of bundled fixes, have reviewers name the fix each finding concerns, s
 
 If the Epic changed no code, its commit checks are the gate. Otherwise, after its last Task commits, wait for a passing full run on the final commit, following `guide:test-guide.md`, because the Epic hands off only working code. Reuse the suites a background run on that commit passes, waiting for it if it hasn't ended, and run the suites it left out; otherwise let any run in progress end, read it, then start one on the final commit. Save output to a file and read only failures to preserve context. Record commands, exit statuses and output paths under `## Checks` on the Epic.
 
-Keep the Epic `active` until suites pass, as `~/.sdlc/install/workflow-checks.md`'s Checks rule says. If suites cannot run, ask the Managing Intelligence.
+Keep the Epic `active` until suites pass, as `~/.sdlc/install/workflow-checks.md`'s Checks rule and `~/.sdlc/install/workflow.md`'s Failing tests say. If suites cannot run, ask the Managing Intelligence.
 
 Route every failure you fix into a fix Task, because each Task gets one commit: a failure only in tests needs test-writer, then test-review, and any other goes through the Task pipeline. Start a new full run once all repairs are committed, as the Checks rule says.
 

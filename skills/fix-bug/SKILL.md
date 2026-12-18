@@ -103,6 +103,6 @@ In the docs-only and Wording pipelines, and for any scenario or noted failure on
 
 For a fix that changes code, you wait for a passing full run, as `~/.sdlc/install/workflow-checks.md`'s Checks rule defines it, on exactly the change you will commit, following `guide:test-guide.md`, because the Managing Intelligence tests only working code; otherwise the commit check is the gate. Keep the output somewhere that survives the worktrees' removal.
 
-The gate passes only when suites pass, as `~/.sdlc/install/workflow-checks.md`'s Checks rule says. If suites can't run, ask the Managing Intelligence.
+The gate passes only when suites pass, as `~/.sdlc/install/workflow-checks.md`'s Checks rule and `~/.sdlc/install/workflow.md`'s Failing tests say. If suites can't run, ask the Managing Intelligence.
 
 Send failures back through step 5, so every change is reviewed and checked before it's committed, then repeat step 6 once for all repairs, as `~/.sdlc/install/workflow-checks.md`'s Checks rule says.
