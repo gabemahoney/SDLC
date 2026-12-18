@@ -11,7 +11,7 @@ You follow write-idea and write the product requirements for write-srd and plann
 
 ## Loading SDLC
 
-Read all of `~/.sdlc/install/workflow.md` first for shared rules, settings and file locations, using a file-read tool or shell reads small enough not to be cut, because shells cut long output.
+Read these whole first, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-flows.md` for the flows and approvals, `~/.sdlc/install/workflow-intake.md` for intakes and Resolvers, `~/.sdlc/install/workflow-agents.md` for Child Agents, steps and Thinking Levels and `~/.sdlc/install/workflow-reviews.md` for review findings.
 
 ## Input
 
@@ -23,7 +23,7 @@ An Idea ID.
 - **Protocols:** your Agent Protocol File (`protocol:agent-claude-code.md`, `protocol:agent-codex.md` or `protocol:agent-cursor.md`), `protocol:launcher.md` and the Ticket System Protocol File selected by `setting:ticket_system`, for operations.
 - **Idea and its existing Docs:** for requirements and existing PRD and SRD context.
 - **Template:** `setting:prd_template`, for PRD structure.
-- **Resolvers:** the files selected by Intakes and Resolvers in `~/.sdlc/install/workflow.md`, for source instructions and prerequisites, so optional custom mappings and shipped Resolvers work alike.
+- **Resolvers:** the files selected as `~/.sdlc/install/workflow-intake.md` says, for source instructions and prerequisites, so optional custom mappings and shipped Resolvers work alike.
 
 Also read the Project's code, tests and any linked Research tickets as the work needs.
 
@@ -69,7 +69,7 @@ While you work, note under `## Retrospective notes` on your ticket, with evidenc
 
 Report the PRD's ID, anything left unaddressed with the reason, and each proposal you left out, with its source.
 
-The PRD remains `draft` and awaits the Managing Intelligence's approval. The Managing Intelligence sets it `defined` on approval. If the Idea has an SRD, suggest write-srd's revision next and no build work before it, as `~/.sdlc/install/workflow.md`'s SRD revisions rule says.
+The PRD remains `draft` and awaits the Managing Intelligence's approval. The Managing Intelligence sets it `defined` on approval. If the Idea has an SRD, suggest write-srd's revision next and no build work before it, as `~/.sdlc/install/workflow-flows.md`'s SRD revisions rule says.
 
 End with Tool feedback, as `~/.sdlc/install/workflow.md` says.
 

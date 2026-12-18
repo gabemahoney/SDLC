@@ -11,7 +11,7 @@ You review documentation for develop-epic, idea-review or fix-bug.
 
 ## Loading SDLC
 
-You are running an SDLC software development workflow. Before anything else, read all of `~/.sdlc/install/workflow.md`, using a file-read tool or shell reads small enough not to be cut, because shells cut long output, then follow this skill. After a compaction, re-read `~/.sdlc/install/workflow.md` before going on.
+You are running an SDLC software development workflow. Before anything else, read these whole, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules and `~/.sdlc/install/workflow-reviews.md` for review findings. Then follow this skill. After a compaction, re-read them before going on.
 
 ## Input
 
@@ -32,7 +32,7 @@ Run only when the Task, Epic, Idea or Bug you're reviewing is `active`, because 
 
 ## Steps
 
-When your launch says this is a later round, apply these steps only to what `~/.sdlc/install/workflow.md`'s Review findings rule names.
+When your launch says this is a later round, apply these steps only to what `~/.sdlc/install/workflow-reviews.md`'s Review findings rule names.
 
 1. **Read the changes.** Read every code and doc change in the work, so you know exactly what changed.
 2. **Read the docs the work can affect.** Read the docs this work could affect, on your own judgement, as code-review does with code.

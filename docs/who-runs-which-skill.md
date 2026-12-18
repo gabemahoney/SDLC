@@ -89,4 +89,4 @@ flowchart LR
   M --> C3["product-manager"]
 ```
 
-Each diagram shows the Child Agents a skill may launch; `workflow/workflow.md`'s Steps sized to the work says which may be skipped.
+Each diagram shows the Child Agents a skill may launch; `workflow/workflow-agents.md`'s Steps sized to the work says which may be skipped.

@@ -18,7 +18,7 @@ Codex CLI:    skills/<name>/ -> ~/.agents/skills/<name>/
               (--repo: <repo>/.agents/skills)
 Cursor:       skills/<name>/ -> ~/.cursor/skills/<name>/
               (--repo: <repo>/.cursor/skills)
-Shared:       workflow/workflow.md -> ~/.sdlc/install/workflow.md
+Shared:       workflow/*.md -> ~/.sdlc/install/
               templates/, intakes/, resolvers/ -> ~/.sdlc/install/ (also with --repo)
               doc-templates/ -> ~/.sdlc/install/doc-templates/ (also with --repo)
               protocols/    -> ~/.sdlc/install/protocols/ (includes launcher-*.md)
@@ -126,7 +126,7 @@ if [ "$INSTALL_CURSOR" -eq 1 ]; then install_cursor; fi
 
 # Main Agents and Child Agents share these instructions and selected protocols.
 run mkdir -p "$HOME/.sdlc/install"
-run cp "$SRC/workflow/workflow.md" "$HOME/.sdlc/install/workflow.md"
+run cp "$SRC"/workflow/*.md "$HOME/.sdlc/install/"
 for shared in templates intakes resolvers; do
   run mkdir -p "$HOME/.sdlc/install/$shared"
   run cp -R "$SRC/$shared/." "$HOME/.sdlc/install/$shared/"

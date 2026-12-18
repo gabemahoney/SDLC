@@ -11,7 +11,7 @@ You break one Epic into Tasks and Subtasks for develop-epic, after write-plan or
 
 ## Loading SDLC
 
-Read all of `~/.sdlc/install/workflow.md` first for shared rules, settings and file locations, using a file-read tool or shell reads small enough not to be cut, because shells cut long output.
+Read these whole first, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-flows.md` for the flows and approvals, `~/.sdlc/install/workflow-agents.md` for Child Agents, steps and Thinking Levels, `~/.sdlc/install/workflow-checks.md` for Build Commands and checks and `~/.sdlc/install/workflow-reviews.md` for review findings.
 
 ## Input
 
@@ -31,7 +31,7 @@ Also read the Project's code, tests and any linked Research tickets as the work 
 Run only when all of these are true:
 
 - The Epic is `draft`. If it isn't, stop and report its status.
-- Its Plan is `defined` or `active`, or the Epic is unpaused during an SRD revision, as `~/.sdlc/install/workflow.md` defines it. If not, stop and suggest write-plan.
+- Its Plan is `defined` or `active`, or the Epic is unpaused during an SRD revision, as `~/.sdlc/install/workflow-flows.md` defines it. If not, stop and suggest write-plan.
 
 ## Steps
 
@@ -51,7 +51,7 @@ Start each planner fresh for each Task and reuse it for edits to its Subtasks, s
 
 - **`code-writer-planner`:** Launch for each Task needing source code changes. Expect implementation Subtasks grounded in the code and engineering guidance.
 - **`test-writer-planner`:** Launch for each Task needing tests, once any implementation Subtasks it needs are available. Expect `test-writer` Subtasks for the unit and integration coverage `guide:test-guide.md` requires and fixture planning. develop-epic's `test-review` checks test quality independently.
-- **`doc-writer-planner`:** Launch for each Task affecting source, user-facing behaviour, installation, setup or documentation. Expect documentation Subtasks allowed by the doc-writing guide, or a reason none are needed. Skip it, recording the skip as `~/.sdlc/install/workflow.md`'s Steps sized to the work says, when another Task's `## Work` already owns all of this Task's docs, because its run would write nothing.
+- **`doc-writer-planner`:** Launch for each Task affecting source, user-facing behaviour, installation, setup or documentation. Expect documentation Subtasks allowed by the doc-writing guide, or a reason none are needed. Skip it, recording the skip as `~/.sdlc/install/workflow-agents.md`'s Steps sized to the work says, when another Task's `## Work` already owns all of this Task's docs, because its run would write nothing.
 - **`product-manager`:** Launch after saving the Epic's Tasks and Subtasks. Expect an independent check that the work meets (and does not exceed) the requirements and is in proportion to them, including duplicated tests, with references and suggested fixes.
 
 ## Writes

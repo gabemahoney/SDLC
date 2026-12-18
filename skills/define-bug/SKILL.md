@@ -11,7 +11,7 @@ You check a reported Bug is a real defect rather than intended behaviour, reprod
 
 ## Loading SDLC
 
-Read all of `~/.sdlc/install/workflow.md` first for shared rules, settings and file locations, using a file-read tool or shell reads small enough not to be cut, because shells cut long output.
+Read these whole first, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-flows.md` for the flows and approvals, `~/.sdlc/install/workflow-intake.md` for intakes and Resolvers and `~/.sdlc/install/workflow-agents.md` for Child Agents, steps and Thinking Levels.
 
 ## Input
 
@@ -26,7 +26,7 @@ A Bug ID.
 
 - **Documentation:** the Project's user and internal docs, such as its README, `docs/`, architecture docs and the PRDs and SRDs behind the feature, for its intended behaviour.
 
-Also read linked Research as needed, and only the code and tests the reported behaviour runs through, because everything you read stays in your context. Read any Source References through the Intakes and Resolvers selection in `~/.sdlc/install/workflow.md`, so validation uses custom mappings when set and shipped Resolvers otherwise, but only after recording what steps 1 and 2 found, as its Proposals rule says, because one may hold a proposal.
+Also read linked Research as needed, and only the code and tests the reported behaviour runs through, because everything you read stays in your context. Read any Source References through the selection `~/.sdlc/install/workflow-intake.md` describes, so validation uses custom mappings when set and shipped Resolvers otherwise, but only after recording what steps 1 and 2 found, as `~/.sdlc/install/workflow.md`'s Proposals rule says, because one may hold a proposal.
 
 ## Gate
 
@@ -41,7 +41,7 @@ Run only when all of these are true:
 
 2. **Reproduce the Bug** in the main checkouts, at the boundary where the real interaction happens and in the environment the Bug reports, because an isolated component test or a cleaner environment can miss the reported failure. Put scratch scripts and inputs in `<Project Folder>/.scratch/<Bug ID>/`, so tracked repository files stay unchanged; build output in the checkouts is fine. If reproducing it would need tracked repository files edited, use source evidence instead, citing the code and why it proves the conclusion. Record what ran and what it showed, keeping what you saw separate from what you infer. Size a suspected flaky test by running it the number of times `guide:test-guide.md` sets, or 50 times when it sets none, matching the default test guide, in the Project's configured check environment where `guide:build-commands.md` runs its tests, and record the run count, environment, failure rate and conditions of each failure under `## Reproduction`, so every flake is measured the same way and fix-bug can repeat the measurement. If a `setting:related_projects` scope file places its cause or fix in another Project, record why under `## Reproduction`, set or leave the Bug `draft` and report that Project in place of steps 3 and 4.
 
-3. **Write up the report** using `guide:bug-writing-guide.md`, from the original report and what you found, leaving out any proposal, so fix-bug has one current account of the defect. Keep its defects grouped as `~/.sdlc/install/workflow.md`'s Bug flow says, and suggest any split to the Managing Intelligence, because you update only this Bug.
+3. **Write up the report** using `guide:bug-writing-guide.md`, from the original report and what you found, leaving out any proposal, so fix-bug has one current account of the defect. Keep its defects grouped as `~/.sdlc/install/workflow-flows.md`'s Bug flow says, and suggest any split to the Managing Intelligence, because you update only this Bug.
 
 4. **Record the outcome** using the Bug sections below, once you have read its Source References and run step 1's direction check on any User direction found only there.
    - Waiting on the User as step 1 says, whatever else holds, or inconclusive: set or leave it `draft`, so fix-bug can't start on it, record what you couldn't establish, and ask the Managing Intelligence for guidance.

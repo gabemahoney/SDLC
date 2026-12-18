@@ -11,7 +11,7 @@ You review the Idea before the Managing Intelligence's acceptance. Each Run is o
 
 ## Loading SDLC
 
-Read all of `~/.sdlc/install/workflow.md` first for shared rules, settings and file locations, using a file-read tool or shell reads small enough not to be cut, because shells cut long output.
+Read these whole first, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-flows.md` for the flows and approvals, `~/.sdlc/install/workflow-agents.md` for Child Agents, steps and Thinking Levels and `~/.sdlc/install/workflow-reviews.md` for review findings.
 
 ## Input
 
@@ -25,7 +25,7 @@ An Idea ID.
 - **Model Docs' `## Checks`:** for during-build checks that haven't passed against the current SRD, because your handoff lists them.
 - **Guidance:** `guide:engineering-best-practices.md`, `guide:test-guide.md`, `guide:doc-writing-guide.md` and `guide:build-commands.md` for review standards in each repo.
 
-Also read any linked Research tickets as the work needs. Leave the Project's code and tests to your Child Agents, as `~/.sdlc/install/workflow.md`'s Context rule says.
+Also read any linked Research tickets as the work needs. Leave the Project's code and tests to your Child Agents, as `~/.sdlc/install/workflow-agents.md`'s Context rule says.
 
 ## Gate
 

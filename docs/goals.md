@@ -11,7 +11,7 @@ Read this before changing any skill. Today's SDLC is effective and its skills ar
 6. **Intake per Project:** how Ideas and Bugs come in is a setting.
 7. **Ideas span several repos.**
 8. **In proportion:** plans, code, tests and docs are sized to the change. More is not safer.
-9. **Fresh reads:** skills, `~/.sdlc/install/workflow.md` and Guidance Documents are read from disk on every Run, so changes need no restart.
+9. **Fresh reads:** skills, the workflow files in `~/.sdlc/install/` and Guidance Documents are read from disk on every Run, so changes need no restart.
 10. **Written for capable models:** intent and gates, not scripts.
 
 ## How skills are written
@@ -36,7 +36,8 @@ Write and review every change to SDLC's instruction text with the shipped `skill
 
 ### One home
 
-- Put skill-specific gates and transitions in the skill, shared workflow in workflow.md, craft in Guidance Documents and Default Fallback Files, except `skill-writing` as What to keep says, and configuration logic in templates or Protocol Files, because repeated rules drift.
+- Put skill-specific gates and transitions in the skill, shared workflow in the workflow file whose readers need it (the core `workflow.md` only when every skill does), craft in Guidance Documents and Default Fallback Files, except `skill-writing` as What to keep says, and configuration logic in templates or Protocol Files, because repeated rules drift.
+- Name in each skill's Loading SDLC every workflow file it needs, with its full installed path, so a short Run reads only the shared rules it uses.
 - Keep shipped skills to rules that fit any Project, and put Project- or product-specific rules in that Project's Guidance Documents, settings or templates, because every Project shares them.
 
 ### References and reading
@@ -54,7 +55,7 @@ Write and review every change to SDLC's instruction text with the shipped `skill
 ### Review
 
 - Fix accepted findings, record why you decline minor ones, and refer product decisions or requirements conflicts to the Managing Intelligence with a recommendation, so decision authority stays clear.
-- After every edit, have a fresh reviewer read all of SDLC (every file in the repo) and walk every flow in workflow.md end to end for logic gaps, contradictions and ambiguous wording, because an edit right on its own lines can still break another file.
+- After every edit, have a fresh reviewer read all of SDLC (every file in the repo) and walk every flow in workflow-flows.md end to end for logic gaps, contradictions, ambiguous wording and rules a skill needs from a workflow file its Loading SDLC doesn't name, because an edit right on its own lines can still break another file.
 - Before reporting, check the Template below, its unused sections and any Child Agent contract, and that the fresh full-SDLC review above ran and its findings were judged.
 
 ### Template
@@ -75,7 +76,7 @@ You <deliver this outcome at this point in the workflow>.
 
 ## Loading SDLC
 
-Read all of `~/.sdlc/install/workflow.md` first for shared rules, settings and file locations, using a file-read tool or shell reads small enough not to be cut, because shells cut long output.
+Read these whole first, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations<, and each workflow file this skill needs, such as `~/.sdlc/install/workflow-flows.md` for the flows and approvals>.
 
 ## Input
 

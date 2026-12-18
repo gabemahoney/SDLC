@@ -11,7 +11,7 @@ You release accepted, merged Ideas, Tweaks and Bugs by following the Project's r
 
 ## Loading SDLC
 
-Read all of `~/.sdlc/install/workflow.md` first for shared rules, settings and file locations, using a file-read tool or shell reads small enough not to be cut, because shells cut long output.
+Read these whole first, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations and `~/.sdlc/install/workflow-checks.md` for Build Commands and checks.
 
 ## Input
 

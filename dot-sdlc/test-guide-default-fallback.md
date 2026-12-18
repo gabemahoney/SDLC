@@ -12,7 +12,7 @@ Aim for about 80% coverage with as few lines of test code as possible, because e
 
 ## Keep the full run fast
 
-A full run of the unit and integration suites should end within 15 minutes of wall time, from its start until its last job ends, because every Epic and Bug that changes code waits for one before handoff. If it takes longer, follow the Checks rule's Run time in `~/.sdlc/install/workflow.md`. A Project with its own test guide sets its limit there.
+A full run of the unit and integration suites should end within 15 minutes of wall time, from its start until its last job ends, because every Epic and Bug that changes code waits for one before handoff. If it takes longer, follow the Checks rule's Run time in `~/.sdlc/install/workflow-checks.md`. A Project with its own test guide sets its limit there.
 
 ## Reuse the Project's test setup
 
@@ -73,7 +73,7 @@ Ordinary-test rules exclude models, because percentages and test economy cannot 
 
 - Never accept a verdict from `--smt-encoding=arrays`, because 0.63.0 reported a spurious counterexample under it.
 - Never use Apalache's deadlock check, including in place of `ENABLED`, because 0.63.0 missed a known deadlock: it reports one only when no state in the checked set has a step.
-- Beyond the checks `~/.sdlc/install/workflow.md`'s Inductive check term requires, typecheck; run consecution from a field-wise generator of every typed state, and again under `--smt-encoding=funArrays`; check each action property as an action invariant `P \/ v' = v`; and write each `ENABLED` by hand, with a negative control that must fail, because each pass alone can be vacuous or an encoding bug.
+- Beyond the checks `~/.sdlc/install/workflow-models.md`'s Inductive check term requires, typecheck; run consecution from a field-wise generator of every typed state, and again under `--smt-encoding=funArrays`; check each action property as an action invariant `P \/ v' = v`; and write each `ENABLED` by hand, with a negative control that must fail, because each pass alone can be vacuous or an encoding bug.
 - Before the first consecution or sufficiency run, split consecution into one `plan.tsv` line per `Next` disjunct, after distributing shared conjuncts, and sufficiency into one line per claimed invariant, each stated over record fields, such as `\A i : f[i].x ...`, rather than as membership in a set of records, because an unsplit wide `Next` overran a 30-minute gating cap and combined sufficiency ran out of 12–16 GiB heaps. List the disjuncts and invariants in the Model Doc, so review can check the lines cover all of `Next` and every claimed invariant, and run the mutant as a `violation` line on the disjunct or invariant that needs its dropped conjunct.
 - Replay any counterexample that decides a verdict as a concrete initial state, because a trace or its decoding can be wrong.
 - Check a copy rewritten for Apalache, which doesn't support `CHOOSE`, `ENABLED` or recursion as TLC does and needs typed values. Mark every edit `APA-<n>` in it, because review must show the copy keeps the original's meaning. Replace `CHOOSE` with an IF-chain or fold, checked equal to the original on its inputs; replace `<<>>` with a typed sentinel; type sets of records field by field, checked equivalent to the record-set form; and give constants through one tuple-valued constant, defining each original constant from its fields and ranging it over every scenario in `--cinit`, such as `ConstInit == Cfg \in {<<2, 3>>, <<3, 2>>}`, so one run covers them all, because `--cinit` with equality filters exits 255.

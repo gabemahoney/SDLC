@@ -7,11 +7,11 @@ description: "File or revise an Idea or Tweak from what the Managing Intelligenc
 
 ## Purpose
 
-You file an Idea as the first step of the Idea flow, and revise it. When `~/.sdlc/install/workflow.md`'s Flows rule makes the request a Tweak, file it the same way, marked as `protocol:ticket.md` says, with Tweak body in place of Idea body; for a Bug, suggest write-bug.
+You file an Idea as the first step of the Idea flow, and revise it. When `~/.sdlc/install/workflow-flows.md`'s Flows rule makes the request a Tweak, file it the same way, marked as `protocol:ticket.md` says, with Tweak body in place of Idea body; for a Bug, suggest write-bug.
 
 ## Loading SDLC
 
-Read all of `~/.sdlc/install/workflow.md` first for shared rules, settings and file locations, using a file-read tool or shell reads small enough not to be cut, because shells cut long output.
+Read these whole first, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-flows.md` for the flows and approvals, `~/.sdlc/install/workflow-intake.md` for intakes and Resolvers and `~/.sdlc/install/workflow-agents.md` for Child Agents, steps and Thinking Levels.
 
 ## Input
 
@@ -30,7 +30,7 @@ None: you create or revise an Idea or Tweak.
 
 ## Steps
 
-1. **Take in and classify the work.** Follow the intake's instructions for input it takes. Otherwise, for new work, when `setting:intake_required` is `yes`, file nothing and return the input as `~/.sdlc/install/workflow.md`'s Intakes and Resolvers says; else, or for a revision, work out the Idea or change with the Managing Intelligence. Check the kind you were given against the Flows rule and keep the other choices settled under it; when the input reads as the other kind or you would change a settled choice, ask the Managing Intelligence before filing, naming the rule, because the User owns scope. If a `setting:related_projects` scope file places the work in another Project, file nothing and report that Project.
+1. **Take in and classify the work.** Follow the intake's instructions for input it takes. Otherwise, for new work, when `setting:intake_required` is `yes`, file nothing and return the input as `~/.sdlc/install/workflow-intake.md` says; else, or for a revision, work out the Idea or change with the Managing Intelligence. Check the kind you were given against the Flows rule and keep the other choices settled under it; when the input reads as the other kind or you would change a settled choice, ask the Managing Intelligence before filing, naming the rule, because the User owns scope. If a `setting:related_projects` scope file places the work in another Project, file nothing and report that Project.
 2. **File or revise the Idea or Tweak** as Writes describes.
 3. **Check it** against Idea body or Tweak body, so drift is fixed before approval.
 
@@ -40,7 +40,7 @@ None: you file the Idea yourself.
 
 ## Writes
 
-A new `draft` Idea in the Ideas store, with `## Description` saying what the work is. Keep the link or path the input came from, or a chat message's quoted words as `~/.sdlc/install/workflow.md`'s Intakes and Resolvers says, as a Source Reference, through `protocol:ticket.md`, so write-prd can read the original.
+A new `draft` Idea in the Ideas store, with `## Description` saying what the work is. Keep the link or path the input came from, or a chat message's quoted words as `~/.sdlc/install/workflow-intake.md` says, as a Source Reference, through `protocol:ticket.md`, so write-prd can read the original.
 
 Leave any proposal off a new or revised Idea or Tweak, such as a design the User suggests without requiring it, as `~/.sdlc/install/workflow.md`'s Proposals rule says, so it doesn't steer planners or builders. File a Tweak's behaviour as direction, because the Managing Intelligence confirmed with the User that it is required.
 
@@ -51,7 +51,7 @@ Set or replace a Tweak's `thinking_level:<label>` tag, through `protocol:ticket.
 
 When unsure between two levels, choose the higher one.
 
-Revise in place, so the body shows only the current direction, and link its history under `## Artifacts`, so it survives. A revision keeps sections other skills own, such as `## Review rounds`, `## Declined findings` and `## Retrospective notes`. A revision of an approved Idea's or Tweak's scope, including refiling a Tweak as an Idea, resets its approval and status as `~/.sdlc/install/workflow.md`'s Status Ownership says. To refile a Tweak as an Idea, remove its mark and Thinking Level tag and rewrite its body.
+Revise in place, so the body shows only the current direction, and link its history under `## Artifacts`, so it survives. A revision keeps sections other skills own, such as `## Review rounds`, `## Declined findings` and `## Retrospective notes`. A revision of an approved Idea's or Tweak's scope, including refiling a Tweak as an Idea, resets its approval and status as `~/.sdlc/install/workflow-flows.md`'s Approvals and acceptance says. To refile a Tweak as an Idea, remove its mark and Thinking Level tag and rewrite its body.
 
 ## Retrospective notes
 

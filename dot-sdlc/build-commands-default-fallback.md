@@ -30,7 +30,7 @@ Optional: say how to run tests for only what changed, and name the quick repo-wi
 
 Optional: name the formal-modelling language, the checker command and a parse-only command, needed before any Formal Model is checked. We suggest TLA+ with the TLC model checker, for example `java -cp tla2tools.jar tlc2.TLC -config <Model>.cfg <Model>.tla`, parsed with `java -cp tla2tools.jar tla2sany.SANY <Model>.tla`.
 
-Optionally give the time cap for one gating checker run, and a longer one for during-build runs, sized to how long the Project can wait, within the limits of the Model Check term in `~/.sdlc/install/workflow.md`.
+Optionally give the time cap for one gating checker run, and a longer one for during-build runs, sized to how long the Project can wait, within the limits of the Model Check term in `~/.sdlc/install/workflow-models.md`.
 
 ### Symbolic induction (Apalache)
 

@@ -1,6 +1,6 @@
 # Thinking Levels
 
-SDLC fixes each skill's Thinking Level below, so callers resolve the same level in every Project. Task, Bug and Tweak tags override the executor skills as `~/.sdlc/install/workflow.md` describes.
+SDLC fixes each skill's Thinking Level below, so callers resolve the same level in every Project. Task, Bug and Tweak tags override the executor skills as `~/.sdlc/install/workflow-agents.md` describes.
 
 ```text
 project-setup: medium
@@ -51,7 +51,7 @@ low: {agent: codex, model: gpt-6-astra, effort: low, template: CODEX_WORKER_LOW}
 
 Have the Managing Intelligence supply models and effort values available to their accounts, checking Cursor models as `protocol:agent-cursor.md ## Models` says, because these example model names are illustrative. A level's label chooses an entry; its `effort` is the selected model's setting, so the two can differ. Give Cursor entries a model and no effort, leaving mode unset as `protocol:agent-cursor.md ## Modes` says, because Cursor launches have no effort setting. Add `template: <name>`, such as `CURSOR_WORKER_HIGH`, to launch a level with its own Launcher template, so a host can configure each level separately; an entry without one uses its Agent Protocol File's `## Launch template` default. Make each entry's template, named or default, set its model and its effort or mode, because a launch takes them only from the template, as `protocol:launcher.md` says, so entries that differ need different templates.
 
-Use the same shape for optional `setting:main_agent_levels`, which Main Agent launches use as `~/.sdlc/install/workflow.md` describes. It may list only some levels; the rest use `setting:levels`:
+Use the same shape for optional `setting:main_agent_levels`, which Main Agent launches use as `~/.sdlc/install/workflow-agents.md` describes. It may list only some levels; the rest use `setting:levels`:
 
 ```text
 ## main_agent_levels

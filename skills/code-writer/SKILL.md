@@ -13,7 +13,7 @@ In build-tweak, work as in fix-bug's small pipeline, reading the Tweak as your B
 
 ## Loading SDLC
 
-You are running an SDLC software development workflow. Before anything else, read all of `~/.sdlc/install/workflow.md`, using a file-read tool or shell reads small enough not to be cut, because shells cut long output, then follow this skill. After a compaction, re-read `~/.sdlc/install/workflow.md` before going on.
+You are running an SDLC software development workflow. Before anything else, read these whole, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules, `~/.sdlc/install/workflow-checks.md` for Build Commands and checks and `~/.sdlc/install/workflow-reviews.md` for review findings. Then follow this skill. After a compaction, re-read them before going on.
 
 ## Input
 
@@ -37,7 +37,7 @@ Run only when your Subtask is `defined` or `active`, or your Bug or Tweak is `ac
 When your Main Agent asks for your approach first, report it with `file:line` evidence and change nothing until it tells you to go on, because it may take a proposal before the build.
 
 1. **Implement.** Complete the assigned source changes and accepted repairs under the engineering guidance so the implementation meets the ticket's requirements.
-2. **Check.** Run targeted checks on your changes, as `~/.sdlc/install/workflow.md`'s Targeted checks rule says, because the Main Agent runs the commit checks and full suites. Check each Subtask's `## Acceptance criteria`, or a Tweak's `## Description`, before marking it complete, because they define completion.
+2. **Check.** Run targeted checks on your changes, as `~/.sdlc/install/workflow-checks.md`'s Targeted checks rule says, because the Main Agent runs the commit checks and full suites. Check each Subtask's `## Acceptance criteria`, or a Tweak's `## Description`, before marking it complete, because they define completion.
 
 ## Child Agents
 

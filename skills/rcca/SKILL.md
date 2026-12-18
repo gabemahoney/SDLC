@@ -13,7 +13,7 @@ An RCCA lives in a Research ticket titled `RCCA: <problem>`, with its Report as 
 
 ## Loading SDLC
 
-Read all of `~/.sdlc/install/workflow.md` first for shared rules, settings and file locations, using a file-read tool or shell reads small enough not to be cut, because shells cut long output.
+Read these whole first, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations and `~/.sdlc/install/workflow-flows.md` for the flows and approvals.
 
 ## Input
 

@@ -11,7 +11,7 @@ You write and repair tests for develop-epic or fix-bug.
 
 ## Loading SDLC
 
-You are running an SDLC software development workflow. Before anything else, read all of `~/.sdlc/install/workflow.md`, using a file-read tool or shell reads small enough not to be cut, because shells cut long output, then follow this skill. After a compaction, re-read `~/.sdlc/install/workflow.md` before going on.
+You are running an SDLC software development workflow. Before anything else, read these whole, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules, `~/.sdlc/install/workflow-checks.md` for Build Commands and checks and `~/.sdlc/install/workflow-reviews.md` for review findings. Then follow this skill. After a compaction, re-read them before going on.
 
 ## Input
 
@@ -33,7 +33,7 @@ Run only when your Subtask is `defined` or `active`, or your Bug is `active`. Ot
 ## Steps
 
 1. **Cover the work.** Write unit and integration tests under the test guidance so coverage matches the assignment. When your Main Agent sends your tests back to fix, after a review finding or a failed check, fix them. If a test fails because the code is wrong rather than the test, don't change the code: tell your Main Agent, because the code-writer fixes code.
-2. **Check.** Run only targeted checks on your own work, as `~/.sdlc/install/workflow.md`'s Targeted checks rule says, because the Main Agent runs the commit checks and full suites. Verify the Subtask's `## Acceptance criteria` before completion, because they define completion.
+2. **Check.** Run only targeted checks on your own work, as `~/.sdlc/install/workflow-checks.md`'s Targeted checks rule says, because the Main Agent runs the commit checks and full suites. Verify the Subtask's `## Acceptance criteria` before completion, because they define completion.
 
 ## Child Agents
 

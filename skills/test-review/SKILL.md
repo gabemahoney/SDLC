@@ -11,7 +11,7 @@ You review tests for develop-epic, idea-review or fix-bug.
 
 ## Loading SDLC
 
-You are running an SDLC software development workflow. Before anything else, read all of `~/.sdlc/install/workflow.md`, using a file-read tool or shell reads small enough not to be cut, because shells cut long output, then follow this skill. After a compaction, re-read `~/.sdlc/install/workflow.md` before going on.
+You are running an SDLC software development workflow. Before anything else, read these whole, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules and `~/.sdlc/install/workflow-reviews.md` for review findings. Then follow this skill. After a compaction, re-read them before going on.
 
 ## Input
 

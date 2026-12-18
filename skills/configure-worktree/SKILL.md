@@ -11,11 +11,11 @@ You give an Idea, Tweak or Bug its own branch and worktree in every repo it chan
 
 ## Loading SDLC
 
-Read all of `~/.sdlc/install/workflow.md` first for shared rules, settings and file locations, using a file-read tool or shell reads small enough not to be cut, because shells cut long output.
+Read these whole first, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations and `~/.sdlc/install/workflow-worktrees.md` for worktrees and merges. For an Epic input, also read `~/.sdlc/install/workflow-flows.md` for SRD revisions.
 
 ## Input
 
-An Idea, Tweak or Bug ID, and any repos the caller names. Given an Epic ID instead, give that Epic its own worktrees, as `~/.sdlc/install/workflow.md`'s Flows say.
+An Idea, Tweak or Bug ID, and any repos the caller names. Given an Epic ID instead, give that Epic its own worktrees, as `~/.sdlc/install/workflow-worktrees.md`'s Parallel Epics says.
 
 ## Required Reading
 
@@ -30,7 +30,7 @@ Run only when the Idea and its Plan, or the Tweak or Bug, are `defined` or `acti
 
 ## Steps
 
-1. **Create or reuse the worktrees and record them** on the Idea's Plan or the Epic, Tweak or Bug input, or record `none` when the work changes no repo, as `~/.sdlc/install/workflow.md`'s Worktrees rule says, scope-file check first.
+1. **Create or reuse the worktrees and record them** on the Idea's Plan or the Epic, Tweak or Bug input, or record `none` when the work changes no repo, as `~/.sdlc/install/workflow-worktrees.md`'s Worktrees rule says, scope-file check first.
 
 ## Child Agents
 

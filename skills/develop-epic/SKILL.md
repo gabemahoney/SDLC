@@ -11,7 +11,7 @@ You coordinate an Epic's implementation, review and integration, then hand it ba
 
 ## Loading SDLC
 
-Read all of `~/.sdlc/install/workflow.md` first for shared rules, settings and file locations, using a file-read tool or shell reads small enough not to be cut, because shells cut long output.
+Read these whole first, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-flows.md` for the flows and approvals, `~/.sdlc/install/workflow-worktrees.md` for worktrees and merges, `~/.sdlc/install/workflow-agents.md` for Child Agents, steps and Thinking Levels, `~/.sdlc/install/workflow-checks.md` for Build Commands and checks and `~/.sdlc/install/workflow-reviews.md` for review findings.
 
 ## Input
 
@@ -24,7 +24,7 @@ An Epic ID.
 - **Epic, Tasks, Subtasks, Plan, sibling Epics, Idea and its Docs:** for requirements, decisions, Dependencies, unfinished work and Plan completion. The Epic's `## Worktrees` while they exist, or else the Plan's, says where you and your Child Agents work.
 - **Guidance:** `guide:engineering-best-practices.md`, `guide:test-guide.md`, `guide:doc-writing-guide.md`, `guide:build-commands.md` and `guide:release-guide.md` for implementation, reviews, checks and commits in each affected repo.
 
-Also read any linked Research tickets as the work needs. Leave the Project's code and tests to your Child Agents, as `~/.sdlc/install/workflow.md`'s Context rule says.
+Also read any linked Research tickets as the work needs. Leave the Project's code and tests to your Child Agents, as `~/.sdlc/install/workflow-agents.md`'s Context rule says.
 
 ## Gate
 
@@ -32,7 +32,7 @@ Run only when all of these are true:
 
 - The Epic is `defined` or `active`, or is `done` and needs only step 3's Plan check or merge again. Otherwise, stop and suggest write-epic.
 - Every Epic it depends on is `done` and merged. Otherwise, stop and report the unfinished Dependency.
-- Its Plan is `defined` or `active`, or is `done` for a completed Epic's handoff or merge, or the Epic is unpaused during an SRD revision, as `~/.sdlc/install/workflow.md` defines it. Otherwise, stop and suggest write-plan.
+- Its Plan is `defined` or `active`, or is `done` for a completed Epic's handoff or merge, or the Epic is unpaused during an SRD revision, as `~/.sdlc/install/workflow-flows.md` defines it. Otherwise, stop and suggest write-plan.
 - The PRD and SRD are `defined`, except the SRD for an unpaused Epic, because execution follows approved requirements. Otherwise, stop and return them to the Managing Intelligence.
 - The `## Worktrees` you work from covers every repo this Epic changes, so nothing is committed on a base branch. Otherwise, stop and suggest configure-worktree.
 - The Epic has planned Tasks with Subtasks. Unfinished ones are `defined` or `active`, except `draft` fix Tasks and Subtasks whose planning you resume before execution so interrupted repairs can continue. Otherwise, stop and suggest write-epic.
@@ -44,7 +44,7 @@ Run only when all of these are true:
 
 2. **Complete Tasks in Dependency order, one at a time.** Update stale instructions, set the Task `active` and follow the Task pipeline until Subtasks are `done` and accepted findings are fixed.
 
-   **Run the commit check yourself** for every code folder the Task changed, as `~/.sdlc/install/workflow.md`'s Checks rule says. Commit and set the Task `done` only when it passes, so every commit leaves working code.
+   **Run the commit check yourself** for every code folder the Task changed, as `~/.sdlc/install/workflow-checks.md`'s Checks rule says. Commit and set the Task `done` only when it passes, so every commit leaves working code.
 
    **Run the full suites in the background.** When a Task that changed code commits and no full run is in progress, start the full run's suites that run outside the session on a snapshot or clean checkout of that commit, so later edits don't change what it tests. Record each job's ID, commit and Build Commands' blocking wait under `## Progress` on the Epic, and begin the next Task without waiting, so breakage surfaces before much builds on it. Between steps, check without waiting whether the run has ended. When it has, read only failures, move the result and commit to `## Checks`, clear its `## Progress` entry, route failures as the Integration gate does, and start the next run if a newer commit exists. Never wait for a run at a Task commit, because the Integration gate is where you wait. A resuming Run checks any recorded run first. Suites that run only in the session wait for the gate.
 
@@ -54,7 +54,7 @@ Run only when all of these are true:
 
 Use the Task pipeline and Integration gate for sequencing. Before sending an executor or your helper a repair, reopen each `done` Subtask the repair concerns: add the repair to that Subtask's `## Progress` and set it `active`, so the Child Agent's Gate admits it. The Child Agent sets it `done` again. Reopen only Subtasks of a Task not yet committed, because each Task gets one commit; send any other repair through a fix Task.
 
-Start each executor fresh for each Task and reuse it for that Task's fix rounds, so it keeps its knowledge. Reviewers start and are retained as `~/.sdlc/install/workflow.md`'s Child Agents rule says.
+Start each executor fresh for each Task and reuse it for that Task's fix rounds, so it keeps its knowledge. Reviewers start and are retained as `~/.sdlc/install/workflow-agents.md`'s Child Agents rule says.
 
 - **`code-writer`:** Launch for source changes, including integration fixes. Expect implementation, targeted checks, deviations and effects on design or documentation.
 - **`test-writer`:** Launch one per testing Subtask, in parallel. Use them for integration failures in tests. Expect unit and integration tests, fixtures, repairs, gaps and only targeted checks on its own work following `guide:test-guide.md`, because you run the commit checks and full suites.
@@ -94,7 +94,7 @@ End with Tool feedback, as `~/.sdlc/install/workflow.md` says.
 
 For each finding from code-review, test-review, doc-review or product-manager:
 
-- **Fix it:** return it to the executor that owns the files, or to your helper, as `~/.sdlc/install/workflow.md`'s Child Agents rule says.
+- **Fix it:** return it to the executor that owns the files, or to your helper, as `~/.sdlc/install/workflow-agents.md`'s Child Agents rule says.
 - **Decline it:** use your judgement to decline findings that are minor or trivial and break no respected rule, and record each one with its reason under `## Declined findings` on the Task or Epic and in the Done report, so the Managing Intelligence sees what was left.
 - **Ask the Managing Intelligence:** for product questions or conflicts with the PRD or SRD, because those are their approved decisions.
 
@@ -110,7 +110,7 @@ In a Task of bundled fixes, have reviewers name the fix each finding concerns, s
 
 If the Epic changed no code, its commit checks are the gate. Otherwise, after its last Task commits, wait for a passing full run on the final commit, following `guide:test-guide.md`, because the Epic hands off only working code. Reuse the suites a background run on that commit passes, waiting for it if it hasn't ended, and run the suites it left out; otherwise let any run in progress end, read it, then start one on the final commit. Save output to a file and read only failures to preserve context. Record commands, exit statuses and output paths under `## Checks` on the Epic.
 
-Keep the Epic `active` until suites pass, as `~/.sdlc/install/workflow.md`'s Checks rule says. If suites cannot run, ask the Managing Intelligence.
+Keep the Epic `active` until suites pass, as `~/.sdlc/install/workflow-checks.md`'s Checks rule says. If suites cannot run, ask the Managing Intelligence.
 
 Route every failure you fix into a fix Task, because each Task gets one commit: a failure only in tests needs test-writer, then test-review, and any other goes through the Task pipeline. Start a new full run once all repairs are committed, as the Checks rule says.
 
