@@ -56,6 +56,8 @@ A revision that adds scope the Idea doesn't describe stops and returns to the Ma
 
 Record each waiver of a respected rule once under `## Guide exceptions` on the PRD, stating the rule, what the spec does instead, why and the User's approval, quoted with its date, so later work preserves the decision.
 
+Record the User's answer to an Open Question that names the User as decider under that question, quoted with its date and leaving out any proposal, as `~/.sdlc/install/workflow.md`'s Proposals rule says, and keep both, because write-srd's Gate checks them.
+
 Create or update the Idea's Doc titled `PRD`. Set it `draft` because a new or revised PRD needs approval. Record repaired review findings and any proposal comparison under `## Progress`, and declined or unaddressed ones with their reasons under `## Declined findings`, on the PRD.
 
 ## Retrospective notes

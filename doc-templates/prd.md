@@ -40,5 +40,5 @@ State what is assumed to be true going into this work, including dependencies on
 other systems, existing functionality or prior work.
 
 ## Open Questions (if any)
-List the product decisions the Managing Intelligence chose to leave open.
+List the product decisions the Managing Intelligence chose to leave open, naming who decides each. Keep the User's answer under its question.
 Remove this section when there are none.

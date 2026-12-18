@@ -30,6 +30,7 @@ Also read the Project's code, tests and any linked Research tickets as the work 
 ## Gate
 
 The Idea's PRD is `defined`, because the SRD builds on the approved product requirements. If it isn't, stop and return it to the Managing Intelligence for approval.
+Every PRD Open Question that names the User as decider has the User's answer, quoted with its date under that question, because only the User settles it. Otherwise, stop and report each unanswered one to the Managing Intelligence, which gets the User's answer and has write-prd record it.
 
 ## Steps
 
