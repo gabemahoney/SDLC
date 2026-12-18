@@ -33,7 +33,7 @@ None: you create a new ticket.
 
 1. **Take in the report.** If the input is the kind the intake takes, follow the intake's instructions. Otherwise, when `setting:intake_required` is `yes`, file nothing and return the input as `~/.sdlc/install/workflow-intake.md` says; else work out the report with the Managing Intelligence however you judge best.
 2. **Classify it.** If `~/.sdlc/install/workflow-flows.md`'s Flows rule makes it an Idea or Tweak, file nothing and suggest write-idea. When the docs describe the reported behaviour as intended, report those docs in place of a Bug, because the behaviour is intended. If a `setting:related_projects` scope file places it in another Project, file nothing and report that Project.
-3. **File the Bug** as Writes describes, grouping defects as `~/.sdlc/install/workflow-flows.md`'s Bug flow says.
+3. **File the Bug** with status `draft` as Writes describes, grouping defects as `~/.sdlc/install/workflow-flows.md`'s Bug flow says.
 
 ## Child Agents
 
