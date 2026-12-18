@@ -1,8 +1,8 @@
-# Goals of the new LLM Envoy
+# Goals of LLM Envoy
 
-Read this before changing any skill. Today's LLM Envoy is effective and its skills are generally good. The new LLM Envoy keeps what works and changes what these goals and approved decisions require.
+Read this before changing any skill. LLM Envoy is effective and its skills are generally good. Keep what works and change what these goals and approved decisions require.
 
-## What the new LLM Envoy fixes
+## What LLM Envoy fixes
 1. **More than bees.** Any shipped ticket system works through its Protocol File.
 2. **An Orchestrator in the loop.** The Managing Intelligence chooses skills for Main Agents. Main Agents can launch Child Agents with the skills their work needs, through the Launcher Protocol File.
 3. **Shareable configuration.** Templates and `~/.sdlc` defaults replace copy-paste between projects.
@@ -32,12 +32,12 @@ The b.v38 PRD Docs are background only; use the Acceptance baseline for checks.
 
 Read the existing skill and any legacy agent instructions it absorbs from the main checkout. Apply these goals, so the revision preserves useful guidance and follows the current design.
 
-Write and review every change to LLM Envoy's instruction text with the shipped `skills/skill-writing/SKILL.md`, adding these LLM Envoy-only rules, which `install.sh` doesn't ship because they fit no other Project.
+Write and review every change to LLM Envoy's instruction text with the shipped `skills/skill-writing/SKILL.md`, adding these rules for LLM Envoy alone, which `install.sh` doesn't ship because they fit no other Project.
 
 ### One home
 
 - Put skill-specific gates and transitions in the skill, shared workflow in the workflow file whose readers need it (the core `workflow.md` only when every skill does), craft in Guidance Documents and Default Fallback Files, except `skill-writing` as What to keep says, and configuration logic in templates or Protocol Files, because repeated rules drift.
-- Name in each skill's Loading LLM Envoy every workflow file it needs, with its full installed path, so a short Run reads only the shared rules it uses.
+- Name in each skill's `## Loading SDLC` section every workflow file it needs, with its full installed path, so a short Run reads only the shared rules it uses.
 - Keep shipped skills to rules that fit any Project, and put Project- or product-specific rules in that Project's Guidance Documents, settings or templates, because every Project shares them.
 
 ### References and reading
@@ -55,7 +55,7 @@ Write and review every change to LLM Envoy's instruction text with the shipped `
 ### Review
 
 - Fix accepted findings, record why you decline minor ones, and refer product decisions or requirements conflicts to the Managing Intelligence with a recommendation, so decision authority stays clear.
-- After every edit, have a fresh reviewer read all of LLM Envoy (every file in the repo) and walk every flow in workflow-flows.md end to end for logic gaps, contradictions, ambiguous wording and rules a skill needs from a workflow file its Loading LLM Envoy doesn't name, because an edit right on its own lines can still break another file.
+- After every edit, have a fresh reviewer read all of LLM Envoy (every file in the repo) and walk every flow in workflow-flows.md end to end for logic gaps, contradictions, ambiguous wording and rules a skill needs from a workflow file its `## Loading SDLC` section doesn't name, because an edit right on its own lines can still break another file.
 - Before reporting, check the Template below, its unused sections and any Child Agent contract, and that the fresh review of all of LLM Envoy above ran and its findings were judged.
 
 ### Template
@@ -74,7 +74,7 @@ description: "<What you do and the input you take.>"
 
 You <deliver this outcome at this point in the workflow>.
 
-## Loading LLM Envoy
+## Loading SDLC
 
 Read these whole first, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations<, and each workflow file this skill needs, such as `~/.sdlc/install/workflow-flows.md` for the flows and approvals>.
 

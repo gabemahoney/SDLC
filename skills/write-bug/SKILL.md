@@ -9,7 +9,7 @@ description: "File a new Bug from what the Managing Intelligence gives you: inpu
 
 You record a new defect report as a Bug for define-bug to complete and validate.
 
-## Loading LLM Envoy
+## Loading SDLC
 
 Read these whole first, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-flows.md` for the flows and approvals and `~/.sdlc/install/workflow-intake.md` for intakes and Resolvers.
 

@@ -9,7 +9,7 @@ description: "Build an approved Tweak in its worktrees with one code-writer and 
 
 You build a Tweak in the worktrees the Managing Intelligence set up, with one code-writer and one reviewer, and hand it back to be accepted against its description.
 
-## Loading LLM Envoy
+## Loading SDLC
 
 Read these whole first, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-flows.md` for the flows and approvals, `~/.sdlc/install/workflow-worktrees.md` for worktrees and merges, `~/.sdlc/install/workflow-agents.md` for Child Agents, steps and Thinking Levels, `~/.sdlc/install/workflow-checks.md` for Build Commands and checks and `~/.sdlc/install/workflow-reviews.md` for review findings; the Tweak flow gives your place in it. Before reading a Source Reference, also read `~/.sdlc/install/workflow-intake.md` for intakes and Resolvers.
 

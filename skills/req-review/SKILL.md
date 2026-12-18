@@ -9,7 +9,7 @@ description: "Review one PRD or SRD as a Child Agent and return findings to writ
 
 You independently review one draft PRD or SRD for your Main Agent.
 
-## Loading LLM Envoy
+## Loading SDLC
 
 Read these whole first, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations and `~/.sdlc/install/workflow-reviews.md` for review findings. For an SRD with Model Docs, also read `~/.sdlc/install/workflow-models.md` for model checks.
 

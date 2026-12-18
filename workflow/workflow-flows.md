@@ -37,7 +37,7 @@ From an Idea's or Tweak's approval or a Bug's filing to its acceptance, watch it
 - Where did we introduce a quality issue? How could it have been avoided?
 - Where did we take too long and not gain value? How could it have been avoided?
 
-Write your notes only while no Main Agent is writing that ticket, so no update is lost. Before setting the Idea, Tweak or Bug `done`, gather its Main Agents' notes from it, its Docs, Plan and Epics, and their Research tickets, and summarize them with your findings under `## Retrospective`, because whoever maintains LLM Envoy consolidates these into LLM Envoy improvements.
+Write your notes only while no Main Agent is writing that ticket, so no update is lost. Before setting the Idea, Tweak or Bug `done`, gather its Main Agents' notes from it, its Docs, Plan and Epics, and their Research tickets, and summarize them with your findings under `## Retrospective`, because whoever maintains LLM Envoy consolidates these into improvements to it.
 
 ## SRD revisions
 

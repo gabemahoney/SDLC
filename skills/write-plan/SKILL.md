@@ -9,7 +9,7 @@ description: "Turn an Idea's PRD and SRD into a Plan and draft Epics, or revise 
 
 You turn the `defined` PRD and SRD into a Plan and its Epics. write-epic then breaks each Epic into Tasks.
 
-## Loading LLM Envoy
+## Loading SDLC
 
 Read these whole first, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-flows.md` for the flows and approvals, `~/.sdlc/install/workflow-agents.md` for Child Agents, steps and Thinking Levels and `~/.sdlc/install/workflow-reviews.md` for review findings.
 

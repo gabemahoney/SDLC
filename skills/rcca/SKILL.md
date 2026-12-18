@@ -11,7 +11,7 @@ You run a root cause and corrective action review (RCCA) after a significant pro
 
 An RCCA lives in a Research ticket titled `RCCA: <problem>`, with its Report as that ticket's child. The Managing Intelligence presents the Report to the User and relays each decision.
 
-## Loading LLM Envoy
+## Loading SDLC
 
 Read these whole first, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations and `~/.sdlc/install/workflow-flows.md` for the flows and approvals.
 

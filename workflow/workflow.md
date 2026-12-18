@@ -11,7 +11,7 @@ This is the core every skill loads. Topic files beside it in `~/.sdlc/install/` 
 - `workflow-intake.md`: Intakes and Resolvers.
 - `workflow-protocols.md`: the sections the Ticket System and Launcher Protocol Files must define.
 
-Your skill's Loading LLM Envoy names the files it reads, so a short Run doesn't pay for rules it never uses. Read each whole, with a file-read tool or shell reads small enough not to be cut, because shells cut long output. When your work reaches a rule in a file your skill doesn't name, such as one a reference points to, read that file the same way before acting, because a reference doesn't carry the rule. The Managing Intelligence reads them all, because it runs every flow.
+Your skill's `## Loading SDLC` section names the files it reads, so a short Run doesn't pay for rules it never uses. Read each whole, with a file-read tool or shell reads small enough not to be cut, because shells cut long output. When your work reaches a rule in a file your skill doesn't name, such as one a reference points to, read that file the same way before acting, because a reference doesn't carry the rule. The Managing Intelligence reads them all, because it runs every flow.
 
 ## Terms
 

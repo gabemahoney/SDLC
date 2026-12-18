@@ -94,7 +94,7 @@ install_skills() {
     run mkdir -p "$dest/$name"
     run cp -R "$dir." "$dest/$name/"
   done
-  # LLM Envoy renamed these skills to code-writer and code-writer-planner; remove copies left by earlier installs.
+  # Earlier releases named code-writer and code-writer-planner engineer and engineer-planner; remove copies they left.
   run rm -rf "$dest/engineer" "$dest/engineer-planner"
 }
 

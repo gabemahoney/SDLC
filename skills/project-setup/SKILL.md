@@ -11,7 +11,7 @@ Set up an existing or empty Project Folder before other LLM Envoy skills run. Re
 
 A **Project Template** is a named bundle of setting values and Template Guides in its own folder, `~/.sdlc/templates/<name>/`. A **Template Guide** names a Guidance Document, the file that supplies it, and whether it is linked or copied. `install.sh` never writes there, so templates survive LLM Envoy upgrades. Project Templates below describes the format.
 
-## Loading LLM Envoy
+## Loading SDLC
 
 Read these whole first, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-agents.md` for Child Agents, steps and Thinking Levels, `~/.sdlc/install/workflow-checks.md` for Build Commands and checks, `~/.sdlc/install/workflow-models.md` for model checks, `~/.sdlc/install/workflow-intake.md` for intakes and Resolvers and `~/.sdlc/install/workflow-protocols.md` for the Protocol File sections to check.
 

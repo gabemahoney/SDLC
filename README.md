@@ -10,7 +10,7 @@ LLM Envoy builds envoys, such as a Slack Envoy. It turns Ideas, Tweaks and Bugs 
 
 ## Install
 
-LLM Envoy was formerly SDLC, so its repo, install paths, skill names and settings keep that name.
+LLM Envoy was formerly SDLC, so its repo, its `.sdlc` folders and a few section names other tools rely on keep that name.
 
 ```bash
 git clone https://github.com/gabemahoney/SDLC ~/projects/sdlc
