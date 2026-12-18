@@ -126,7 +126,7 @@ Respected rules are every guide in use, the files guides point to, documented pr
 
 Locked files are the files `setting:locked_files` lists, one per line, absolute or relative to the Project Folder, a repo file's path covering its worktree copies. Locking keeps an Agent from rewriting the rules its own work is judged by. Unset, it means both settings files and every Guidance Document copy that holds rules itself. A pointer guide, one that only points to other files, isn't locked, because only a malicious Agent would repoint one to escape a rule; list a pointed-to rule file to lock it.
 
-- No Main Agent or Child Agent edits a locked file, except one project-setup creates; one needing a change reports it as a gap, with the proposed text. An AI Managing Intelligence tells the User why, then makes the edit itself once the User approves, committing a repo file in its main checkout; a host may enforce this with read-only sandboxes and a permission prompt only the User answers.
+- No Main Agent or Child Agent edits a locked file, except one project-setup creates; one needing a change reports it as a gap, with the proposed text. An AI Managing Intelligence tells the User why, then makes the edit itself once the User approves, committing a repo file in its main checkout, or, for a change a merge waits on, in that merge's base checkout (`~/.sdlc/install/workflow-worktrees.md`'s Worktrees rule); a host may enforce this with read-only sandboxes and a permission prompt only the User answers.
 - A branch that changes a locked file merges only with the User's recorded OK; teardown-worktree's Gate checks this, as the Managing Intelligence does before its own merges.
 
 ### References

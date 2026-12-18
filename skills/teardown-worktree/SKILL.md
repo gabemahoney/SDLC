@@ -30,14 +30,14 @@ Run only when all of these are true:
 - The Idea, Tweak or Bug is `done`, and so is every ticket bundled on its branch, because only accepted work goes back to the base branch. Otherwise, stop and report which isn't.
 - The Idea's Plan or the Tweak or Bug has a `## Worktrees` record. Otherwise, stop and tell the Managing Intelligence, because there is nothing recorded to merge. If it says `none`, change nothing and suggest release, because no repo changed.
 - For a bundle, every bundled ticket's record agrees, as `~/.sdlc/install/workflow-worktrees.md`'s Merging Bugs and Tweaks says. Otherwise, stop and tell the Managing Intelligence which differ.
-- The main checkouts and worktrees still to merge are on their recorded branches with no uncommitted changes, because merging could otherwise mix in or lose someone's work. Otherwise, stop and tell the Managing Intelligence which ones aren't.
-- No agent is still working in its worktrees, because you remove them. Otherwise, stop and tell the Managing Intelligence.
-- In each repo, `git diff --name-only --no-renames <base>...<branch>` lists no file `setting:locked_files` names, unless the ticket records the User's OK for it, or, for a bundle, the OKs `~/.sdlc/install/workflow-worktrees.md`'s Merging Bugs and Tweaks requires are recorded, because only the User changes those (`~/.sdlc/install/workflow.md`'s Locked files). Otherwise, stop and tell the Managing Intelligence which files changed; once it makes any wanted change itself and merges the base into the branch, keeping the base's copy, the diff clears.
+- The worktrees still to merge are on their recorded branches, and they and their base checkouts, as `~/.sdlc/install/workflow-worktrees.md`'s Worktrees rule finds them, have no uncommitted changes, because merging could otherwise mix in or lose someone's work. Otherwise, stop and tell the Managing Intelligence which ones aren't.
+- No agent is still working in its worktrees or changing files in their base checkouts, because you remove the one and merge into the other. Otherwise, stop and tell the Managing Intelligence.
+- In each repo, `git diff --name-only --no-renames <base>...<branch>` lists no file `setting:locked_files` names, unless the ticket records the User's OK for it, or, for a bundle, the OKs `~/.sdlc/install/workflow-worktrees.md`'s Merging Bugs and Tweaks requires are recorded, because only the User changes those (`~/.sdlc/install/workflow.md`'s Locked files). Otherwise, stop and tell the Managing Intelligence which files changed; once it commits any wanted change itself on the base, in its base checkout, and merges the base into the branch, keeping the base's copy, the diff clears.
 
 ## Steps
 
-1. **Merge** its branches into their base branches, and use your judgement to land it cleanly: keep the work identifiable in history, and don't leave a base branch with only part of the change. If you can't merge cleanly, leave the main checkouts as you found them and tell the Managing Intelligence why, so it can be resolved on the ticket's branch.
-2. **Clean up** its worktrees and branches once everything has merged, without losing any work.
+1. **Merge** its branches into their base branches, each in its base checkout, and use your judgement to land it cleanly: keep the work identifiable in history, and don't leave a base branch with only part of the change. If you can't merge cleanly, leave the base checkouts as you found them and tell the Managing Intelligence why, so it can be resolved on the ticket's branch.
+2. **Clean up** its worktrees and branches once everything has merged, as `~/.sdlc/install/workflow-worktrees.md`'s Worktrees rule says, without losing any work.
 
 ## Child Agents
 
@@ -45,7 +45,7 @@ None: you merge and clean up yourself.
 
 ## Writes
 
-- **The Idea's Plan, or each Tweak or Bug on the branch:** under `## Worktrees`, what merged, what was removed, and any conflict, so it can be resolved, a later Run can finish and release finds each ticket's record.
+- **The Idea's Plan, or each Tweak or Bug on the branch:** under `## Worktrees`, what merged, with each repo's resulting base commit, what was removed, and any conflict, so it can be resolved, a later Run can finish and release finds each ticket's record.
 - **Repos:** merge commits on the local base branches, and the removed worktrees and branches.
 
 ## Done

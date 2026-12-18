@@ -15,7 +15,7 @@ Read these whole first, with a file-read tool or shell reads small enough not to
 
 ## Input
 
-A Bug ID, or several as `~/.sdlc/install/workflow-flows.md`'s Bundles rule describes. For several, or a Bug whose `## Worktrees` names a bundle, each must pass the Gate, every step and record covers each Bug, and you use the Small pipeline, stopping at step 3 if a Bug doesn't fit it.
+A Bug ID, or several as `~/.sdlc/install/workflow-flows.md`'s Bundles rule describes, and any base branch the Managing Intelligence names for each repo. For several, or a Bug whose `## Worktrees` names a bundle, each must pass the Gate, every step and record covers each Bug, and you use the Small pipeline, stopping at step 3 if a Bug doesn't fit it.
 
 ## Required Reading
 
