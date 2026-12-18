@@ -26,7 +26,7 @@ An Idea, Tweak or Bug ID, and any repos the caller names. Given an Epic ID inste
 
 ## Gate
 
-Run only when the Idea and its Plan, or the Tweak or Bug, are `defined` or `active`, or an Epic input is unpaused during an SRD revision, because only work ready to build needs a branch. Otherwise, stop and report which isn't. Also stop and tell the Managing Intelligence if an input's `## Worktrees` names a bundle, or, for several IDs, if any input already has worktrees, because only tickets without worktrees form a bundle and a bundle's record changes on every bundled ticket at once.
+Run only when the Idea and its Plan, or the Tweak or Bug, are `defined` or `active`, or an Epic input is unpaused during an SRD revision, because only work ready to build needs a branch. Otherwise, stop and report which isn't. Also stop and tell the Managing Intelligence if an input's `## Worktrees` names a bundle, or, for several IDs, if any input already has worktrees, because only tickets without their own worktrees form a bundle and a bundle's record changes on every bundled ticket at once.
 
 ## Steps
 
