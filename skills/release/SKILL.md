@@ -32,7 +32,7 @@ Run only when all of these are true:
 - The guide defines a release process. Otherwise, stop and suggest project-setup, which helps the Managing Intelligence write it.
 - Each Idea, Tweak and Bug is `done`, because only accepted work ships. Otherwise, stop and name the ones the Managing Intelligence hasn't accepted.
 - The `## Worktrees` record on each Tweak, each Bug and each Idea's Plan shows every repo merged and its worktrees removed, or says `none`, because unmerged work isn't in the release. Otherwise, stop and suggest teardown-worktree, or the Managing Intelligence's merge for a Tweak or Bug.
-- In each repo those `## Worktrees` records name, the branch the guide releases from holds every recorded merge, and any checkout that has it checked out has no uncommitted changes to tracked files, so the release holds every recorded merge and no uncommitted work. Otherwise, stop and tell the Managing Intelligence which ones aren't.
+- In each repo those `## Worktrees` records name, the branch the guide releases from holds every recorded merge, which, for a record that names no resulting base commit, means its recorded base is that branch, and any checkout that has it checked out has no uncommitted changes to tracked files, so the release holds every recorded merge and no uncommitted work. Otherwise, stop and tell the Managing Intelligence which ones aren't.
 - The guide names the Project's "works with" spot, the one user doc stating which versions of other tools each release works with, or the user docs state no such pairing, because scattered pairings go stale apart. Otherwise, stop and suggest project-setup to name one.
 
 ## Steps
