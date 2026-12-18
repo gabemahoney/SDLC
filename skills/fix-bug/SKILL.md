@@ -60,7 +60,7 @@ Start executors fresh each Run and reuse them for its fix rounds, so they keep t
 
 ## Writes
 
-Your Bugs are the only tickets you change, and no Child Agent writes them, because several work on them at once. Leave them `active` for the Managing Intelligence to test. Keep their `## Worktrees`, `## Progress` (including the deviations and documentation effects executors report), `## Regression evidence`, `## Checks` and `## Declined findings` current.
+Your Bugs, and the `## Worktrees` of the others in their bundle as `~/.sdlc/install/workflow-flows.md`'s Bundles says, are the only tickets you change, and no Child Agent writes them, because several work on them at once. Leave them `active` for the Managing Intelligence to test. Keep their `## Worktrees`, `## Progress` (including the deviations and documentation effects executors report), `## Regression evidence`, `## Checks` and `## Declined findings` current.
 
 ## Retrospective notes
 
