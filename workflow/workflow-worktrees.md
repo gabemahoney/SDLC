@@ -10,7 +10,7 @@ A Main Agent or Child Agent that writes in recorded worktrees starts in the one 
 
 ## Parallel Epics
 
-A second Epic running at once gets its own worktrees, branched from the Idea's and recorded on the Epic. Before its Integration gate, develop-epic merges the Idea's branches into the Epic's and reruns its checks. Then, between the other Run's Tasks, the Managing Intelligence fast-forwards the Idea's branches to it and removes the Epic's worktrees and branches, recording that on the Epic; if they can't fast-forward, develop-epic merges again. Dependent Epics and idea-review wait for that merge.
+A second Epic running at once gets its own worktrees, with its Epic ID in place of `<ticket id>` in Worktrees' folder and branch naming, branched from the Idea's and recorded on the Epic. Before its Integration gate, develop-epic merges the Idea's branches into the Epic's and reruns its checks. Then, between the other Run's Tasks, the Managing Intelligence fast-forwards the Idea's branches to it and removes the Epic's worktrees and branches, recording that on the Epic; if they can't fast-forward, develop-epic merges again. Dependent Epics and idea-review wait for that merge.
 
 ## Merging Bugs and Tweaks
 
