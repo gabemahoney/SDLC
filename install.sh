@@ -127,7 +127,7 @@ if [ "$INSTALL_CURSOR" -eq 1 ]; then install_cursor; fi
 
 # Main Agents and Child Agents share these instructions and selected protocols.
 run mkdir -p "$HOME/.sdlc/install"
-# Remove workflow files an earlier release shipped but this one doesn't, so no Agent reads stale rules.
+# Remove installed workflow.md and workflow-*.md files this release doesn't ship, so no Agent reads stale rules; name new workflow files to match.
 for installed in "$HOME"/.sdlc/install/workflow.md "$HOME"/.sdlc/install/workflow-*.md; do
   if [ -f "$installed" ] && [ ! -f "$SRC/workflow/$(basename "$installed")" ]; then
     run rm -f "$installed"
