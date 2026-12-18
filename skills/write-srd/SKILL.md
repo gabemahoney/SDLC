@@ -81,7 +81,7 @@ While you work, note under `## Retrospective notes` on your ticket, with evidenc
 
 Report the SRD's ID, its Model Doc and Research ticket IDs, each proposal you or a `research` Child Agent left out, with its source, and anything left unaddressed with the reason. If the Plan was reset, report its ID.
 
-- If the SRD, modelling and review are complete, say the SRD remains `draft` and awaits the Managing Intelligence's approval, and that any during-build checks must run before acceptance. The Managing Intelligence sets it `defined` on approval.
+- If the SRD, modelling and review are complete, say the SRD remains `draft` and awaits the Managing Intelligence's approval, and that any during-build checks must run before acceptance. The Managing Intelligence sets it `defined` on approval, and a `draft` Idea `defined` too, because write-plan's Gate needs a `defined` Idea.
 - Otherwise, say what must be settled before you can finish.
 
 End with Tool feedback, as `~/.sdlc/install/workflow.md` says.
