@@ -31,7 +31,7 @@ One of these:
 - **Guidance:** `guide:research-guide.md`, for sources, evidence, references and artifacts.
 - **Relevant earlier RCCAs** at `setting:research_location`, for earlier findings, decisions and action outcomes.
 
-Also read the linked tickets and Docs, the commits, logs and transcripts they cite, and the code, skills, the workflow files those skills load, guides, settings and docs that governed each step the problem passed through, as tracing it needs them.
+Also read the linked tickets and Docs, the commits, logs and transcripts they cite, and the code, skills, workflow files, guides, settings and docs that governed each step the problem passed through, as tracing it needs them.
 
 ## Gate
 
