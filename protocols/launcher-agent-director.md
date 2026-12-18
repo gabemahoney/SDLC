@@ -36,7 +36,7 @@ End your turn with your report or question as the final message, so your Main Ag
 
 ## Knowing when a Child Agent's state changes
 
-While work is outstanding, wait by running the command `setting:child_watch_command` names, followed by your Child Agents' ids, as one plain command, because agent-director doesn't notify you. Never write your own shell watch loop, because an Agent may ask permission for its shell constructs, stalling you until a human answers, while a host can allowlist one fixed command.
+While work is outstanding, wait by running the command `setting:child_watch_command` names, followed by your Child Agents' ids, as one plain command, because agent-director doesn't notify you. Pass each Child Agent you've sent input in the after-send form `setting:child_watch_command` names, such as `--sent <id>`, and the others as bare ids, because a state from before the send can outlast it and read as a new report. Pass it bare again once a wait reports it or prints `timeout`, because the form's wait for the send has passed by then. If the setting names no after-send form, check that Child Agent first as below. Never write your own shell watch loop, because an Agent may ask permission for its shell constructs, stalling you until a human answers, while a host can allowlist one fixed command.
 
 The command returns as soon as any Child Agent's state is other than `pending` or `working`, printing `<id> <state>`, because a wait that ends only on some states, such as `check_permission`, stalls on the others. It can instead return on a timeout with nothing changed, printing exactly one `timeout` line and no `<id> <state>` lines; then run it again instead of treating a Child Agent as changed, branching on that line rather than the exit status, because both returns exit 0. If `setting:child_watch_command` is unset or empty, or you reach agent-director only through MCP (a watcher runs agent-director in your shell), re-check each Child Agent with this plain command or the `status` tool instead, one at a time, spacing the checks as your Agent Protocol File's `## Blocking waits` says because it returns at once, until it shows another state:
 
@@ -44,7 +44,9 @@ The command returns as soon as any Child Agent's state is other than `pending` o
 agent-director status --instance-id '<id>'
 ```
 
-On any other state, read that Child Agent's pane:
+With these checks, or before you pass it to a watcher with no after-send form, check a Child Agent you've sent input with `status` until it shows `pending`, `working` or a state other than the one it had before the send, or about 2 minutes pass, before you take its state as changed, for the same reason.
+
+On a changed state, read that Child Agent's pane:
 
 ```sh
 agent-director read-pane --instance-id '<id>' --n-lines 80
@@ -52,7 +54,7 @@ agent-director read-pane --instance-id '<id>' --n-lines 80
 
 `waiting` means its turn ended: read the report file you named, or any file or section the pane names, rather than taking a long report from the pane; read the pane for a short report or a question. `check_permission` means it needs a permission decision. `ended` or `missing` means it stopped. After you act on it, wait again while work is outstanding. A Codex Child Agent can stay `working` after a model error, so read its pane when the watcher reports it unchanged for a long time or keeps timing out, or, with fallback checks, once its state hasn't changed for a long time.
 
-The Managing Intelligence watches a Main Agent the same way, because agent-director reports both classes' states alike: pass the Main Agent's id to the host's watcher or the command `setting:child_watch_command` names, or use the fallback checks, then act on each state as above.
+The Managing Intelligence watches a Main Agent the same way, because agent-director reports both classes' states alike: pass the Main Agent's id to the host's watcher or the command `setting:child_watch_command` names, treating a Main Agent you've sent input as above treats a just-sent Child Agent, or use the fallback checks, then act on each state as above.
 
 ## Resuming a Child Agent
 
