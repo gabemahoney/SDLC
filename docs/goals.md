@@ -2,7 +2,7 @@
 
 Read this before changing any skill. LLM Envoy is effective and its skills are generally good. Keep what works and change what these goals and approved decisions require.
 
-## What LLM Envoy fixes
+## What LLM Envoy must do
 1. **More than bees.** Any shipped ticket system works through its Protocol File.
 2. **An Orchestrator in the loop.** The Managing Intelligence chooses skills for Main Agents. Main Agents can launch Child Agents with the skills their work needs, through the Launcher Protocol File.
 3. **Shareable configuration.** Templates and `~/.sdlc` defaults replace copy-paste between projects.
@@ -17,7 +17,7 @@ Read this before changing any skill. LLM Envoy is effective and its skills are g
 ## How skills are written
 - **Opinionated where it matters, flexible where it doesn't.** Fixed: ticket categories, the store hierarchy, status ownership, and the gates. Swappable: ticket system, intake, toolchain and Launcher, which live in settings, Guidance Documents and Protocol Files.
 
-## What to keep from today's skills
+## What to keep from the current skills
 - **Proven guidance:** keep workflow and ticket contracts in skills; place craft in Guidance Documents and their default fallbacks so Projects can customize it. The exception is the shipped `skill-writing` method for Wording work, alongside which a Project's own guide rules for that text still apply.
 - **Proven process steps,** unless a goal above changes them.
 - **Strip only:**

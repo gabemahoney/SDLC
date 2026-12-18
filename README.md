@@ -1,6 +1,6 @@
 # LLM Envoy
 
-LLM Envoy builds envoys, such as a Slack Envoy. It turns Ideas, Tweaks and Bugs into reviewed, tested changes using Claude Code, Codex CLI or Cursor CLI. Agents plan the work, build it and hand it back for your acceptance.
+LLM Envoy builds envoys, such as a Slack Envoy, by turning Ideas, Tweaks and Bugs into reviewed, tested changes using Claude Code, Codex CLI or Cursor CLI. Agents plan the work, build it and hand it back for your acceptance.
 
 ## Requirements
 
@@ -10,7 +10,7 @@ LLM Envoy builds envoys, such as a Slack Envoy. It turns Ideas, Tweaks and Bugs 
 
 ## Install
 
-LLM Envoy was formerly SDLC, so its repo, its `.sdlc` folders and a few section names other tools rely on keep that name.
+LLM Envoy was formerly SDLC, so its repo, its `.sdlc` folders and a few names other tools rely on, such as some section names, keep that name.
 
 ```bash
 git clone https://github.com/gabemahoney/SDLC ~/projects/sdlc

@@ -94,7 +94,7 @@ install_skills() {
     run mkdir -p "$dest/$name"
     run cp -R "$dir." "$dest/$name/"
   done
-  # Earlier releases named code-writer and code-writer-planner engineer and engineer-planner; remove copies they left.
+  # Earlier releases called code-writer and code-writer-planner engineer and engineer-planner; remove copies earlier installs left.
   run rm -rf "$dest/engineer" "$dest/engineer-planner"
 }
 
