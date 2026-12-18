@@ -1,4 +1,4 @@
-# SDLC workflow: Child Agents, steps and Thinking Levels
+# LLM Envoy workflow: Child Agents, steps and Thinking Levels
 
 ## Skills Child Agents run
 
@@ -31,7 +31,7 @@ The Main Agent that plans or runs any other step, such as a Child Agent, review 
 
 A Thinking Level picks an Agent, model, any effort or mode and any launch template. The caller resolves it before launch, as `protocol:launcher.md` describes, so every session starts on the intended Agent with the intended settings.
 
-- Read each skill's fixed level only from `~/.sdlc/install/templates/thinking-levels.md`, because SDLC owns this mapping across all Projects. Settings can't change it, so ignore any leftover `thinking_levels` block.
+- Read each skill's fixed level only from `~/.sdlc/install/templates/thinking-levels.md`, because LLM Envoy owns this mapping across all Projects. Settings can't change it, so ignore any leftover `thinking_levels` block.
 - `setting:levels` maps each level (`low` < `medium` < `high` < `xhigh` < `max`) to an `agent` (`claude-code`, `codex` or `cursor`), a `model` and that Agent's own `effort` for Claude Code and Codex, or optional `mode` for Cursor, plus an optional Launcher `template`. Use the format in `~/.sdlc/install/templates/thinking-levels.md`, so setup and callers read the same mapping.
 - Optional `setting:main_agent_levels` has the same format and serves only Main Agent launches, so Main Agents can run on a different Agent than Child Agents. A Main Agent uses its level's `setting:main_agent_levels` entry, or its `setting:levels` entry when that setting is unset or has no entry for the level, so Projects without it keep working. A Child Agent always uses `setting:levels`. A skill that runs both ways, such as research, follows how it was launched.
 
@@ -39,7 +39,7 @@ For `code-writer`, `test-writer` and `doc-writer`, the assigned Task's, Bug's or
 
 Tag work by engineering difficulty even when part of it needs a tool or path the tag's Agent can't reach, because a level raised only for access changes effort and misstates difficulty. Plan that part on the ticket as a Managing Intelligence step, between Tasks for an Epic: an executor writes and dry-checks a script, and the Main Agent hands off naming it. The Managing Intelligence runs it in its own session or launches a worker with a plain task naming an Agent with access, because its own session may lack that Agent's login or access too, and records the result on the ticket before starting a fresh Run.
 
-If a shipped skill's line is missing, stop, name the shipped mapping file and point to reinstalling SDLC with `install.sh`, because Project settings cannot repair it. If no entry the rules above allow resolves a launch's level, stop and point to project-setup, because it configures the user's Agents and models. When no entry resolves project-setup's own level, the Managing Intelligence chooses its Agent, model and any effort or mode, because setup writes the mappings. A missing Task tag returns to its planning skill, because that skill judges the work's complexity. A missing Bug tag goes to the Managing Intelligence to set, because re-running define-bug only to set a tag would repeat its validation. A Tweak with no tag uses the skill's fixed level.
+If a shipped skill's line is missing, stop, name the shipped mapping file and point to reinstalling LLM Envoy with `install.sh`, because Project settings cannot repair it. If no entry the rules above allow resolves a launch's level, stop and point to project-setup, because it configures the user's Agents and models. When no entry resolves project-setup's own level, the Managing Intelligence chooses its Agent, model and any effort or mode, because setup writes the mappings. A missing Task tag returns to its planning skill, because that skill judges the work's complexity. A missing Bug tag goes to the Managing Intelligence to set, because re-running define-bug only to set a tag would repeat its validation. A Tweak with no tag uses the skill's fixed level.
 
 ## Child Agents
 

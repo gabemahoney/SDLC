@@ -1,10 +1,10 @@
 # Settings reference
 
-Run project-setup to choose settings, or edit the settings files yourself. Settings choose SDLC's tools, ticket stores and input sources; [guides](guides.md) hold your working rules.
+Run project-setup to choose settings, or edit the settings files yourself. Settings choose LLM Envoy's tools, ticket stores and input sources; [guides](guides.md) hold your working rules.
 
 ## Files and precedence
 
-SDLC reads `<Project Folder>/.sdlc/project_settings.md` first, then `~/.sdlc/default_project_settings.md`. The Project Folder is the nearest ancestor of your working directory containing `.sdlc/project_settings.md`. Without one, SDLC uses the folder the Agent started in and reads only home defaults. Project Folders cannot nest.
+LLM Envoy reads `<Project Folder>/.sdlc/project_settings.md` first, then `~/.sdlc/default_project_settings.md`. The Project Folder is the nearest ancestor of your working directory containing `.sdlc/project_settings.md`. Without one, LLM Envoy uses the folder the Agent started in and reads only home defaults. Project Folders cannot nest.
 
 The first file naming a setting supplies its **whole value**. A Project's `levels`, `main_agent_levels`, `resolvers` or `related_projects` block replaces the home block; their entries do not merge. Keep every entry that Project needs when overriding a block. Unmapped resolver kinds still use shipped files.
 
@@ -14,8 +14,8 @@ Write one-line settings as `<name>: <value>`, or use a `## <name>` heading for a
 
 | Setting | Value and purpose |
 | --- | --- |
-| `ticket_system` | Protocol name; SDLC ships `bees`, selecting `~/.sdlc/install/protocols/ticket-bees.md`. |
-| `launcher` | Protocol name; SDLC ships `agent-director`, selecting `~/.sdlc/install/protocols/launcher-agent-director.md`. |
+| `ticket_system` | Protocol name; LLM Envoy ships `bees`, selecting `~/.sdlc/install/protocols/ticket-bees.md`. |
+| `launcher` | Protocol name; LLM Envoy ships `agent-director`, selecting `~/.sdlc/install/protocols/launcher-agent-director.md`. |
 | `prd_template` | Path to the PRD layout. Setup suggests `~/.sdlc/install/doc-templates/prd.md`, expanded to your home path. |
 | `new_idea_intake` | Path to the instructions for new Ideas. Setup suggests the shipped interview intake. See [Intakes and resolvers](intakes-and-resolvers.md). |
 | `new_bug_intake` | Path to the instructions for new Bugs, chosen independently of the Idea intake. |

@@ -1,4 +1,4 @@
-# SDLC workflow: worktrees and merges
+# LLM Envoy workflow: worktrees and merges
 
 ## Worktrees
 

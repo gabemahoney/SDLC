@@ -9,9 +9,9 @@ description: "Review source changes for Task, Idea, Tweak or Bug IDs and return 
 
 You review source changes for develop-epic, idea-review or fix-bug, and the whole change in fix-bug's Small or Wording pipeline or a Task whose `## Pipeline` says `single executor` or `wording`, because you are then its only reviewer. Review for build-tweak as in the Small pipeline, reading the Tweak as the Bug.
 
-## Loading SDLC
+## Loading LLM Envoy
 
-You are running an SDLC software development workflow. Before anything else, read these whole, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules and `~/.sdlc/install/workflow-reviews.md` for review findings. Then follow this skill. After a compaction, re-read them before going on.
+You are running an LLM Envoy software development workflow. Before anything else, read these whole, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules and `~/.sdlc/install/workflow-reviews.md` for review findings. Then follow this skill. After a compaction, re-read them before going on.
 
 ## Input
 

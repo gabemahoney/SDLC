@@ -1,6 +1,6 @@
 # Thinking Levels
 
-A Thinking Level selects the Agent, model, effort or mode and any launch template for a skill. SDLC fixes skill levels; you choose the tools and models each level uses through project-setup or either [settings file](settings.md).
+A Thinking Level selects the Agent, model, effort or mode and any launch template for a skill. LLM Envoy fixes skill levels; you choose the tools and models each level uses through project-setup or either [settings file](settings.md).
 
 ## The five levels
 
@@ -16,11 +16,11 @@ The labels run from `low` through `medium`, `high`, `xhigh` and `max`. Task plan
 
 ## Configure each level
 
-SDLC assigns each skill a fixed label in [`templates/thinking-levels.md`](../../templates/thinking-levels.md), installed at `~/.sdlc/install/templates/thinking-levels.md`. Settings can't change these labels, and project-setup removes any leftover `thinking_levels` block. Your `levels` setting assigns each label an `agent`, a `model` and that model's `effort` for Claude Code or Codex. Valid Agent names are `claude-code`, `codex` and `cursor`. An entry may also name a launch `template`, such as `CURSOR_WORKER_HIGH`, so each level can carry its own host configuration; without one, the level uses its Agent's default template from the [README](../../README.md#agent-setup). Every level runs with its template's model and effort or mode, because launches pass the Agent no arguments of their own, so make each level's template, named or default, set the entry's model and effort or mode; levels that differ need different templates.
+LLM Envoy assigns each skill a fixed label in [`templates/thinking-levels.md`](../../templates/thinking-levels.md), installed at `~/.sdlc/install/templates/thinking-levels.md`. Settings can't change these labels, and project-setup removes any leftover `thinking_levels` block. Your `levels` setting assigns each label an `agent`, a `model` and that model's `effort` for Claude Code or Codex. Valid Agent names are `claude-code`, `codex` and `cursor`. An entry may also name a launch `template`, such as `CURSOR_WORKER_HIGH`, so each level can carry its own host configuration; without one, the level uses its Agent's default template from the [README](../../README.md#agent-setup). Every level runs with its template's model and effort or mode, because launches pass the Agent no arguments of their own, so make each level's template, named or default, set the entry's model and effort or mode; levels that differ need different templates.
 
 The label and effort need not match: a `medium` level can use a model's `high` effort. Choose models and efforts your accounts support. For Cursor, choose from `cursor-agent --list-models`, omit `effort` and leave `mode` unset. That uses the launcher's normal `agent` mode; `plan` and `ask` are read-only and unsuitable for levels that may execute Tasks, Bugs or Tweaks.
 
-For example, the illustrative `levels` block SDLC ships mixes Agents:
+For example, the illustrative `levels` block LLM Envoy ships mixes Agents:
 
 ```text
 ## levels
@@ -51,4 +51,4 @@ A Task, Bug or Tweak's `thinking_level:<label>` tag overrides the fixed levels f
 
 write-epic assigns Task tags, and develop-epic assigns them to fix Tasks. define-bug assigns Bug tags at `medium` or `high`, never below `medium` because fixes require reproduction and review. fix-bug launches an `xhigh` or `max` Bug tag at `high`. The Managing Intelligence may ask you, with a reason, to run one Bug at `xhigh`; on your yes, it tags the Bug `xhigh` and records your yes under the Bug's `## Decisions`, and only then does fix-bug launch it at `xhigh`. write-idea assigns Tweak tags at `medium`, `high` or `xhigh`, and build-tweak launches its code-writer at the tag. For example, `thinking_level:high` makes all three executors use your `high` mapping. A tag matches the work's difficulty: for work its Agent can't reach, the Managing Intelligence runs an executor's dry-checked script in its own session or has a worker on an Agent with access run it, because its session may lack that access too.
 
-The caller resolves the mapping before launch. A missing entry for a shipped skill stops the Run, identifies the shipped mapping file and points to reinstalling SDLC with `install.sh`; a level with no usable entry, such as a Child Agent level missing from `levels`, goes to project-setup. A missing Task tag goes back to planning and a missing Bug tag goes to the Managing Intelligence. A Tweak with no tag uses the fixed level. When no entry resolves setup's own level, the Managing Intelligence chooses setup's Agent and model settings.
+The caller resolves the mapping before launch. A missing entry for a shipped skill stops the Run, identifies the shipped mapping file and points to reinstalling LLM Envoy with `install.sh`; a level with no usable entry, such as a Child Agent level missing from `levels`, goes to project-setup. A missing Task tag goes back to planning and a missing Bug tag goes to the Managing Intelligence. A Tweak with no tag uses the fixed level. When no entry resolves setup's own level, the Managing Intelligence chooses setup's Agent and model settings.

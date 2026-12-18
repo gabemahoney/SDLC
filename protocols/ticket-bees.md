@@ -6,7 +6,7 @@ Tickets live in bees, and you know how to use it. bees only shows a hive to comm
 
 ## Create or check stores
 
-Each store is a hive scoped to the Project Folder. Find Research by `setting:research_location`, because a shared hive may have another name. Give each hive these child tiers, because SDLC skills expect them:
+Each store is a hive scoped to the Project Folder. Find Research by `setting:research_location`, because a shared hive may have another name. Give each hive these child tiers, because LLM Envoy skills expect them:
 
 - **Ideas:** Doc.
 - **Plans:** Epic, then Task, then Subtask.

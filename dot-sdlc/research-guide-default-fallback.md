@@ -1,6 +1,6 @@
-# Research guide (SDLC default)
+# Research guide (LLM Envoy default)
 
-SDLC uses this file only when the Project has no `guide:research-guide.md` of its own.
+LLM Envoy uses this file only when the Project has no `guide:research-guide.md` of its own.
 
 ## Where research lives
 

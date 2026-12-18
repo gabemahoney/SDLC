@@ -1,4 +1,4 @@
-# SDLC workflow: Formal Models
+# LLM Envoy workflow: Formal Models
 
 ## Terms
 

@@ -9,7 +9,7 @@ description: "Release accepted, merged Ideas, Tweaks and Bugs by following the P
 
 You release accepted, merged Ideas, Tweaks and Bugs by following the Project's release guide, which defines what releasing means and who may authorize each step.
 
-## Loading SDLC
+## Loading LLM Envoy
 
 Read these whole first, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations.
 

@@ -1,6 +1,6 @@
 # Guides
 
-Guides tell SDLC how you want work done. Use project-setup to choose or write them, or to draft one approved change to named guides without a full setup. You can keep rules in a guide or point it at an existing document in your repository.
+Guides tell LLM Envoy how you want work done. Use project-setup to choose or write them, or to draft one approved change to named guides without a full setup. You can keep rules in a guide or point it at an existing document in your repository.
 
 ## The seven guides
 
@@ -16,11 +16,11 @@ Guides tell SDLC how you want work done. Use project-setup to choose or write th
 
 ## Where guides go
 
-Check code guides (engineering rules, tests and build commands) into the repository so every contributor gets them, whether they use SDLC or not. Keep settings, reused generic guides and pointers to repository guides on your host, in the Project Folder's `.sdlc/` or `~/.sdlc/`, so repositories stay free of SDLC setup.
+Check code guides (engineering rules, tests and build commands) into the repository so every contributor gets them, whether they use LLM Envoy or not. Keep settings, reused generic guides and pointers to repository guides on your host, in the Project Folder's `.sdlc/` or `~/.sdlc/`, so repositories stay free of LLM Envoy setup.
 
-SDLC reads a named guide from the main checkout's `.sdlc/`, then parent `.sdlc/` folders, then `~/.sdlc/`. Outside a repository, the walk starts at the current code folder. Work in a worktree still reads guides from the main checkout, so unfinished guide changes do not govern their own review.
+LLM Envoy reads a named guide from the main checkout's `.sdlc/`, then parent `.sdlc/` folders, then `~/.sdlc/`. Outside a repository, the walk starts at the current code folder. Work in a worktree still reads guides from the main checkout, so unfinished guide changes do not govern their own review.
 
-Copies **combine cumulatively**; a nearer file does not replace an inherited one. You settle conflicts. With no user copy anywhere in the walk, SDLC uses `~/.sdlc/<name>-default-fallback.md`. For example, the fallback for `test-guide.md` is `test-guide-default-fallback.md`. Installed fallback files are replaced on upgrades; put your own rules in the user guide filename.
+Copies **combine cumulatively**; a nearer file does not replace an inherited one. You settle conflicts. With no user copy anywhere in the walk, LLM Envoy uses `~/.sdlc/<name>-default-fallback.md`. For example, the fallback for `test-guide.md` is `test-guide-default-fallback.md`. Installed fallback files are replaced on upgrades; put your own rules in the user guide filename.
 
 Put shared Project guidance in `<Project Folder>/.sdlc/`, code-folder-specific guidance in that folder's `.sdlc/`, and personal defaults in `~/.sdlc/`. Project-wide release and research guidance belongs in the Project Folder's `.sdlc/`, even without a code folder. A shared Research store still uses the requesting Project's research guide.
 

@@ -9,7 +9,7 @@ description: "Create or reuse a branch and worktree for an Idea, Tweak or Bug in
 
 You give an Idea, Tweak or Bug a branch and worktree, shared for a bundle, in every repo it changes, so its work stays off the base branch until the Managing Intelligence accepts it.
 
-## Loading SDLC
+## Loading LLM Envoy
 
 Read these whole first, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations and `~/.sdlc/install/workflow-worktrees.md` for worktrees and merges. For an Epic input or a bundle, also read `~/.sdlc/install/workflow-flows.md` for SRD revisions and Bundles.
 

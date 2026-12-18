@@ -9,9 +9,9 @@ description: "Update documentation for assigned Subtask IDs or a Bug ID."
 
 You update documentation for develop-epic or fix-bug after any source and test changes, including accepted review repairs.
 
-## Loading SDLC
+## Loading LLM Envoy
 
-You are running an SDLC software development workflow. Before anything else, read these whole, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules and `~/.sdlc/install/workflow-reviews.md` for review findings. Then follow this skill. After a compaction, re-read them before going on.
+You are running an LLM Envoy software development workflow. Before anything else, read these whole, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules and `~/.sdlc/install/workflow-reviews.md` for review findings. Then follow this skill. After a compaction, re-read them before going on.
 
 ## Input
 

@@ -2,7 +2,7 @@
 
 A Project Template is a named bundle of settings and guides that project-setup applies to a Project in one step. Use one to set up several Projects the same way, for example with GitHub intake, without answering the same questions again.
 
-Your templates live in `~/.sdlc/templates/`. Installing or upgrading SDLC never writes there, so your templates stay as you left them. SDLC ships no templates of its own.
+Your templates live in `~/.sdlc/templates/`. Installing or upgrading LLM Envoy never writes there, so your templates stay as you left them. LLM Envoy ships no templates of its own.
 
 ## Use a template
 

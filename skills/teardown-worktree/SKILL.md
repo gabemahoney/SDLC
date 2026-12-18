@@ -9,7 +9,7 @@ description: "Merge an accepted Idea's, Tweak's or Bug's branch back into each r
 
 You merge an accepted Idea's, Tweak's or Bug's branch into each repo's base branch, then remove its worktrees and branches.
 
-## Loading SDLC
+## Loading LLM Envoy
 
 Read these whole first, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations and `~/.sdlc/install/workflow-worktrees.md` for worktrees and merges.
 

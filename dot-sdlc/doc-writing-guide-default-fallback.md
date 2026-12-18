@@ -1,6 +1,6 @@
-# Documentation writing guide (SDLC default)
+# Documentation writing guide (LLM Envoy default)
 
-SDLC uses this file only when the Project has no `guide:doc-writing-guide.md` of its own.
+LLM Envoy uses this file only when the Project has no `guide:doc-writing-guide.md` of its own.
 
 ## The README
 

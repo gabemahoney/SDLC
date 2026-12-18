@@ -1,6 +1,6 @@
-# Test guide (SDLC default)
+# Test guide (LLM Envoy default)
 
-SDLC uses this file only when the Project has no `guide:test-guide.md` of its own.
+LLM Envoy uses this file only when the Project has no `guide:test-guide.md` of its own.
 
 ## Keep the suite lean
 

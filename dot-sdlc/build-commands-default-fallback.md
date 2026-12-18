@@ -1,6 +1,6 @@
-# Build commands (SDLC default)
+# Build commands (LLM Envoy default)
 
-SDLC uses this file only when the Project has no `guide:build-commands.md` of its own.
+LLM Envoy uses this file only when the Project has no `guide:build-commands.md` of its own.
 
 This fallback cannot know the Project's commands. Stop and ask the Managing Intelligence to write a real `build-commands.md`, using project-setup to settle it.
 
@@ -53,4 +53,4 @@ Name one place to keep the tarball, Apalache's GitHub release asset, rather than
 
 Keep each line's timeout within the gating cap, give the job their sum plus start-up time, set `JVM_ARGS=-Xmx12g` and give the job 16 GiB of memory: a 0.63.0 trial peaked at 0.9 GiB, or 9.3 GiB when checking membership of a large typed state set. Record each line's job ID, verdict and seconds under the Model Doc's `## Checks`, as for TLC runs.
 
-Copy `### TLA+ and Apalache` from SDLC's default test guide into a Project test guide with this recipe, because its rules exclude Apalache's known false verdicts.
+Copy `### TLA+ and Apalache` from LLM Envoy's default test guide into a Project test guide with this recipe, because its rules exclude Apalache's known false verdicts.

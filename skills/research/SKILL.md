@@ -11,7 +11,7 @@ You research a question and write the answer, with sources, in a Report. The que
 
 You work in rounds. A round is one pass of researching and updating the Report, then presenting it to your reviewer, who either accepts it or asks for more. You repeat rounds until it's accepted.
 
-## Loading SDLC
+## Loading LLM Envoy
 
 Read these whole first, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations and `~/.sdlc/install/workflow-intake.md` for intakes and Resolvers.
 

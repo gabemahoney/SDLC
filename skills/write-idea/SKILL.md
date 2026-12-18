@@ -9,7 +9,7 @@ description: "File or revise an Idea or Tweak from what the Managing Intelligenc
 
 You file an Idea as the first step of the Idea flow, and revise it. When `~/.sdlc/install/workflow-flows.md`'s Flows rule makes the request a Tweak, file it the same way, marked as `protocol:ticket.md` says, with Tweak body in place of Idea body; for a Bug, suggest write-bug.
 
-## Loading SDLC
+## Loading LLM Envoy
 
 Read these whole first, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-flows.md` for the flows and approvals and `~/.sdlc/install/workflow-intake.md` for intakes and Resolvers. When you file or revise a Tweak, also read `~/.sdlc/install/workflow-agents.md` for Child Agents, steps and Thinking Levels.
 

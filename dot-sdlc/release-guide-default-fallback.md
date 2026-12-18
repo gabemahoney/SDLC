@@ -1,6 +1,6 @@
-# Release guide (SDLC default)
+# Release guide (LLM Envoy default)
 
-SDLC uses this file only when the Project has no `guide:release-guide.md` of its own.
+LLM Envoy uses this file only when the Project has no `guide:release-guide.md` of its own.
 
 ## Permissions
 

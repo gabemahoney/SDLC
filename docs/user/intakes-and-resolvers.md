@@ -27,7 +27,7 @@ Run project-setup to check the files and prerequisites, then give write-idea or 
 
 ## Write your own
 
-Your intakes live in `~/.sdlc/intakes/` and your resolvers in `~/.sdlc/resolvers/`. Installing or upgrading SDLC never writes there, so your files stay as you left them, just like [Project Templates](../project-templates.md). The shipped files under `~/.sdlc/install/` are replaced on installation.
+Your intakes live in `~/.sdlc/intakes/` and your resolvers in `~/.sdlc/resolvers/`. Installing or upgrading LLM Envoy never writes there, so your files stay as you left them, just like [Project Templates](../project-templates.md). The shipped files under `~/.sdlc/install/` are replaced on installation.
 
 Create the user folder and write a Markdown file, or copy a shipped file there to customize it. An intake describes its accepted input and how to prepare the ticket. A resolver describes how to identify and read its source kind. Include prerequisites such as a CLI, login or file access so setup can check them. A file serving both roles needs both sets of instructions.
 

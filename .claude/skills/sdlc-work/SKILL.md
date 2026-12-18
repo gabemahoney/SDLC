@@ -1,11 +1,11 @@
 ---
 name: sdlc-work
-description: SDLC self-modification workflow — work an SDLC ticket, fix an SDLC bug, or implement an SDLC bee as a single agent. Replaces do-bee/fix-bug when the target repo is SDLC itself. Takes a bees ticket ID, dispatches one worker, and gates push behind operator sign-off.
+description: LLM Envoy self-modification workflow — work an LLM Envoy ticket, fix an LLM Envoy bug, or implement an LLM Envoy bee as a single agent. Replaces do-bee/fix-bug when the target repo is LLM Envoy itself. Takes a bees ticket ID, dispatches one worker, and gates push behind operator sign-off.
 ---
 
 # sdlc-work
 
-Single-agent execution of a bees ticket against the SDLC repo itself. No
+Single-agent execution of a bees ticket against the LLM Envoy repo itself. No
 code-writer/reviewer/doc-writer team — one worker implements end-to-end, and you
 (the calling agent) run a review loop with the operator before anything is
 pushed.

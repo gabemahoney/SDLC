@@ -1,14 +1,16 @@
-# SDLC
+# LLM Envoy
 
-SDLC turns Ideas, Tweaks and Bugs into reviewed, tested changes using Claude Code, Codex CLI or Cursor CLI. Agents plan the work, build it and hand it back for your acceptance.
+LLM Envoy builds envoys, such as a Slack Envoy. It turns Ideas, Tweaks and Bugs into reviewed, tested changes using Claude Code, Codex CLI or Cursor CLI. Agents plan the work, build it and hand it back for your acceptance.
 
 ## Requirements
 
 - Claude Code, Codex CLI or Cursor CLI.
-- A ticket database. SDLC ships a Protocol File for [bees](https://github.com/gabemahoney/bees); add your own Protocol File to use another.
-- Optional: an agent launch manager for autonomous development. SDLC ships a Protocol File for [agent-director](https://github.com/gabemahoney/agent-director).
+- A ticket database. LLM Envoy ships a Protocol File for [bees](https://github.com/gabemahoney/bees); add your own Protocol File to use another.
+- Optional: an agent launch manager for autonomous development. LLM Envoy ships a Protocol File for [agent-director](https://github.com/gabemahoney/agent-director).
 
 ## Install
+
+LLM Envoy was formerly SDLC, so its repo, install paths, skill names and settings keep that name.
 
 ```bash
 git clone https://github.com/gabemahoney/SDLC ~/projects/sdlc

@@ -9,7 +9,7 @@ description: "Model an SR group for write-srd, or run one Model Doc's during-bui
 
 You build models and run gating checks as write-srd's Child Agent; as a Main Agent, run one Doc's during-build checks.
 
-## Loading SDLC
+## Loading LLM Envoy
 
 Read these whole first, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-models.md` for model checks and `~/.sdlc/install/workflow-reviews.md` for review findings. As a Main Agent, also read `~/.sdlc/install/workflow-flows.md` for the flows and SRD revisions.
 
