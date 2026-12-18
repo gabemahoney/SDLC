@@ -19,7 +19,7 @@
 
 ## Steps sized to the work
 
-This floor always runs, because it is the evidence the work is right:
+This floor always runs, because it is the evidence the work is right; `~/.sdlc/install/workflow-checks.md`'s Checks defines the commit check and full run:
 
 - the commit check;
 - tests of what changed, classed by what the content does, a mixed change meeting each part's rule: for docs and Wording work, none unless some tests read them; for data or config that code loads, the tests that load and validate it, at the commit check; for code, including tests, the full run your skill names, passing at the Epic, Bug or Tweak hand-back, except that a test-only Tweak, one changing only tests no other test uses (a shared helper or fixture is not test-only), needs only its changed tests passing on what it commits, run as `guide:build-commands.md` and `guide:test-guide.md` say, because with production code and every other test unchanged, only those can fail;
@@ -44,6 +44,7 @@ If a shipped skill's line is missing, stop, name the shipped mapping file and po
 ## Child Agents
 
 Launch Child Agents on the Agent their Thinking Level resolves to through `protocol:launcher.md`, with the skill, ticket IDs and checkout paths, so each runs on the configured tool. Supply resolved settings and Protocol File locations, including the selected Agent's protocol, so each uses the same Project configuration.
+
 Start Child Agents fresh unless the skill retains them, so unrelated work does not fill context. Start a reviewer fresh for each first review of a piece of work, so it is independent, and retain it to check repairs of its own findings, because it knows what it asked for. When a finding you accept gives the exact wording of a small edit for an executor, send it to your helper: one `code-writer` you launch at `low`, whatever the work's tag, and retain through your Run, because an already-worded edit needs no judgement and the helper makes it without a fresh executor's launch and reading. Send an executor's other repairs to the executor that owns the files, because they need its knowledge of the work. Record and review a helper's edit like any other repair, because who makes an edit doesn't change its checks. Stop each one, as `protocol:launcher.md ## Stopping a Child Agent` says, once its output is saved and your skill won't resume it, and stop any still open before you report or hand off, because an open session keeps holding resources. The Main Agent coordinates their work through files and tickets.
 
 ## Context

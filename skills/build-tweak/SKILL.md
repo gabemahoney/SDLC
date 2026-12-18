@@ -11,7 +11,7 @@ You build a Tweak in the worktrees the Managing Intelligence set up, with one co
 
 ## Loading SDLC
 
-Read these whole first, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-flows.md` for the flows and approvals, `~/.sdlc/install/workflow-worktrees.md` for worktrees and merges, `~/.sdlc/install/workflow-agents.md` for Child Agents, steps and Thinking Levels, `~/.sdlc/install/workflow-checks.md` for Build Commands and checks, `~/.sdlc/install/workflow-reviews.md` for review findings and `~/.sdlc/install/workflow-intake.md` for intakes and Resolvers; the Tweak flow gives your place in it.
+Read these whole first, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-flows.md` for the flows and approvals, `~/.sdlc/install/workflow-worktrees.md` for worktrees and merges, `~/.sdlc/install/workflow-agents.md` for Child Agents, steps and Thinking Levels, `~/.sdlc/install/workflow-checks.md` for Build Commands and checks and `~/.sdlc/install/workflow-reviews.md` for review findings; the Tweak flow gives your place in it. Before reading a Source Reference, also read `~/.sdlc/install/workflow-intake.md` for intakes and Resolvers.
 
 ## Input
 
@@ -45,7 +45,7 @@ Start both fresh each Run and reuse them for its fix rounds, so they keep their 
 
 ## Writes
 
-No Child Agent writes the Tweak, because you record what they report. Keep its `## Progress`, `## Checks` and `## Declined findings` current, and answer `~/.sdlc/install/workflow-flows.md`'s retrospective questions with evidence under `## Retrospective notes`, because the Managing Intelligence builds the retrospective from them.
+No Child Agent writes the Tweak, because you record what they report. Keep its `## Progress`, `## Checks` and `## Declined findings` current, and answer the questions in `~/.sdlc/install/workflow-flows.md`'s Managing Intelligence retrospectives with evidence under `## Retrospective notes`, because the Managing Intelligence builds the retrospective from them.
 
 ## Done
 
