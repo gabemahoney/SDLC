@@ -1,4 +1,4 @@
-# LLM Envoy workflow: reviews
+# SDLC workflow: reviews
 
 ## Review findings
 

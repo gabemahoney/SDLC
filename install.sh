@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install LLM Envoy skills for Main Agents and Child Agents.
+# Install SDLC skills for Main Agents and Child Agents.
 # Shared files include the workflow, templates and Agent, Ticket System and Launcher protocols.
 set -euo pipefail
 
@@ -94,7 +94,7 @@ install_skills() {
     run mkdir -p "$dest/$name"
     run cp -R "$dir." "$dest/$name/"
   done
-  # Earlier releases called code-writer and code-writer-planner engineer and engineer-planner; remove copies earlier installs left.
+  # SDLC renamed these skills to code-writer and code-writer-planner; remove copies left by earlier installs.
   run rm -rf "$dest/engineer" "$dest/engineer-planner"
 }
 
@@ -138,7 +138,7 @@ for shared in templates intakes resolvers; do
   run mkdir -p "$HOME/.sdlc/install/$shared"
   run cp -R "$SRC/$shared/." "$HOME/.sdlc/install/$shared/"
 done
-# LLM Envoy no longer ships this Project Template; remove copies left by earlier installs.
+# SDLC no longer ships this Project Template; remove copies left by earlier installs.
 run rm -f "$HOME/.sdlc/install/templates/public-github-project.md"
 
 run mkdir -p "$HOME/.sdlc/install/doc-templates"

@@ -1,6 +1,6 @@
 # Thinking Levels
 
-LLM Envoy fixes each skill's Thinking Level below, so callers resolve the same level in every Project. Task, Bug and Tweak tags override the executor skills as `~/.sdlc/install/workflow-agents.md` describes.
+SDLC fixes each skill's Thinking Level below, so callers resolve the same level in every Project. Task, Bug and Tweak tags override the executor skills as `~/.sdlc/install/workflow-agents.md` describes.
 
 ```text
 project-setup: medium

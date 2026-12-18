@@ -1,4 +1,4 @@
-# LLM Envoy workflow: Protocol File sections
+# SDLC workflow: Protocol File sections
 
 ## Ticket system operations
 

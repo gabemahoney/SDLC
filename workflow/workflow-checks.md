@@ -1,4 +1,4 @@
-# LLM Envoy workflow: Build Commands and checks
+# SDLC workflow: Build Commands and checks
 
 ## Build Commands
 

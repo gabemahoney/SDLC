@@ -1,4 +1,4 @@
-# LLM Envoy workflow
+# SDLC workflow
 
 This is the core every skill loads. Topic files beside it in `~/.sdlc/install/` hold rules only some skills need:
 
@@ -11,26 +11,26 @@ This is the core every skill loads. Topic files beside it in `~/.sdlc/install/` 
 - `workflow-intake.md`: Intakes and Resolvers.
 - `workflow-protocols.md`: the sections the Ticket System and Launcher Protocol Files must define.
 
-Your skill's `## Loading SDLC` section names the files it reads, so a short Run doesn't pay for rules it never uses. Read each whole, with a file-read tool or shell reads small enough not to be cut, because shells cut long output. When your work reaches a rule in a file your skill doesn't name, such as one a reference points to, read that file the same way before acting, because a reference doesn't carry the rule. The Managing Intelligence reads them all, because it runs every flow.
+Your skill's Loading SDLC names the files it reads, so a short Run doesn't pay for rules it never uses. Read each whole, with a file-read tool or shell reads small enough not to be cut, because shells cut long output. When your work reaches a rule in a file your skill doesn't name, such as one a reference points to, read that file the same way before acting, because a reference doesn't carry the rule. The Managing Intelligence reads them all, because it runs every flow.
 
 ## Terms
 
 - **Managing Intelligence:** the person, or an AI acting for one, who chooses skills, starts Main Agents, answers questions, tests results and writes retrospectives.
 - **User:** the person the Managing Intelligence acts for, or the Managing Intelligence itself when it is a person.
-- **Agent:** the AI coding tool LLM Envoy runs in: Claude Code, Codex CLI or Cursor.
+- **Agent:** the AI coding tool SDLC runs in: Claude Code, Codex CLI or Cursor.
 - **Main Agent:** an Agent started by the Managing Intelligence to run one skill and report back.
 - **Child Agent:** an Agent started by a Main Agent to run one skill for it and report back. The Launcher keeps the parent–child relationship. `~/.sdlc/install/workflow-agents.md` lists the skills Child Agents run.
 - **Launcher:** the program that launches, resumes, watches and stops Main Agents and Child Agents, keeping their parent–child relationships.
 - **Launcher Protocol File (`protocol:launcher.md`):** instructions for Launcher operations and Child Agent context readings. `setting:launcher` selects `~/.sdlc/install/protocols/launcher-<launcher>.md`; `setting:ticket_system` selects `protocol:ticket-<ticket_system>.md` there.
-- **Project:** the software the Managing Intelligence builds with LLM Envoy, with its repos, settings and tickets.
+- **Project:** the software the Managing Intelligence builds with SDLC, with its repos, settings and tickets.
 - **Project Folder:** the folder a Project lives in, holding its repos and their worktrees (see Project Folder, paths and worktrees).
 - **`.sdlc` Folder:** a folder named `.sdlc` holding a user's own Guidance Documents. The Project Folder's also holds the Project's settings, and `~/.sdlc` the default settings.
 - **Guidance Document:** one of seven instruction files: `guide:engineering-best-practices.md`, `guide:test-guide.md`, `guide:doc-writing-guide.md`, `guide:build-commands.md`, `guide:release-guide.md`, `guide:bug-writing-guide.md` and `guide:research-guide.md`. They set the Project's engineering, testing, documentation, build, release, Bug and research rules.
 - **Build Commands:** see `~/.sdlc/install/workflow-checks.md`.
 - **Formal Model:** a formal specification checked by a model checker. **Model checking** means running that checker. A **Model Doc** is a Doc under the Idea, next to the PRD and SRD, that holds a Formal Model, its attached files, review notes and checker results. `~/.sdlc/install/workflow-models.md` defines its kinds of check.
 - **Wording work:** changes to the plain-English skills, prompts or agent guides a Project ships for Agents to follow. code-writer writes it and code-review reviews it, as they do source, even where a code change leaves it wrong, and it is never documentation for doc-writer, doc-review or fix-bug's Docs only pipeline, because they follow the doc guide. Its writer and reviewer follow the `skill-writing` skill, found where your Agent Protocol File says skills are installed, in place of the code craft in `guide:engineering-best-practices.md` and `guide:test-guide.md`, because that craft judges code and tests can't show that wording is clear or consistent. Any rule a Guidance Document sets for such text or for every change still applies, because only the User waives a guide rule. It is tested like docs, as `~/.sdlc/install/workflow-agents.md`'s Steps sized to the work says; text that code loads is also data or config, so the tests that load it still run.
-- **Default Fallback File:** the default copy of a Guidance Document shipped with LLM Envoy, in `~/.sdlc`, used only where no user copy of that Guidance Document is found.
-- **Protocol Files:** the LLM Envoy Ticket System, Launcher and Agent Protocol Files, each holding everything specific to one ticket system, Launcher or Agent. `protocol:ticket.md` means the Ticket System Protocol File selected by `setting:ticket_system`.
+- **Default Fallback File:** the default copy of a Guidance Document shipped with SDLC, in `~/.sdlc`, used only where no user copy of that Guidance Document is found.
+- **Protocol Files:** the SDLC Ticket System, Launcher and Agent Protocol Files, each holding everything specific to one ticket system, Launcher or Agent. `protocol:ticket.md` means the Ticket System Protocol File selected by `setting:ticket_system`.
 - **Dependency:** a link meaning one ticket can't start until another is `done`, such as between Epics or between Tasks.
 - **Association:** a link between related tickets where neither waits on the other, such as a Plan and its Idea, or an SRD and a Research ticket it cites.
 - **Source Reference:** a link to a ticket's origin outside the ticket system, such as a GitHub issue or file, or a chat message quoted as `~/.sdlc/install/workflow-intake.md` says. write-prd and define-bug use it to establish requirements. Where it conflicts with an Idea's or Tweak's approved text, the approved text wins, because write-idea's revisions record the User's later direction. Downstream skills use the requirements on the tickets so external changes cannot silently change their scope.
@@ -154,7 +154,7 @@ When work touches credentials, permissions or redacted output, whoever writes an
 
 ### Tool feedback
 
-End every Run's report with `Tool feedback:`, because a tool's problems noted only in retrospectives never reach the owner who can fix it. As a Main Agent, before you report or hand off, report each bug or wasted effort you or your Child Agents met in a tool from outside the Project, LLM Envoy included, to the tool's owner through that tool's issue tracker, following `guide:bug-writing-guide.md`, which you load only when you file one. Then list the issues you filed, any you couldn't file with why, or `none` with why. As a Child Agent, list the tool problems you met, with evidence, for your Main Agent to file, or `none` with why.
+End every Run's report with `Tool feedback:`, because a tool's problems noted only in retrospectives never reach the owner who can fix it. As a Main Agent, before you report or hand off, report each bug or wasted effort you or your Child Agents met in a tool from outside the Project, SDLC included, to the tool's owner through that tool's issue tracker, following `guide:bug-writing-guide.md`, which you load only when you file one. Then list the issues you filed, any you couldn't file with why, or `none` with why. As a Child Agent, list the tool problems you met, with evidence, for your Main Agent to file, or `none` with why.
 
 ### Failing tests
 

@@ -5,7 +5,7 @@ description: "Use when writing, revising or reviewing plain-English text a Proje
 
 # skill-writing
 
-You use these rules to write or review text a Project ships for Agents to follow, such as its skills, prompts and agent guides, in place of engineering and test guidance written for code, alongside any rule the Project's own guides set for such text or for every change, because tests can't show that such text is clear or consistent. In LLM Envoy this is Wording work, as `~/.sdlc/install/workflow.md` defines it.
+You use these rules to write or review text a Project ships for Agents to follow, such as its skills, prompts and agent guides, in place of engineering and test guidance written for code, alongside any rule the Project's own guides set for such text or for every change, because tests can't show that such text is clear or consistent. In SDLC this is Wording work, as `~/.sdlc/install/workflow.md` defines it.
 
 ## Keep what matters
 

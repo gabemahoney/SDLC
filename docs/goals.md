@@ -1,12 +1,12 @@
-# Goals of LLM Envoy
+# Goals of the new SDLC
 
-Read this before changing any skill. LLM Envoy is effective and its skills are generally good. Keep what works and change what these goals and approved decisions require.
+Read this before changing any skill. Today's SDLC is effective and its skills are generally good. The new SDLC keeps what works and changes what these goals and approved decisions require.
 
-## What LLM Envoy must do
+## What the new SDLC fixes
 1. **More than bees.** Any shipped ticket system works through its Protocol File.
 2. **An Orchestrator in the loop.** The Managing Intelligence chooses skills for Main Agents. Main Agents can launch Child Agents with the skills their work needs, through the Launcher Protocol File.
 3. **Shareable configuration.** Templates and `~/.sdlc` defaults replace copy-paste between projects.
-4. **LLM Envoy reads its own settings and Guidance Documents,** not each repo's CLAUDE.md.
+4. **SDLC reads its own settings and Guidance Documents,** not each repo's CLAUDE.md.
 5. **Claude Code, Codex CLI and Cursor,** each through its Agent Protocol File.
 6. **Intake per Project:** how Ideas and Bugs come in is a setting.
 7. **Ideas span several repos.**
@@ -17,7 +17,7 @@ Read this before changing any skill. LLM Envoy is effective and its skills are g
 ## How skills are written
 - **Opinionated where it matters, flexible where it doesn't.** Fixed: ticket categories, the store hierarchy, status ownership, and the gates. Swappable: ticket system, intake, toolchain and Launcher, which live in settings, Guidance Documents and Protocol Files.
 
-## What to keep from the current skills
+## What to keep from today's skills
 - **Proven guidance:** keep workflow and ticket contracts in skills; place craft in Guidance Documents and their default fallbacks so Projects can customize it. The exception is the shipped `skill-writing` method for Wording work, alongside which a Project's own guide rules for that text still apply.
 - **Proven process steps,** unless a goal above changes them.
 - **Strip only:**
@@ -32,12 +32,12 @@ The b.v38 PRD Docs are background only; use the Acceptance baseline for checks.
 
 Read the existing skill and any legacy agent instructions it absorbs from the main checkout. Apply these goals, so the revision preserves useful guidance and follows the current design.
 
-Write and review every change to LLM Envoy's instruction text with the shipped `skills/skill-writing/SKILL.md`, adding these rules for LLM Envoy alone, which `install.sh` doesn't ship because they fit no other Project.
+Write and review every change to SDLC's instruction text with the shipped `skills/skill-writing/SKILL.md`, adding these SDLC-only rules, which `install.sh` doesn't ship because they fit no other Project.
 
 ### One home
 
 - Put skill-specific gates and transitions in the skill, shared workflow in the workflow file whose readers need it (the core `workflow.md` only when every skill does), craft in Guidance Documents and Default Fallback Files, except `skill-writing` as What to keep says, and configuration logic in templates or Protocol Files, because repeated rules drift.
-- Name in each skill's `## Loading SDLC` section every workflow file it needs, with its full installed path, so a short Run reads only the shared rules it uses.
+- Name in each skill's Loading SDLC every workflow file it needs, with its full installed path, so a short Run reads only the shared rules it uses.
 - Keep shipped skills to rules that fit any Project, and put Project- or product-specific rules in that Project's Guidance Documents, settings or templates, because every Project shares them.
 
 ### References and reading
@@ -55,8 +55,8 @@ Write and review every change to LLM Envoy's instruction text with the shipped `
 ### Review
 
 - Fix accepted findings, record why you decline minor ones, and refer product decisions or requirements conflicts to the Managing Intelligence with a recommendation, so decision authority stays clear.
-- After every edit, have a fresh reviewer read all of LLM Envoy (every file in the repo) and walk every flow in workflow-flows.md end to end for logic gaps, contradictions, ambiguous wording and rules a skill needs from a workflow file its `## Loading SDLC` section doesn't name, because an edit right on its own lines can still break another file.
-- Before reporting, check the Template below, its unused sections and any Child Agent contract, and that the fresh review of all of LLM Envoy above ran and its findings were judged.
+- After every edit, have a fresh reviewer read all of SDLC (every file in the repo) and walk every flow in workflow-flows.md end to end for logic gaps, contradictions, ambiguous wording and rules a skill needs from a workflow file its Loading SDLC doesn't name, because an edit right on its own lines can still break another file.
+- Before reporting, check the Template below, its unused sections and any Child Agent contract, and that the fresh full-SDLC review above ran and its findings were judged.
 
 ### Template
 
