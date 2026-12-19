@@ -22,10 +22,11 @@ You use these rules to write or review text a Project ships for Agents to follow
 
 ## Give each rule one home
 
-- Put each rule in the one file that owns it and point to it from the others, because repeated rules drift; where a reader can't open the other file, such as a prompt code loads on its own, repeat the rule and keep the copies identical, because a pointer it can't follow loses the rule.
+- Put each rule in the one file that owns it and point to it from others only when their reader already reads that file, such as a shared workflow file every Agent loads, because repeated rules drift; where a reader can't open the other file, such as a prompt code loads on its own, repeat the rule and keep the copies identical, because a pointer it can't follow loses the rule.
 - After a wording change, search its key terms in the other files that state, rely on or hand off to the same rule, and fix any that now disagree, so the text stays logically consistent.
 - Make writers and readers of a handoff agree, and derive checks from stated requirements, so handoffs add no hidden obligations.
-- Name what the reader must read with its purpose, and separate reading needed only in some cases, so each reader loads what it needs.
+- Make a skill or prompt self-contained: don't point the Agent to documents it must read to act, because the Agent can't tell whether to fill its context with them.
+- Name reading the Agent can't avoid, such as its task's inputs, with its purpose, and separate reading needed only in some cases, so each reader loads what it needs.
 
 ## Review with judgement
 
@@ -42,5 +43,6 @@ Check these before you hand back your writing or your review, and after each rev
 - [ ] Keep what matters: preservation, scope, current requirements and commands.
 - [ ] Write plainly: meaning, reasons and terminology.
 - [ ] Give each rule one home: ownership, consistency with other files, handoffs and reading.
+- [ ] Self-contained: no documents the Agent must read to act.
 - [ ] Review with judgement: evidence, flows walked, severity, revision and stopping.
 - [ ] Succinctness: in a separate pass, cut every sentence that repeats another within what one reader sees or carries no rule or reason, and report word counts before and after with a reason for any growth, because text grows with every revision.
