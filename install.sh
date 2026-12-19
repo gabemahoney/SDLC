@@ -121,10 +121,6 @@ install_cursor() {
   install_skills "$base/skills"
 }
 
-if [ "$INSTALL_CLAUDE" -eq 1 ]; then install_claude; fi
-if [ "$INSTALL_CODEX" -eq 1 ]; then install_codex; fi
-if [ "$INSTALL_CURSOR" -eq 1 ]; then install_cursor; fi
-
 # Main Agents and Child Agents share these instructions and selected protocols.
 run mkdir -p "$HOME/.sdlc/install"
 # Remove installed workflow.md and workflow-*.md files this release doesn't ship, so no Agent reads stale rules; name new workflow files to match.
@@ -147,6 +143,11 @@ run mkdir -p "$HOME/.sdlc/install/protocols"
 run cp -R "$SRC/protocols/." "$HOME/.sdlc/install/protocols/"
 run mkdir -p "$HOME/.sdlc"
 run cp "$SRC"/dot-sdlc/*-default-fallback.md "$HOME/.sdlc/"
+
+# Install skills last, so a new skill never runs against old shared files.
+if [ "$INSTALL_CLAUDE" -eq 1 ]; then install_claude; fi
+if [ "$INSTALL_CODEX" -eq 1 ]; then install_codex; fi
+if [ "$INSTALL_CURSOR" -eq 1 ]; then install_cursor; fi
 
 if [ "$DRY" -eq 1 ]; then
   echo "Dry run: nothing was written."
