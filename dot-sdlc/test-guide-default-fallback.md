@@ -1,6 +1,6 @@
 # Test guide (SDLC default)
 
-SDLC uses this file only when the Project has no `guide:test-guide.md` of its own.
+SDLC uses this file only when the Project has no `guide:test-guide.md` of its own, apart from the flake sweep `~/.sdlc/install/workflow-checks.md` selects.
 
 ## Keep the suite lean
 
@@ -47,6 +47,10 @@ Exercise the boundary and environment where the defect occurs, using unit covera
 ## Size flaky tests
 
 Run a suspected flaky test 50 times when sizing it or proving its fix, because 50 runs catch a 1-in-20 flake about 92% of the time, and 50 passing runs show with 95% confidence that it fails under 6% of the time. A Project can set its own count in its test guide.
+
+## Sweep for flaky tests
+
+Run the Unit Tests 10 times in parallel on the base branch, in the Project's configured check environment, after each batch of merges to it, at least weekly while merges continue, and after each flake fix merges, because a flake found only when it fails a gate stops the work it blocks. File each test that failed in any run as a Bug through write-bug, with the run count, environment and failure output, unless an open Bug already covers it, for define-bug to size under its flake rules. A Project's own test guide can change the count or cadence, or turn sweeps off.
 
 ## Modelling for tractability
 

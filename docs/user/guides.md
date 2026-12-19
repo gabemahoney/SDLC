@@ -7,7 +7,7 @@ Guides tell SDLC how you want work done. Use project-setup to choose or write th
 | File | What it controls |
 | --- | --- |
 | `engineering-best-practices.md` | Engineering and code review rules. |
-| `test-guide.md` | Test design, coverage and review, and how many runs size a flaky test; formal-modelling practices. |
+| `test-guide.md` | Test design, coverage and review, how many runs size a flaky test, and flake sweeps; formal-modelling practices. |
 | `doc-writing-guide.md` | Documentation content, location and style. |
 | `build-commands.md` | Compile, lint, unit and integration test commands for each code folder; optionally model checking. |
 | `release-guide.md` | Release process, permissions and human approvals. |
@@ -20,7 +20,7 @@ Check code guides (engineering rules, tests and build commands) into the reposit
 
 SDLC reads a named guide from the main checkout's `.sdlc/`, then parent `.sdlc/` folders, then `~/.sdlc/`. Outside a repository, the walk starts at the current code folder. Work in a worktree still reads guides from the main checkout, so unfinished guide changes do not govern their own review.
 
-Copies **combine cumulatively**; a nearer file does not replace an inherited one. You settle conflicts. With no user copy anywhere in the walk, SDLC uses `~/.sdlc/<name>-default-fallback.md`. For example, the fallback for `test-guide.md` is `test-guide-default-fallback.md`. Installed fallback files are replaced on upgrades; put your own rules in the user guide filename.
+Copies **combine cumulatively**; a nearer file does not replace an inherited one. You settle conflicts. With no user copy anywhere in the walk, SDLC uses `~/.sdlc/<name>-default-fallback.md`. For example, the fallback for `test-guide.md` is `test-guide-default-fallback.md`. One exception: when your own test guide says nothing about flake sweeps, SDLC still runs the fallback's sweep; say in your guide if you want a different one or none. Installed fallback files are replaced on upgrades; put your own rules in the user guide filename.
 
 Put shared Project guidance in `<Project Folder>/.sdlc/`, code-folder-specific guidance in that folder's `.sdlc/`, and personal defaults in `~/.sdlc/`. Project-wide release and research guidance belongs in the Project Folder's `.sdlc/`, even without a code folder. A shared Research store still uses the requesting Project's research guide.
 
