@@ -4,6 +4,8 @@
 
 Use agent-director, with each launch's template chosen as the Agent Protocol File's `## Launch template` says. This launcher requires that section, so every Agent Protocol File used with it must have one. Run `agent-director --help` for anything this file doesn't cover, because it documents every command, state and error.
 
+Launch every Agent, such as Claude Code, Codex or Cursor, with the one version of it installed on the host, and never pick another binary for a template, launch or Project, such as through a template's `extra_env.PATH`, because each extra version adds complexity that invites problems.
+
 If your shell can't run agent-director, such as under a sandbox that denies its store or tmux socket, call the tools of its MCP server (`agent-director serve --stdio`) wherever a Protocol File names an `agent-director` command, because the server reaches agent-director outside your shell. Each tool and parameter takes its command's and flag's name with `_` for `-`, such as `help`, `spawn`, `send_keys`, `status`, `get`, `list`, `read_pane`, `resume`, `pause` and `kill`, with `instance_id`, `text` and `allow_pending`.
 
 ## Main Agents and Child Agents
