@@ -69,7 +69,7 @@ End with Tool feedback, as `~/.sdlc/install/workflow.md` says.
 
 A Project Template's value answers that setting's question, so don't ask it. Check the value as you would the Managing Intelligence's answer and report a failing one the same way, so a template can't bypass setup's checks. Write template values to Project settings only, because home defaults affect other Projects.
 
-For each setting, the Managing Intelligence chooses a default or Project value. Preserve an existing chosen value. When a template value differs from the Project's existing value, show both and have the Managing Intelligence choose, so a template never silently overwrites an earlier choice. Using a default removes the Project override. Adding or changing a home default needs their approval because it affects other Projects using it.
+For each setting, the Managing Intelligence chooses a default or Project value. Preserve an existing chosen value. When a template value differs from the Project's existing value, show both and have the Managing Intelligence choose, so a template never silently overwrites an earlier choice. Using a default removes the Project override. Adding or changing a home default follows `~/.sdlc/install/workflow.md`'s Home files are shared rule, because it affects every Project on the host.
 
 Apply and save only settings named in this skill. Remove a `## thinking_levels` block from Project and home settings, because it is left over from SDLC before 3.0.0 and has no effect. Remove other unnamed content only with the Managing Intelligence's OK, because it may be the user's notes. Report unnamed settings in a Project Template, because you write a template only when saving one.
 
