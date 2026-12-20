@@ -20,7 +20,7 @@ A markdown ticket ID.
 ## Required Reading
 
 - **Settings and protocols:** Project and default settings, your Agent Protocol File (`protocol:agent-claude-code.md`, `protocol:agent-codex.md` or `protocol:agent-cursor.md`) and `protocol:ticket.md`, for configuration and operations.
-- **Your markdown ticket:** what its piece does when finished, and any repair recorded on it.
+- **Your markdown ticket:** what its piece does when finished, and `## Decisions`, for any repair.
 - **Its Skills ticket:** `## Goal`, for what the User asked for, `## Plan`, for the skills that call yours and the ones it calls, and `## Worktrees`, for where you write.
 - **Guidance:** `guide:engineering-best-practices.md`, for any rule it sets for such text or for every change, and `guide:build-commands.md`, for the tests that load the text.
 - **The text:** the files you change, and each skill the plan shows calling yours or called by it, because their hand-offs must agree with yours.
@@ -31,7 +31,7 @@ Run only when your ticket carries a markdown ticket's tag (`protocol:ticket.md`)
 
 ## Steps
 
-1. **Write.** Set your ticket `active`. Make the change your ticket describes, a new skill, a change to one or its removal, following `skill-writing`. Build on the ticket's earlier work when it records a repair.
+1. **Write.** Set your ticket `active`. Make the change your ticket describes, a new skill, a change to one or its removal, following `skill-writing`. Build on the ticket's earlier work, making any repair under `## Decisions`.
 2. **Keep to your ticket.** When a file outside your ticket must change for your text to hold, report it and leave it, because each ticket owns its own files so writers can work at the same time, and the Managing Intelligence decides work outside your ticket.
 3. **Check.** Run the tests that load the text you changed, as `guide:build-commands.md` gives them, because code that loads text treats it as data. Leave your changes uncommitted, because other writers share the worktree and the Managing Intelligence commits each ticket's files.
 
