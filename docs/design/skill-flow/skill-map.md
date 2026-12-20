@@ -6,7 +6,7 @@ Draft for the User's review, before any skill text is written. It adds the Skill
 
 A human says they want to achieve a goal. The bot loads SDLC and picks Idea, Tweak, Bug or Skill. It picks Skill if the problem can likely be solved mostly with skills, even with a little code. Anything else is an Idea, Tweak or Bug as today, and an Idea may still change skills as part of its work. An unclear case goes to the human before filing.
 
-The bot files a Skill ticket that records the goal in the human's words. Every later check of intent goes back to it.
+The bot files a Skill ticket with write-skill, as write-idea, write-tweak and write-bug file the other kinds. The ticket records the goal in the human's words, and every later check of intent goes back to it.
 
 ## The flow
 
@@ -15,6 +15,7 @@ flowchart TD
   GOAL["Human states a goal"]
   PICK{"Bot loads SDLC:<br/>Idea, Tweak, Bug or Skill?"}
   ITB["Idea, Tweak or Bug flow,<br/>as today"]
+  FILE["Bot files the Skill ticket<br/>with write-skill"]
   PLAN["1. Bot plans with skills-planner:<br/>the map, a ticket per new<br/>or changed skill or code piece,<br/>shown as one graph"]
   HPLAN["Human checks the plan"]
   SKW["2a. Each skill ticket:<br/>bot or a worker writes it<br/>with skill-writing"]
@@ -26,7 +27,8 @@ flowchart TD
 
   GOAL --> PICK
   PICK -->|"Idea, Tweak or Bug"| ITB
-  PICK -->|"Skill"| PLAN
+  PICK -->|"Skill"| FILE
+  FILE --> PLAN
   PLAN --> HPLAN
   HPLAN -->|"asks for changes"| PLAN
   HPLAN -->|"approves"| SKW
@@ -61,11 +63,12 @@ The bot judges whether feedback is trivial.
 
 | Skill | Status | Role |
 |---|---|---|
+| write-skill | new | Files a Skill ticket with the goal in the human's words. |
 | skills-planner | new | How to draft or update a Project's skill map, file a ticket for each new or changed skill or code piece, and show the whole flow to the human. |
 | skill-review | new | One review of built skills for the six checks above. Reports to whoever launched it and names no caller. |
 | skill-writing | unchanged | The method the bot and its workers follow to write the skills. |
 
-Outside these skills, the workflow files, write-idea, configure-worktree and release gain the Skill kind, with no change to how they handle Ideas, Tweaks and Bugs.
+Outside these skills, the workflow files, configure-worktree, teardown-worktree and release gain the Skill kind, with no change to how they handle Ideas, Tweaks and Bugs.
 
 ## Example: skills-planner's plan for this design
 
@@ -74,7 +77,7 @@ What skills-planner might show the human if this design were itself filed as a S
 ```mermaid
 flowchart LR
   BOT["Bot<br/>follows the workflow files<br/>(change)"]
-  WI["write-idea<br/>(change: files Skill tickets)"]
+  WS["write-skill<br/>(new: files Skill tickets)"]
   SP["skills-planner<br/>(new)"]
   CW["configure-worktree<br/>(change: Skill worktrees)"]
   SKW["skill-writing<br/>(unchanged)"]
@@ -82,7 +85,7 @@ flowchart LR
   TW["teardown-worktree<br/>(change: merges a Skill)"]
   REL["release<br/>(change: releases a Skill)"]
 
-  BOT -->|"1. file the Skill"| WI
+  BOT -->|"1. file the Skill"| WS
   BOT -->|"2. plan with the human"| SP
   BOT -->|"3. set up worktrees"| CW
   BOT -->|"4. write the skills,<br/>itself or via workers"| SKW
@@ -93,10 +96,10 @@ flowchart LR
 
 | Ticket | Kind | What it does |
 |---|---|---|
+| write-skill | new skill | Files a Skill ticket with the goal in the human's words. |
 | skills-planner | new skill | Plans the map and tickets and shows them to the human. |
 | skill-review | new skill | Reviews the built skills for the six checks. |
 | Workflow files and the bees protocol | change skill | Add the Skill kind, its flow, the `skill` mark and its child tickets. |
-| write-idea | change skill | Files a Skill ticket with the goal in the human's words. |
 | configure-worktree | change skill | Creates worktrees for a Skill. |
 | teardown-worktree | change skill | Merges an accepted Skill. |
 | release | change skill | Releases a Skill. |
