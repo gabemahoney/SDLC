@@ -39,7 +39,7 @@ None: you file the Tweak yourself.
 
 ## Writes
 
-A new `draft` Tweak in the Ideas store, marked as `protocol:ticket.md` says, filed or revised as `~/.sdlc/install/workflow-filing.md` says. File the Tweak's behaviour as direction, not a proposal, because the Managing Intelligence confirmed with the User that it is required.
+A new `draft` Tweak in the Ideas store, marked as `protocol:ticket.md` says, filed or revised as `~/.sdlc/install/workflow-filing.md` says. File the Tweak's behaviour as direction, not a proposal, because the User, or the program manager in their place, settled that it is required, as `~/.sdlc/install/workflow-flows.md`'s Flows says.
 
 Set or replace the Tweak's `thinking_level:<label>` tag, through `protocol:ticket.md`, because it sets how hard build-tweak's `code-writer` thinks. Use `medium`, `high` or `xhigh`, matching how hard the change is and how bad a mistake would be:
 - `medium`: routine changes in one place that follow an established pattern, including trivial ones such as wording or a config value.
