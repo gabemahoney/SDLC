@@ -4,7 +4,7 @@ Draft for the User's review, before any skill text is written. It shows the new 
 
 ## Choosing a Skill
 
-A bot files a Skill when the problem can be solved primarily by adding, removing or rewiring skills, even with a little code. Anything else is an Idea, Tweak or Bug as today, and an Idea may still change or rewire skills as part of its work. An unclear case goes to the User before filing.
+A bot files a Skill only if the problem can be solved primarily with adding, removing or rewiring skills, even with a little code. Anything else is an Idea, Tweak or Bug as today, and an Idea may still change or rewire skills as part of its work. An unclear case goes to the User before filing.
 
 ## What a Skill is
 
