@@ -75,7 +75,7 @@ A Skills ticket and its child tickets are `draft` until the human approves the p
 |---|---|---|
 | write-skills | new | Files a Skills ticket with the goal in the human's words. |
 | skills-planner | new | How to draft or update a Project's skill map, file a ticket for each new or changed skill or code piece, and show the whole flow to the human. |
-| write-skill-file | new | The job a launched worker follows to write one markdown ticket: what to read, where to write, the commit and the report. It writes following skill-writing. |
+| write-skill-file | new | The job a launched worker follows to write one markdown ticket: what to read, where to write and the report. It writes following skill-writing. |
 | skill-review | new | One review of built skills for the six checks above. Reports to whoever launched it and names no caller. |
 | skill-writing | unchanged | The method write-skill-file's workers follow to write the skills. |
 

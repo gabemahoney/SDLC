@@ -1,6 +1,6 @@
 ---
 name: build-tweak
-description: "Build an approved Tweak, or a Skills ticket's coding or documentation ticket, in its worktrees with one code-writer and one combined review, commit it and hand it back for acceptance. Takes one or more Tweak IDs, or coding or documentation ticket IDs."
+description: "Build an approved Tweak, or a Skills ticket's coding or documentation ticket, in its worktrees with one code-writer and one combined review, and hand it back for acceptance. Takes one or more Tweak IDs, or coding or documentation ticket IDs."
 ---
 
 # build-tweak
@@ -38,7 +38,7 @@ At any step, if the change needs a design decision or grows past one area, stop 
 
 ## Coding tickets
 
-A coding ticket is a child of a Skills ticket, tagged as `protocol:ticket.md` says, and that tag stands in for the Tweak mark at your Gate. Its worktrees are the ones recorded under `## Worktrees` on it while they exist, or else on its Skills ticket; in its own, merge the Skills ticket's branches in after your last commit and rerun step 4's tests, as `~/.sdlc/install/workflow-worktrees.md`'s Parallel Epics says, handling a failure as step 4 does. One Run may take several coding tickets of one Skills ticket, each committed on its own and not as a bundle, so they need no bundle record. Tell your Child Agents to read the coding ticket as their Tweak. If it needs a design decision or grows past one area, stop as for a Tweak, because that code becomes its own Idea. In Done, suggest the next step in the Skills flow. Build a documentation ticket as you build a coding ticket.
+A coding ticket is a child of a Skills ticket, tagged as `protocol:ticket.md` says, and that tag stands in for the Tweak mark at your Gate. Its worktrees are the ones recorded under `## Worktrees` on its Skills ticket, which other child tickets' writers share: have your Child Agents change and review only your ticket's files, and in step 4 run the tests but leave the change uncommitted, because the Managing Intelligence commits each child ticket's files. One Run may take several coding tickets of one Skills ticket, not as a bundle, so they need no bundle record. Tell your Child Agents to read the coding ticket as their Tweak. If it needs a design decision or grows past one area, stop as for a Tweak, because that code becomes its own Idea. In Done, report each ticket's changed files in place of a commit and suggest the next step in the Skills flow. Build a documentation ticket as you build a coding ticket.
 
 ## Child Agents
 
