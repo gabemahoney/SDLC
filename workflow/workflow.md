@@ -51,7 +51,7 @@ Your skill's Loading SDLC names the files it reads, so a short Run doesn't pay f
 
 - An Idea is a piece of software to build: a feature, a change or a product.
 - A Tweak is a user-visible change in one area whose behaviour the User has specified: an Ideas-store ticket, marked as `protocol:ticket.md` says, with no Docs and only the Tweak flow.
-- A Skills ticket is work done mostly by writing or changing skills, the plain-English text Wording work covers: an Ideas-store ticket, marked as `protocol:ticket.md` says, with only the Skills flow. Its children, filed in the Doc tier and tagged with their kind as `protocol:ticket.md` says, are markdown tickets, each a new or changed skill, and coding tickets, each a new or changed code piece.
+- A Skills ticket is work done mostly by writing or changing skills, the plain-English text Wording work covers: an Ideas-store ticket, marked as `protocol:ticket.md` says, with only the Skills flow. Its children, filed in the Doc tier and tagged with their kind as `protocol:ticket.md` says, are markdown tickets, each a new or changed skill, and coding tickets, each a new or changed code piece that build-tweak builds as it builds a Tweak.
 - A Bug is a defect to validate and fix.
 - A Plan has an Association with one Idea, and an Idea has at most one Plan.
 - A Plan divides an Idea into Epics, an Epic into Tasks (each committed in one go), and a Task into Subtasks (each one executor's part).

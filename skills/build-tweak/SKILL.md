@@ -1,13 +1,13 @@
 ---
 name: build-tweak
-description: "Build an approved Tweak in its worktrees with one code-writer and one combined review, commit it and hand it back for acceptance. Takes one or more Tweak IDs."
+description: "Build an approved Tweak, or a Skills ticket's coding ticket, in its worktrees with one code-writer and one combined review, commit it and hand it back for acceptance. Takes one or more Tweak IDs or coding ticket IDs."
 ---
 
 # build-tweak
 
 ## Purpose
 
-You build a Tweak in the worktrees the Managing Intelligence set up, with one code-writer and one reviewer, and hand it back to be accepted against its description.
+You build a Tweak in the worktrees the Managing Intelligence set up, with one code-writer and one reviewer, and hand it back to be accepted against its description. You build a Skills ticket's coding ticket the same way, reading it wherever this skill says Tweak, with the differences Coding tickets gives.
 
 ## Loading SDLC
 
@@ -35,6 +35,10 @@ Run only when the Tweak carries the Tweak mark (`protocol:ticket.md`) and is `de
 4. **Commit** in each worktree the change touched when, for a change to code, a full `guide:build-commands.md ## Unit tests` run, or for a test-only Tweak as `~/.sdlc/install/workflow-agents.md`'s Steps sized to the work defines it, its changed tests, passes on exactly what you commit, because a Tweak hands back only working code and has no integration gate. Send a failure back through steps 2 and 3, so its repair is reviewed, then run those tests again.
 
 At any step, if the change needs a design decision or grows past one area, stop before committing and record why under `## Progress`, because it becomes an Idea. If it needs a repo with no recorded worktree, stop before committing, record which repo under `## Progress` and end your Run, so the Managing Intelligence adds the worktree and runs you again, because it sets up the Tweak's worktrees and a ticket has one writer at a time.
+
+## Coding tickets
+
+A coding ticket is a child of a Skills ticket, tagged as `protocol:ticket.md` says, and that tag stands in for the Tweak mark at your Gate. Its worktrees are the ones recorded under `## Worktrees` on its Skills ticket, and one Run may take several coding tickets of one Skills ticket, each committed on its own. Tell your Child Agents to read the coding ticket as their Tweak. If it needs a design decision or grows past one area, stop as for a Tweak, because that code becomes its own Idea. In Done, suggest the next step in the Skills flow.
 
 ## Child Agents
 
