@@ -26,6 +26,11 @@ Green: new. Yellow, dashed border: changed. White: unchanged. Grey: not a skill.
 
 ### Map Run
 
+The Map Run serves both kinds of Skill:
+
+- **A new skill tree:** the map shows the new top-level skill and everything it calls, in order.
+- **A change to an existing skill tree:** the map shows that tree as it is today, with the added, removed and rewired parts marked new, changed or unchanged, as this map does.
+
 ```mermaid
 flowchart TD
   MI["Managing Intelligence"]:::other
