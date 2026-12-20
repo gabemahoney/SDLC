@@ -67,6 +67,42 @@ The bot judges whether feedback is trivial.
 
 Outside these skills, the workflow files, write-idea, configure-worktree and release gain the Skill kind, with no change to how they handle Ideas, Tweaks and Bugs.
 
+## Example: skills-planner's plan for this design
+
+What skills-planner might show the human if this design were itself filed as a Skill. Arrows are calls, numbered in order.
+
+```mermaid
+flowchart LR
+  BOT["Bot<br/>follows the workflow files<br/>(change)"]
+  WI["write-idea<br/>(change: files Skill tickets)"]
+  SP["skills-planner<br/>(new)"]
+  CW["configure-worktree<br/>(change: Skill worktrees)"]
+  SKW["skill-writing<br/>(unchanged)"]
+  SR["skill-review<br/>(new; loads skill-writing)"]
+  TW["teardown-worktree<br/>(change: merges a Skill)"]
+  REL["release<br/>(change: releases a Skill)"]
+
+  BOT -->|"1. file the Skill"| WI
+  BOT -->|"2. plan with the human"| SP
+  BOT -->|"3. set up worktrees"| CW
+  BOT -->|"4. write the skills,<br/>itself or via workers"| SKW
+  BOT -->|"5. review, until trivial"| SR
+  BOT -->|"6. after the human accepts"| TW
+  BOT -->|"7. ship"| REL
+```
+
+| Ticket | Kind | What it does |
+|---|---|---|
+| skills-planner | new skill | Plans the map and tickets and shows them to the human. |
+| skill-review | new skill | Reviews the built skills for the six checks. |
+| Workflow files and the bees protocol | change skill | Add the Skill kind, its flow, the `skill` mark and its child tickets. |
+| write-idea | change skill | Files a Skill ticket with the goal in the human's words. |
+| configure-worktree | change skill | Creates worktrees for a Skill. |
+| teardown-worktree | change skill | Merges an accepted Skill. |
+| release | change skill | Releases a Skill. |
+
+No code tickets: install.sh already copies every skill folder, so the new skills need no code.
+
 ## Open questions
 
 1. **Where Skills live.** Recommendation: in the Ideas store with a `skill` mark, as Tweaks carry a `tweak` mark, with skill and coding tickets as its children, so no new store, statuses or setup are needed.
