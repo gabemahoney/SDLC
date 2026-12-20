@@ -45,7 +45,7 @@ flowchart TD
   classDef newSkill fill:#d9f2d9,stroke:#2e7d32,stroke-width:2px,color:#000
   classDef unchanged fill:#ffffff,stroke:#555555,color:#000
   classDef other fill:#eeeeee,stroke:#888888,color:#000
-  style LOOPM fill:#f3f5fb,stroke:#7f8bb3
+  style LOOPM fill:#f3f5fb,stroke:#7f8bb3,color:#000
 ```
 
 - **M1.** skill-writer drafts the map: the skills the Skill adds or changes, which calls which, in what order, with loops.
@@ -83,7 +83,7 @@ flowchart TD
   classDef changed fill:#fff4c2,stroke:#b38600,stroke-width:2px,stroke-dasharray:5 3,color:#000
   classDef unchanged fill:#ffffff,stroke:#555555,color:#000
   classDef other fill:#eeeeee,stroke:#888888,color:#000
-  style LOOPB fill:#f3f5fb,stroke:#7f8bb3
+  style LOOPB fill:#f3f5fb,stroke:#7f8bb3,color:#000
 ```
 
 - **1.** skill-writer reports its approach: the files it will change, the rules they hold and every file that relies on them. skill-writing-skill records it, then takes any proposal, as the Proposals rule says.
