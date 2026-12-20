@@ -6,7 +6,7 @@ Check skills in `~/.agents/skills/<skill>/SKILL.md` for a user installation or `
 
 ## Context use
 
-Read an agent's context with `agent-director get --instance-id '<id>'`; for your own, run `agent-director get --instance-id "$AGENT_DIRECTOR_INSTANCE_ID"`, so the shell expands the variable without printing it; never look it up with `env` or `printenv`, because they print your secrets. Use `context.fraction` when it is a number. When it is null or unverified, or the command fails, there is no reading: as a Main Agent, skip your own check; as a caller, follow `~/.sdlc/install/workflow-agents.md`'s Context rule for reuse with no reading.
+Read an agent's context with `agent-director get --instance-id '<id>'`; for your own, read your ID with `echo "$AGENT_DIRECTOR_INSTANCE_ID"` as a separate command and pass it literally, because `get` has no form for the caller's own row and hosts may allow agent-director only as a bare command without shell expansion; never look it up with `env` or `printenv`, because they print your secrets. Use `context.fraction` when it is a number. When it is null or unverified, or the command fails, there is no reading: as a Main Agent, skip your own check; as a caller, follow `~/.sdlc/install/workflow-agents.md`'s Context rule for reuse with no reading.
 
 ## Launch template
 
