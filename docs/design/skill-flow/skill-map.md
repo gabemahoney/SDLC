@@ -11,7 +11,7 @@ A human says they want to achieve a goal. The bot loads SDLC and first asks one 
 
 An unclear case goes to the human before filing.
 
-The bot files a Skills ticket with write-skills, as write-idea, write-tweak and write-bug file the other kinds. It takes requests through the Project's existing intake settings, as write-tweak does, so no setting changes. The ticket records the goal in the human's words, and every later check of intent goes back to it.
+The bot files a Skills ticket with write-skills, as write-idea, write-tweak and write-bug file the other kinds. Skills tickets have their own intake setting, `new_skills_intake`, beside the ones for Ideas and Bugs. A Project that hasn't set it gets the shipped interview intake, so existing Projects need no new setup. The ticket records the goal in the human's words, and every later check of intent goes back to it.
 
 A Skills ticket lives in the Ideas store with a `skills` mark, as a Tweak carries a `tweak` mark, so no new store or setup is needed. Its markdown and coding tickets are its children, each tagged with its kind.
 
@@ -77,7 +77,7 @@ A Skills ticket and its child tickets are `draft` until the human approves the p
 | skill-review | new | One review of built skills for the six checks above. Reports to whoever launched it and names no caller. |
 | skill-writing | unchanged | The method the bot and its workers follow to write the skills. |
 
-Outside these skills, the workflow files, configure-worktree, teardown-worktree and release gain the Skills kind, with no change to how they handle Ideas, Tweaks and Bugs.
+Outside these skills, the workflow files, project-setup, configure-worktree, teardown-worktree and release gain the Skills kind, with no change to how they handle Ideas, Tweaks and Bugs.
 
 ## Example: skills-planner's plan for this design
 
@@ -109,6 +109,7 @@ flowchart LR
 | skills-planner | new skill | Plans the map and tickets and shows them to the human. |
 | skill-review | new skill | Reviews the built skills for the six checks. |
 | Workflow files and the bees protocol | change skill | Add the Skills kind, its flow, the `skills` mark and its child tickets. |
+| project-setup | change skill | Sets `new_skills_intake`. |
 | configure-worktree | change skill | Creates worktrees for a Skills ticket. |
 | teardown-worktree | change skill | Merges an accepted Skills ticket. |
 | release | change skill | Releases a Skills ticket. |
