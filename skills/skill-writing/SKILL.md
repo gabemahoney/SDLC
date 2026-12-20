@@ -9,7 +9,7 @@ Use this skill to write or review text a Project ships or keeps for Agents to fo
 
 ## Keep what matters
 
-- Start from the current text, any instructions it replaces, the approved decisions, the scope the User set for it and the Project's goals, because older drafts may describe a superseded design.
+- Work from the approved decisions, the scope the User set and the Project's goals. Read the current text and any instructions it replaces to find rules worth keeping, not as proof they are right, because existing wording can be wrong or describe a superseded design.
 - Use specific cases only to inform the skill's advice, and keep them in tickets or research. Don't pack the skill with history or specific cases, because every Agent that loads it pays for every word, mistakes one case for a rule, and keeps following it after the case has changed.
 - Put one project's delivery, host or storage rules in the skill that owns that job, not in a general skill, because Agents using it elsewhere would follow them.
 - Keep proven workflow, ownership, outcomes and guards against likely harm, because capable Agents need consequential rules rather than craft tutorials, rare edge cases or routine recovery instructions.
