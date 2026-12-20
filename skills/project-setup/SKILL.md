@@ -61,7 +61,7 @@ Write the files your Run creates; for any other file `setting:locked_files` list
 
 ## Done
 
-For a guidance change, report only the named files and what changed, or the drafted text, for each. Otherwise, report the Project Folder, the Project Template applied or saved, any `thinking_levels` block you removed, any incomplete setup or failed installation checks, and an unset or empty `setting:child_watch_command`. Guidance written in repos needs a commit by the Managing Intelligence, because you make no commits. Next: write-idea or write-bug, or project-setup with the saved template for another Project.
+For a guidance change, report only the named files and what changed, or the drafted text, for each. Otherwise, report the Project Folder, the Project Template applied or saved, any `thinking_levels` block you removed, any incomplete setup or failed installation checks, and an unset or empty `setting:child_watch_command`. Guidance written in repos needs a commit by the Managing Intelligence, because you make no commits. Next: write-idea, write-tweak or write-bug, or project-setup with the saved template for another Project.
 
 End with Tool feedback, as `~/.sdlc/install/workflow.md` says.
 

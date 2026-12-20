@@ -5,6 +5,7 @@ SDLC fixes each skill's Thinking Level below, so callers resolve the same level 
 ```text
 project-setup: medium
 write-idea: medium
+write-tweak: medium
 write-bug: medium
 define-bug: high
 fix-bug: medium
