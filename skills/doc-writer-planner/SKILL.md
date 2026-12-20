@@ -37,6 +37,7 @@ Run only when your Task is `draft`, because a Task is planned only while `draft`
    - Which docs need updating, and which sections?
    - Which docs need trimming, and which sections?
    - Do any docs need deleting?
+   - Does the Task add or update its Idea's changelog note, as `~/.sdlc/install/workflow.md`'s Changelogs says?
 2. **Write Subtasks.** Create or revise your Subtasks as `draft` children of the Task using the template below. Identify implementation and testing prerequisites so documentation follows the work it describes.
 3. **Make edits.** When your Main Agent sends edits, apply them to your Subtasks.
 
