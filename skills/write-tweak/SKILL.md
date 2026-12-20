@@ -11,7 +11,7 @@ You file a Tweak as the first step of the Tweak flow, and revise it.
 
 ## Loading SDLC
 
-Read these whole first, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-flows.md` for the flows and approvals, `~/.sdlc/install/workflow-intake.md` for intakes and Resolvers, `~/.sdlc/install/workflow-filing.md` for the rules every ticket-filing skill follows and `~/.sdlc/install/workflow-agents.md` for Child Agents, steps and Thinking Levels.
+Read these first: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-flows.md` for the flows and approvals, `~/.sdlc/install/workflow-intake.md` for intakes and Resolvers, `~/.sdlc/install/workflow-filing.md` for the rules every ticket-filing skill follows and `~/.sdlc/install/workflow-agents.md` for Child Agents, steps and Thinking Levels.
 
 ## Input
 
@@ -30,7 +30,7 @@ None: you create or revise a Tweak.
 ## Steps
 
 1. **Take in and classify the work** as `~/.sdlc/install/workflow-filing.md` says. If an existing Tweak has become an Idea, suggest write-idea, which refiles it.
-2. **File or revise the Tweak** as Writes describes, filing a new one with status `draft`.
+2. **File or revise the Tweak** as Writes describes.
 3. **Check it** against Tweak body, so drift is fixed before approval.
 
 ## Child Agents

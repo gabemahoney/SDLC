@@ -11,7 +11,7 @@ You independently review one draft PRD or SRD for your Main Agent.
 
 ## Loading SDLC
 
-Read these whole first, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations and `~/.sdlc/install/workflow-reviews.md` for review findings. For an SRD, also read `~/.sdlc/install/workflow-models.md` for what to model and model checks.
+Read these first: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations and `~/.sdlc/install/workflow-reviews.md` for review findings. For an SRD, also read `~/.sdlc/install/workflow-models.md` for what to model and model checks.
 
 ## Input
 

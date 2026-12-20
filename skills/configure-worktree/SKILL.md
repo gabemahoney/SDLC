@@ -11,7 +11,7 @@ You give an Idea, Tweak, Bug or Skills ticket a branch and worktree, shared for 
 
 ## Loading SDLC
 
-Read these whole first, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations and `~/.sdlc/install/workflow-worktrees.md` for worktrees and merges. For an Epic input or a bundle, also read `~/.sdlc/install/workflow-flows.md` for SRD revisions and Bundles.
+Read these first: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations and `~/.sdlc/install/workflow-worktrees.md` for worktrees and merges. For an Epic input or a bundle, also read `~/.sdlc/install/workflow-flows.md` for SRD revisions and Bundles.
 
 ## Input
 

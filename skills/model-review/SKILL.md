@@ -11,7 +11,7 @@ You review a Formal Model against its SRD before its checker runs.
 
 ## Loading SDLC
 
-Read these whole first, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-models.md` for model checks and `~/.sdlc/install/workflow-reviews.md` for review findings.
+Read these first: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-models.md` for model checks and `~/.sdlc/install/workflow-reviews.md` for review findings.
 
 ## Input
 

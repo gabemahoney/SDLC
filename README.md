@@ -48,7 +48,7 @@ Start each skill in a fresh session, passing the ticket ID after intake; fix-bug
 - **Idea:** write-idea → write-prd → write-srd → write-plan → configure-worktree → write-epic and develop-epic for each Epic, independent ones at the same time → idea-review.
 - **Tweak** (a change in one area whose behaviour you've specified): write-tweak → build-tweak.
 - **Bug:** write-bug → define-bug → fix-bug.
-- **Skills** (work done mostly by writing or changing skills, even with a little code): write-skills → skills-planner, which you approve → the build, with skill-writing for skills and build-tweak for code → skill-review.
+- **Skills** (work done mostly by writing or changing skills, even with a little code): write-skills → skills-planner, which you approve → the build, with write-skill-file for skills and build-tweak for code and docs → skill-review.
 - **Research:** research answers a question with a cited Report, revising it until you accept it.
 - **RCCA:** after a significant problem, rcca lists the problems for you to agree, traces each one with a Five Whys to its root cause anywhere in your stack and proposes corrective actions, each with its costs and owner, for you to accept or reject; it implements none.
 

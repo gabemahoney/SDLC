@@ -7,15 +7,15 @@ description: "File or revise an Idea from what the Managing Intelligence gives y
 
 ## Purpose
 
-You file an Idea as the first step of the Idea flow, and revise it, including refiling a Tweak as an Idea.
+You file an Idea as the first step of the Idea flow, and revise it, including refiling a Tweak or Skills ticket as an Idea.
 
 ## Loading SDLC
 
-Read these whole first, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-flows.md` for the flows and approvals, `~/.sdlc/install/workflow-intake.md` for intakes and Resolvers and `~/.sdlc/install/workflow-filing.md` for the rules every ticket-filing skill follows.
+Read these first: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-flows.md` for the flows and approvals, `~/.sdlc/install/workflow-intake.md` for intakes and Resolvers and `~/.sdlc/install/workflow-filing.md` for the rules every ticket-filing skill follows.
 
 ## Input
 
-Input of the kind `setting:new_idea_intake` takes, such as a link, or plain text describing the work unless `setting:intake_required` is `yes`. To revise, the Idea's ID and the changes in any form, because that setting limits only new tickets. To refile, the Tweak's ID.
+Input of the kind `setting:new_idea_intake` takes, such as a link, or plain text describing the work unless `setting:intake_required` is `yes`. To revise, the Idea's ID and the changes in any form, because that setting limits only new tickets. To refile, the Tweak's or Skills ticket's ID.
 
 ## Required Reading
 
@@ -31,7 +31,7 @@ None: you create or revise an Idea.
 ## Steps
 
 1. **Take in and classify the work** as `~/.sdlc/install/workflow-filing.md` says.
-2. **File or revise the Idea** as Writes describes, filing a new one with status `draft`.
+2. **File or revise the Idea** as Writes describes.
 3. **Check it** against Idea body, so drift is fixed before approval.
 
 ## Child Agents
@@ -42,7 +42,7 @@ None: you file the Idea yourself.
 
 A new `draft` Idea in the Ideas store, with `## Description` saying what the work is, filed or revised as `~/.sdlc/install/workflow-filing.md` says.
 
-To refile a Tweak as an Idea, remove its mark and Thinking Level tag and rewrite its body.
+To refile a Tweak or Skills ticket as an Idea, remove its mark, any Thinking Level tag and any child tickets, and rewrite its body.
 
 ## Retrospective notes
 

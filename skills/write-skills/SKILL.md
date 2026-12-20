@@ -11,7 +11,7 @@ You file a Skills ticket as the first step of the Skills flow, and revise it. It
 
 ## Loading SDLC
 
-Read these whole first, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-flows.md` for the flows and approvals, `~/.sdlc/install/workflow-intake.md` for intakes and Resolvers and `~/.sdlc/install/workflow-filing.md` for the rules every ticket-filing skill follows.
+Read these first: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-flows.md` for the flows and approvals, `~/.sdlc/install/workflow-intake.md` for intakes and Resolvers and `~/.sdlc/install/workflow-filing.md` for the rules every ticket-filing skill follows.
 
 ## Input
 
@@ -30,7 +30,7 @@ None: you create or revise a Skills ticket.
 ## Steps
 
 1. **Take in and classify the work** as `~/.sdlc/install/workflow-filing.md` says.
-2. **File or revise the Skills ticket** as Writes describes, filing a new one with status `draft`.
+2. **File or revise the Skills ticket** as Writes describes.
 3. **Check it** against Skills ticket body, so drift is fixed before planning.
 
 ## Child Agents
@@ -56,4 +56,4 @@ End with Tool feedback, as `~/.sdlc/install/workflow.md` says.
 
 ## Skills ticket body
 
-`## Goal`: what the User wants to achieve, in their words. Leave out which skills change and how, because skills-planner settles that with the User.
+`## Goal`: what the User wants to achieve. Leave out which skills change and how, because skills-planner settles that with the User.

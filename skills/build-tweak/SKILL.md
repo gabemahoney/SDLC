@@ -1,17 +1,17 @@
 ---
 name: build-tweak
-description: "Build an approved Tweak, or a Skills ticket's coding ticket, in its worktrees with one code-writer and one combined review, commit it and hand it back for acceptance. Takes one or more Tweak IDs or coding ticket IDs."
+description: "Build an approved Tweak, or a Skills ticket's coding or documentation ticket, in its worktrees with one code-writer and one combined review, commit it and hand it back for acceptance. Takes one or more Tweak IDs, or coding or documentation ticket IDs."
 ---
 
 # build-tweak
 
 ## Purpose
 
-You build a Tweak in the worktrees the Managing Intelligence set up, with one code-writer and one reviewer, and hand it back to be accepted against its description. You build a Skills ticket's coding ticket the same way, reading it wherever this skill says Tweak, with the differences Coding tickets gives.
+You build a Tweak in the worktrees the Managing Intelligence set up, with one code-writer and one reviewer, and hand it back to be accepted against its description. You build a Skills ticket's coding or documentation ticket the same way, reading it wherever this skill says Tweak, with the differences Coding tickets gives.
 
 ## Loading SDLC
 
-Read these whole first, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-flows.md` for the flows and approvals, `~/.sdlc/install/workflow-worktrees.md` for worktrees and merges, `~/.sdlc/install/workflow-agents.md` for Child Agents, steps and Thinking Levels, `~/.sdlc/install/workflow-checks.md` for Build Commands and checks and `~/.sdlc/install/workflow-reviews.md` for review findings; the Tweak flow gives your place in it. Before reading a Source Reference, also read `~/.sdlc/install/workflow-intake.md` for intakes and Resolvers.
+Read these first: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-flows.md` for the flows and approvals, `~/.sdlc/install/workflow-worktrees.md` for worktrees and merges, `~/.sdlc/install/workflow-agents.md` for Child Agents, steps and Thinking Levels, `~/.sdlc/install/workflow-checks.md` for Build Commands and checks and `~/.sdlc/install/workflow-reviews.md` for review findings; the Tweak flow gives your place in it. Before reading a Source Reference, also read `~/.sdlc/install/workflow-intake.md` for intakes and Resolvers.
 
 ## Input
 
@@ -38,7 +38,7 @@ At any step, if the change needs a design decision or grows past one area, stop 
 
 ## Coding tickets
 
-A coding ticket is a child of a Skills ticket, tagged as `protocol:ticket.md` says, and that tag stands in for the Tweak mark at your Gate. Its worktrees are the ones recorded under `## Worktrees` on its Skills ticket, and one Run may take several coding tickets of one Skills ticket, each committed on its own and not as a bundle, so they need no bundle record. Tell your Child Agents to read the coding ticket as their Tweak. If it needs a design decision or grows past one area, stop as for a Tweak, because that code becomes its own Idea. In Done, suggest the next step in the Skills flow.
+A coding ticket is a child of a Skills ticket, tagged as `protocol:ticket.md` says, and that tag stands in for the Tweak mark at your Gate. Its worktrees are the ones recorded under `## Worktrees` on its Skills ticket, and one Run may take several coding tickets of one Skills ticket, each committed on its own and not as a bundle, so they need no bundle record. Tell your Child Agents to read the coding ticket as their Tweak. If it needs a design decision or grows past one area, stop as for a Tweak, because that code becomes its own Idea. In Done, suggest the next step in the Skills flow. Build a documentation ticket as you build a coding ticket.
 
 ## Child Agents
 

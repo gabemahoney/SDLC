@@ -76,7 +76,7 @@ You <deliver this outcome at this point in the workflow>.
 
 ## Loading SDLC
 
-Read these whole first, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations<, and each workflow file this skill needs, such as `~/.sdlc/install/workflow-flows.md` for the flows and approvals>.
+Read these first: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations<, and each workflow file this skill needs, such as `~/.sdlc/install/workflow-flows.md` for the flows and approvals>.
 
 ## Input
 

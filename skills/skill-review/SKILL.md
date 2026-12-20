@@ -7,21 +7,21 @@ description: "Review the skills built for a Skills ticket, all together, for bad
 
 ## Purpose
 
-You review the skills built for a Skills ticket, all together, and report what is wrong with them. You change nothing: you report your findings to whoever launched you, who decides which to fix.
+You review the skills built for a Skills ticket, all together, and report what is wrong with them. You change no skill: you report your findings to whoever launched you, who decides which to fix.
 
 ## Loading SDLC
 
-Read `~/.sdlc/install/workflow.md` whole first, with a file-read tool or shell reads small enough not to be cut, because shells cut long output, for shared rules, settings and file locations. Then read the `skill-writing` skill, found where your Agent Protocol File says skills are installed, because its rules are the style you check and its Review with judgement section is how you review.
+Read `~/.sdlc/install/workflow.md` first, for shared rules, settings and file locations, then the `skill-writing` skill, because its rules are the style you check and its Review with judgement section is how you review.
 
 ## Input
 
-A Skills ticket ID. For a later round, also the earlier findings and which were fixed or declined.
+A Skills ticket ID, and word when the round is a later one.
 
 ## Required Reading
 
 - **Protocols:** your Agent Protocol File (`protocol:agent-claude-code.md`, `protocol:agent-codex.md` or `protocol:agent-cursor.md`) and `protocol:ticket.md`, for operations.
-- **The Skills ticket:** its `## Goal`, for what the User asked for, its `## Plan` and child tickets, for what was to be built, and its `## Worktrees`, for where the work is.
-- **The skills:** in those worktrees, every file the plan marks new or changed, and every skill the map shows calling one or called by one, read whole, because a change right on its own lines can still break another skill.
+- **The Skills ticket:** its `## Goal`, for what the User asked for, its `## Plan` and child tickets, for what was to be built, its `## Worktrees`, for where the work is, and in a later round its `## Progress` and `## Declined findings`, for what was repaired and declined.
+- **The skills:** in those worktrees, every file the plan labels new or changed, and every skill the map shows calling one or called by one, because a change right on its own lines can still break another skill.
 
 ## Gate
 
@@ -45,7 +45,14 @@ None: you review alone, so one reader sees all the skills together.
 
 ## Writes
 
-Nothing: your findings go in your report.
+Only your retrospective notes: your findings go in your report.
+
+## Retrospective notes
+
+While you work, note under `## Retrospective notes` on your ticket, with evidence, your answers to these questions, because the Managing Intelligence builds the retrospective from them:
+
+- Where did we introduce a quality issue? How could it have been avoided?
+- Where did we take too long and not gain value? How could it have been avoided?
 
 ## Done
 

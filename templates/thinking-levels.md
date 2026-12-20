@@ -8,6 +8,7 @@ write-idea: medium
 write-tweak: medium
 write-skills: medium
 skills-planner: xhigh
+write-skill-file: high
 write-bug: medium
 define-bug: high
 fix-bug: medium

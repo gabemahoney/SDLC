@@ -11,7 +11,7 @@ You release accepted, merged Ideas, Tweaks, Bugs and Skills tickets by following
 
 ## Loading SDLC
 
-Read these whole first, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations.
+Read these first: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations.
 
 ## Input
 
