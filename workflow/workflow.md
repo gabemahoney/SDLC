@@ -18,7 +18,7 @@ Your skill's Loading SDLC names the files it reads, so a short Run doesn't pay f
 
 - **Managing Intelligence:** the person, or an AI acting for one, who chooses skills, starts Main Agents, answers questions, tests results and writes retrospectives.
 - **User:** the person the Managing Intelligence acts for, or the Managing Intelligence itself when it is a person.
-- **Agent:** the AI coding tool SDLC runs in: Claude Code, Codex CLI or Cursor.
+- **Agent:** the AI coding tool SDLC runs in: Claude Code, Codex CLI, Cursor or, for Child Agents only, Droid.
 - **Main Agent:** an Agent started by the Managing Intelligence to run one skill and report back.
 - **Child Agent:** an Agent started by a Main Agent to run one skill for it and report back. The Launcher keeps the parent–child relationship. `~/.sdlc/install/workflow-agents.md` lists the skills Child Agents run.
 - **Launcher:** the program that launches, resumes, watches and stops Main Agents and Child Agents, keeping their parent–child relationships.

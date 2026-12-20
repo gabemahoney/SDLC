@@ -7,7 +7,7 @@ usage() {
   cat <<'EOF'
 Usage: ./install.sh [--agent <names>] [--repo <path>] [--dry-run]
 
-  --agent    Comma-separated names: claude, codex, cursor, or all (default).
+  --agent    Comma-separated names: claude, codex, cursor, droid, or all (default).
              Example: --agent claude,cursor. Repeated names install once.
   --repo     Install into one repository instead of your user-level folders.
   --dry-run  Print every action; write nothing.
@@ -16,6 +16,7 @@ Claude Code:  skills/<name>/ -> ~/.claude/skills/<name>/
               (--repo: <repo>/.claude/skills)
 Codex CLI:    skills/<name>/ -> ~/.agents/skills/<name>/
               (--repo: <repo>/.agents/skills)
+Droid:        the Codex CLI copy, which Droid Child Agents read
 Cursor:       skills/<name>/ -> ~/.cursor/skills/<name>/
               (--repo: <repo>/.cursor/skills)
 Shared:       workflow/*.md -> ~/.sdlc/install/ (removes installed workflow.md and
@@ -64,8 +65,9 @@ while [ -n "$AGENTS" ]; do
     claude) INSTALL_CLAUDE=1 ;;
     codex) INSTALL_CODEX=1 ;;
     cursor) INSTALL_CURSOR=1 ;;
+    droid) INSTALL_CODEX=1 ;;
     all) INSTALL_CLAUDE=1; INSTALL_CODEX=1; INSTALL_CURSOR=1 ;;
-    *) echo "install.sh: invalid --agent name '$name'; use comma-separated claude, codex, cursor or all" >&2; exit 2 ;;
+    *) echo "install.sh: invalid --agent name '$name'; use comma-separated claude, codex, cursor, droid or all" >&2; exit 2 ;;
   esac
 done
 
@@ -111,7 +113,7 @@ install_codex() {
   else
     skills="$HOME/.agents/skills"
   fi
-  echo "== Codex CLI: $skills"
+  echo "== Codex CLI and Droid: $skills"
   install_skills "$skills"
 }
 

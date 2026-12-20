@@ -4,7 +4,7 @@ SDLC turns Ideas, Tweaks, Bugs and Skills tickets into reviewed, tested changes 
 
 ## Requirements
 
-- Claude Code, Codex CLI or Cursor CLI.
+- Claude Code, Codex CLI or Cursor CLI. Droid can also run Child Agents.
 - A ticket database. SDLC ships a Protocol File for [bees](https://github.com/gabemahoney/bees); add your own Protocol File to use another.
 - Optional: an agent launch manager for autonomous development. SDLC ships a Protocol File for [agent-director](https://github.com/gabemahoney/agent-director).
 
@@ -16,7 +16,7 @@ cd ~/projects/sdlc
 ./install.sh
 ```
 
-The default installs all three agents, as does `--agent all`. Select any comma-separated combination of `claude` (Claude Code), `codex` and `cursor`, for example `--agent claude,cursor`, or one name for a single agent. Repeated names install once; empty or unknown names are errors. Add `--repo /path/to/repo` for repository skills; shared files still install under `~/.sdlc/`.
+The default installs all three agents, as does `--agent all`. Select any comma-separated combination of `claude` (Claude Code), `codex`, `cursor` and `droid`, for example `--agent claude,cursor`, or one name for a single agent. `droid` installs the Codex CLI copy, which Droid reads. Repeated names install once; empty or unknown names are errors. Add `--repo /path/to/repo` for repository skills; shared files still install under `~/.sdlc/`.
 
 `install.sh` copies shipped skills into the selected tool's skills folder, overwriting matching files. It also copies the workflow files, templates, intakes, resolvers, document templates and protocols into `~/.sdlc/install/`, and default fallback guides into `~/.sdlc/`. It never writes your settings, custom guides, or `~/.sdlc/{templates,intakes,resolvers}/`. It leaves unshipped skills, agent definitions and other files in place, but deletes the retired `engineer` and `engineer-planner` skills from the selected skills folder, any `~/.sdlc/install/workflow.md` or `workflow-*.md` the release doesn't ship, and `~/.sdlc/install/templates/public-github-project.md`.
 
@@ -29,8 +29,9 @@ If you use agent-director, have your host operator configure a default worker te
 | Claude Code | `CLAUDE_WORKER` |
 | Codex CLI | `CODEX_WORKER` |
 | Cursor CLI | `CURSOR_WORKER` |
+| Droid (Child Agents only) | `DROID_WORKER` |
 
-These templates supply worker permissions and host configuration, and run the host's one installed version of each tool, never another binary through `extra_env.PATH`. Register agent-director's MCP server with any tool whose sandbox can't run `agent-director`, or it can't launch or watch Child Agents. Cursor needs Linux, CLI 2026.10.08 or later and an operator-configured login. Choose an account model with `cursor-agent --list-models`.
+These templates supply worker permissions and host configuration, and run the host's one installed version of each tool, never another binary through `extra_env.PATH`. Register agent-director's MCP server with any tool whose sandbox can't run `agent-director`, or it can't launch or watch Child Agents. Cursor needs Linux, CLI 2026.10.08 or later and an operator-configured login. Choose an account model with `cursor-agent --list-models`. Droid needs agent-director's experimental Droid lane, which the operator enables and configures; it runs only Child Agents, each launched fresh, because agent-director reports no state for it yet.
 
 ## Set up a Project
 

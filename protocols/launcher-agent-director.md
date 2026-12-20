@@ -14,7 +14,7 @@ Both run in their own agent-director sessions. The Managing Intelligence launche
 
 ## Launching a Main Agent
 
-Use the Managing Intelligence's recorded skill and ticket, with the settings resolved for a Main Agent through `~/.sdlc/install/workflow-agents.md`'s Thinking Levels, which try `setting:main_agent_levels` before `setting:levels`, so the session uses the configured Agent, model and effort or mode. Read the selected `protocol:agent-<agent>.md` and use the template its `## Launch template` selects for the resolved level, with `claude` (for `claude-code`), `codex` or `cursor` as `<agent>`:
+Use the Managing Intelligence's recorded skill and ticket, with the settings resolved for a Main Agent through `~/.sdlc/install/workflow-agents.md`'s Thinking Levels, which try `setting:main_agent_levels` before `setting:levels`, so the session uses the configured Agent, model and effort or mode. Read the selected `protocol:agent-<agent>.md` and use the template its `## Launch template` selects for the resolved level, with `claude` (for `claude-code`), `codex`, `cursor` or, for a Child Agent only, `droid` as `<agent>`:
 
 ```sh
 agent-director spawn --template '<template>' --agent '<agent>' --cwd '<folder>'
@@ -28,7 +28,7 @@ Then send the skill prompt with `agent-director send-keys --instance-id '<id>' -
 
 ## Launching a Child Agent
 
-Resolve the Child Agent's Thinking Level through `setting:levels` alone and use the selected Agent's protocol, template and launch steps above from the Main Agent's own session, so agent-director keeps the parent–child relationship even when the Agents differ. Check `agent-director get --instance-id '<id>'` shows the right `parent_id`.
+Resolve the Child Agent's Thinking Level through `setting:levels` alone and use the selected Agent's protocol, template and launch steps above from the Main Agent's own session, so agent-director keeps the parent–child relationship even when the Agents differ. Check `agent-director get --instance-id '<id>'` shows the right `parent_id`. For a Droid Child Agent, follow `protocol:agent-droid.md` in place of this file's readiness wait, prompt form, watching, resuming and stopping, because agent-director reports no state for Droid.
 
 In each prompt, at launch or in a follow-up, whose report may run long, such as a reviewer's or product-manager's, name a new report file after the skill's arguments, because a pane keeps only about its last screen and a long report read from it comes back cut off, and a reused name lets you read an old report as new. Give it as a literal absolute path, with no variable such as `$TMPDIR`, so the child needn't resolve one, in a folder outside any repo that the child's sandbox lets it write, so the report stays out of commits and arrives: the ticket's `artifacts/` folder, named as `protocol:ticket.md` says for attaching a file, or a scratch folder of your own, such as one under the temporary folder the host's sandboxes let Agents write. You, not the child, link a kept report under the ticket's `## Artifacts`, and anywhere you record its path on a ticket, cite it as `protocol:ticket.md` says, because an absolute ticket path goes stale when bees archives the ticket.
 
@@ -60,7 +60,7 @@ The Managing Intelligence watches a Main Agent the same way, because agent-direc
 
 ## Resuming a Child Agent
 
-Apply `~/.sdlc/install/workflow-agents.md`'s Context rule for reuse first, because reuse depends on the Child Agent's remaining context. For an eligible `waiting` child, send its next assignment with `agent-director send-keys --instance-id '<id>' --text '<next assignment>'`. For one that has exited, run `agent-director resume --instance-id '<id>'` from your own session, then send the assignment with the readiness wait and `--allow-pending` use `## Launching a Main Agent` gives for its Agent, because a resumed row is as unready as a new one and a Codex row can stay `pending` until it gets input.
+Apply `~/.sdlc/install/workflow-agents.md`'s Context rule for reuse first, because reuse depends on the Child Agent's remaining context. Never reuse a Droid Child Agent; launch a fresh one as `protocol:agent-droid.md` says, because a Droid session can't be resumed. For an eligible `waiting` child, send its next assignment with `agent-director send-keys --instance-id '<id>' --text '<next assignment>'`. For one that has exited, run `agent-director resume --instance-id '<id>'` from your own session, then send the assignment with the readiness wait and `--allow-pending` use `## Launching a Main Agent` gives for its Agent, because a resumed row is as unready as a new one and a Codex row can stay `pending` until it gets input.
 
 ## Reading a Child Agent's context
 
