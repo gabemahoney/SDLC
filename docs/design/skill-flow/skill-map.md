@@ -4,7 +4,7 @@ Draft for the User's review, before any skill text is written. It shows the new 
 
 ## Choosing a Skill
 
-A bot files a Skill when most of the change is plain-English text Agents follow (skills, prompts, agent guides), even if it needs a little code. Mostly code is a Tweak or an Idea, a break from stated behaviour is a Bug even in a skill, and an unclear case goes to the User before filing.
+A bot files a Skill when the problem can be solved primarily by adding, removing or rewiring skills, even with a little code. Anything else is an Idea, Tweak or Bug as today, and an Idea may still change or rewire skills as part of its work. An unclear case goes to the User before filing.
 
 ## What a Skill is
 
@@ -26,7 +26,7 @@ Green: new. Yellow, dashed border: changed. White: unchanged. Grey: not a skill.
 
 ### Map Run
 
-Only when the Skill adds, removes or rewires skills and has no approved map.
+Only when this Skill changes which skills exist or which skill calls which, and it has no approved map.
 
 ```mermaid
 flowchart TD
@@ -38,7 +38,7 @@ flowchart TD
   end
   SKW["skill-writing<br/>method skill"]:::unchanged
 
-  MI -->|"only if the Skill adds,<br/>removes or rewires skills"| SS
+  MI -->|"when this Skill's skills<br/>or calls change"| SS
   SS -->|"M1. draft map<br/>M3. fix map"| SW
   SS -->|"M2. review map<br/>M4. re-check fixes"| SR
   SW -.->|"loads"| SKW
