@@ -42,7 +42,7 @@ None: you file the Idea yourself.
 
 A new `draft` Idea in the Ideas store, with `## Description` saying what the work is, filed or revised as `~/.sdlc/install/workflow-filing.md` says.
 
-To refile a Tweak or Skills ticket as an Idea, remove its mark, any Thinking Level tag and any child tickets, and rewrite its body.
+To refile a Tweak or Skills ticket as an Idea, remove its mark, any approval mark, any Thinking Level tag and any child tickets, and rewrite its body.
 
 ## Retrospective notes
 

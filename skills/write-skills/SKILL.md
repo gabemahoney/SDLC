@@ -39,7 +39,7 @@ None: you file the ticket yourself.
 
 ## Writes
 
-A new `draft` Skills ticket in the Ideas store, marked as `protocol:ticket.md` says, filed or revised as `~/.sdlc/install/workflow-filing.md` says. File no child tickets, because skills-planner decides the work with the User. When you revise an approved goal, also set its child tickets `draft`, as `~/.sdlc/install/workflow-flows.md`'s Approvals and acceptance says.
+A new `draft` Skills ticket in the Ideas store, marked as `protocol:ticket.md` says, filed or revised as `~/.sdlc/install/workflow-filing.md` says. File no child tickets, because skills-planner decides the work with the User. When you revise an approved goal, also remove the goal and plan approval marks (`protocol:ticket.md`) and set it and its child tickets `draft`, as `~/.sdlc/install/workflow-flows.md`'s Approvals and acceptance says.
 
 ## Retrospective notes
 
@@ -50,7 +50,7 @@ While you work, note under `## Retrospective notes` on your ticket, with evidenc
 
 ## Done
 
-Report as `~/.sdlc/install/workflow-filing.md` says. Suggest the User approve the goal, then skills-planner.
+Report as `~/.sdlc/install/workflow-filing.md` says. Suggest the User approve the goal, which the Managing Intelligence records with the goal approval mark (`protocol:ticket.md`), then skills-planner.
 
 End with Tool feedback, as `~/.sdlc/install/workflow.md` says.
 
