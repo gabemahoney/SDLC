@@ -1,105 +1,74 @@
-# Skill flow: skill map
+# Skill flow
 
-Draft for the User's review, before any skill text is written. It shows the new top-level skill, skill-writing-skill, and the skills it calls, in call order, with loops. The design only adds the Skill kind and its flow; the Idea, Tweak and Bug flows stay exactly as they are.
+Draft for the User's review, before any skill text is written. It adds the Skill kind and its flow; the Idea, Tweak and Bug flows stay exactly as they are.
 
 ## Choosing a Skill
 
-When asked to do something new, a bot first picks Idea, Tweak, Bug or Skill. It files a Skill if the problem can be solved primarily by writing, changing, adding, removing or rewiring skills, even with a little code. Anything else is an Idea, Tweak or Bug as today, and an Idea may still change or rewire skills as part of its work. An unclear case goes to the User before filing.
+A human says they want to achieve a goal. The bot loads SDLC and picks Idea, Tweak, Bug or Skill. It picks Skill if the problem can likely be solved mostly with skills, even with a little code. Anything else is an Idea, Tweak or Bug as today, and an Idea may still change skills as part of its work. An unclear case goes to the human before filing.
 
-## What a Skill is
+The bot files a Skill ticket that records the goal in the human's words. Every later check of intent goes back to it.
 
-A Skill is a ticket for new or changed text that Agents follow. Its body says what Agents should do differently and why, which skills, prompts or guides change, and its acceptance scenarios: situations an Agent meets and what it should then do. The User approves it once before work starts, as for a Tweak. A Skill has no PRD or SRD. When the Project has no skill map yet, or the Skill changes it, skill-writing-skill first writes a map like this one for the User to approve.
-
-## A Skill's code part
-
-An Idea's work is mostly code and may include some wording, which a writer following the skill-writing method does. A Skill mirrors that. Its work is mostly wording, done by skill-writer, and skill-writing-skill can launch one code-writer for a small code part, such as a script the skill runs or a test that loads its text. The code part gets a Tweak's checks: the tests the test guide asks for, the commit check and a full unit run before commit. If it needs a design decision or grows past one area, the flow stops, because that code is its own Tweak or Idea.
-
-## Called skills stay caller-agnostic
-
-skill-writer never names or lists the skill that calls it, and the change to code-writer adds no caller name. Each takes its ticket and reports to whoever launched it, because a called skill never needs its caller and naming one makes Agents try to load it. So the build graph shows calls only from caller to callee, and its loop is the caller calling again.
-
-## Skill map
-
-Once the User approves a Skill ticket, the Managing Intelligence launches skill-writing-skill on it. The skill map is kept with the Project. skill-writing-skill's first step is the map check; the build follows. Each step has its own graph.
-
-Green: new. Yellow, dashed border: changed. White: unchanged. Grey: not a skill.
-
-### Step 1: map check
-
-skill-writing-skill gets the map validated by the User only in two cases, and otherwise goes straight to step 2:
-
-- **No map yet (a brand new Project):** the map shows the new top-level skill and everything it calls, in order.
-- **The Skill changes the map:** the map shows the Project's skill tree as it is today, with the added, removed and rewired parts marked new, changed or unchanged, as this map does.
-
-This graph shows the steps in order.
+## The flow
 
 ```mermaid
 flowchart TD
-  START["skill-writing-skill starts<br/>on the approved Skill"]:::newSkill
-  CHK{"No map yet, or does<br/>the Skill change the map?"}:::other
-  SW["skill-writer drafts<br/>or changes the map"]:::newSkill
-  USER["The User checks the map"]:::other
-  BUILD["Step 2: build"]:::newSkill
+  GOAL["Human states a goal"]:::other
+  PICK{"Bot loads SDLC:<br/>Idea, Tweak, Bug or Skill?"}:::other
+  ITB["Idea, Tweak or Bug flow,<br/>as today"]:::other
+  MAP["1. Bot drafts the skill map,<br/>following skill-map"]:::newSkill
+  HMAP["Human checks the map"]:::other
+  BUILD["2. Bot builds the skills,<br/>following skill-writing,<br/>itself or across workers"]:::unchanged
+  REV["3. One reviewer checks the build,<br/>following skill-review"]:::newSkill
+  TRIV{"Bot: is the<br/>feedback trivial?"}:::other
+  FIX["Bot fixes the findings,<br/>following skill-writing"]:::unchanged
+  FINAL["4. Human's final review"]:::other
 
-  START --> CHK
-  CHK -->|"no"| BUILD
-  CHK -->|"yes"| SW
-  SW --> USER
-  USER -->|"asks for changes"| SW
-  USER -->|"approves: it becomes<br/>the Project's map"| BUILD
-
-  classDef newSkill fill:#d9f2d9,stroke:#2e7d32,stroke-width:2px,color:#000
-  classDef other fill:#eeeeee,stroke:#888888,color:#000
-```
-
-skill-writer follows the skill-writing method. Its draft shows the skills the Skill adds or changes, which calls which, in what order, with loops, and it checks the draft against the Project's existing skills, such as a new skill that repeats one already there. skill-writing-skill attaches the map to the Skill and asks the User through the Managing Intelligence.
-
-### Step 2: build
-
-After the map check. Solid arrows are launches, numbered in call order. The box's title says which calls skill-writing-skill repeats, so the loop belongs to the caller. Dotted arrows mean "loads as its method".
-
-```mermaid
-flowchart TD
-  SS["skill-writing-skill"]:::newSkill
-  subgraph LOOPB ["skill-writing-skill repeats 2 and 3 after a failed trial"]
-    CW["code-writer"]:::changed
-    SW["skill-writer"]:::newSkill
-    TA["trial Agent<br/>runs the changed skill<br/>from the worktree"]:::other
-  end
-  SKW["skill-writing<br/>method skill"]:::unchanged
-
-  SS -->|"2b. code part, if any"| CW
-  SS -->|"1. approach<br/>2a. write text"| SW
-  SS -->|"3. each safe<br/>acceptance scenario"| TA
-  SW -.->|"loads"| SKW
+  GOAL --> PICK
+  PICK -->|"Idea, Tweak or Bug"| ITB
+  PICK -->|"Skill"| MAP
+  MAP --> HMAP
+  HMAP -->|"asks for changes"| MAP
+  HMAP -->|"approves"| BUILD
+  BUILD --> REV
+  REV --> TRIV
+  TRIV -->|"no"| FIX
+  FIX --> REV
+  TRIV -->|"yes"| FINAL
 
   classDef newSkill fill:#d9f2d9,stroke:#2e7d32,stroke-width:2px,color:#000
-  classDef changed fill:#fff4c2,stroke:#b38600,stroke-width:2px,stroke-dasharray:5 3,color:#000
   classDef unchanged fill:#ffffff,stroke:#555555,color:#000
   classDef other fill:#eeeeee,stroke:#888888,color:#000
-  style LOOPB fill:#f3f5fb,stroke:#7f8bb3,color:#000
 ```
 
-- **1.** skill-writer reports its approach: the files it will change, the rules they hold and every file that relies on them. skill-writing-skill records it, then takes any proposal, as the Proposals rule says.
-- **2.** In parallel: (a) skill-writer writes the text, one per group of files when the change is large; (b) code-writer writes the code part and its tests, when there is one. skill-writing-skill then runs the commit check.
-- **3.** A fresh trial Agent runs the changed skill from the worktree on each acceptance scenario that is safe to run there. A failure goes back to the writer that owns the files, then the trial runs again. Scenarios that aren't safe to run, such as ones that push or release, are left to the User's acceptance.
-- **4.** skill-writing-skill runs a full unit run if code changed, commits, and hands the Skill back for acceptance.
+Green: follows a new skill. White: follows an existing skill. Grey: a decision or a human step.
 
-### New and changed skills
+1. **Map.** The bot loads skill-map, which tells it how to build the skeleton: which skills exist, which calls which, in what order. If the Project already has a map, the bot starts from it and marks what is new, changed or removed. skill-map also tells the bot how to show the map to the human, as a mermaid graph with a short list of what each skill does. The human and the bot iterate, the bot still following skill-map, until the human approves. The approved map becomes the Project's map and is the go-ahead to build.
+2. **Build.** The bot writes the skills following skill-writing, the method skill Apiary already has. It writes them itself or spreads them across workers, whichever suits the size of the change. For a small code part, such as a script a skill runs, it can launch one code-writer; that code gets a Tweak's checks.
+3. **Review.** One reviewer, following skill-review, reads the whole build against the approved map and the Skill ticket, and reports:
+   - **Bad logic:** for example, skill A calls skill B, but skill B doesn't exist.
+   - **Overly wordy** text.
+   - **Undefined terms.**
+   - **Style breaches:** places where the text breaks skill-writing's own advice.
+   - **Contradictions,** within a skill or between skills.
+   - **Intent breaches:** places where the skills don't do what the Skill ticket asked for.
 
-| Skill | Status | Role here |
+   The bot fixes the findings it accepts, and the reviewer checks again. This loops until the bot decides the remaining feedback is trivial.
+4. **Final review.** The human reviews the finished skills and accepts the Skill or asks for changes.
+
+## New and changed skills
+
+| Skill | Status | Role |
 |---|---|---|
-| skill-writing-skill | new | Top-level skill of the Skill flow: the map check, then the build. |
-| skill-writer | new | Writes a skill map or Wording work for the ticket it is given, following skill-writing. |
-| code-writer | changed | Gains a Skill's code part, taken as it takes a Tweak. Its Idea, Tweak and Bug work stays as it is. |
-| skill-writing | unchanged | The method skill-writer loads. |
+| skill-map | new | How to draft a Project's skill map, mark changes to an existing one, and show it to the human. |
+| skill-review | new | One review of built skills for the six checks above. Reports to whoever launched it and names no caller. |
+| skill-writing | unchanged | The method the bot and its workers follow to write the skills. |
+| code-writer | changed | Gains a Skill's small code part, taken as it takes a Tweak. Its Idea, Tweak and Bug work stays as it is. |
 
-Outside this map, write-idea, configure-worktree, release and the workflow files gain the Skill kind, with no change to how they handle Ideas, Tweaks and Bugs. That comes with the skill text.
+Outside these skills, the workflow files, write-idea, configure-worktree and release gain the Skill kind, with no change to how they handle Ideas, Tweaks and Bugs.
 
 ## Open questions
 
-1. **Name.** The User named it skill-writing-skill, but skill-writing is already the method skill every wording writer loads, and the near-match may confuse Agents. Recommendation: build-skill, matching build-tweak.
-2. **Where Skills live.** Recommendation: in the Ideas store with a `skill` mark, as Tweaks carry a `tweak` mark, so no new store, statuses or setup are needed.
-3. **When a map is needed.** Recommendation: the Project keeps one skill map. skill-writing-skill's first step has the User validate the map only when there is no map yet or the Skill changes it; otherwise it goes straight to the build. A Skill too big for one build splits into several Skills with Dependencies, so the flow needs no Plan or Epics.
-4. **How much code, and where it is recorded.** The User said the Skill skill can spawn a code worker "for a few tickets". Recommendation: record the code part on the Skill itself, as a Tweak records its change, up to a Tweak's size (one area, no design decision). Bigger code becomes its own Tweak or Idea that the Skill depends on, so no new child tickets are needed.
-5. **Trial runs.** Recommendation: run every acceptance scenario that is safe to run from the worktree, because tests can't show a skill works but running it can. The User checks the rest at acceptance.
+1. **Where Skills live.** Recommendation: in the Ideas store with a `skill` mark, as Tweaks carry a `tweak` mark, so no new store, statuses or setup are needed.
+2. **A Skill that leaves the map unchanged,** such as rewording inside one skill. Recommendation: the bot still loads skill-map and shows the existing map with nothing marked, so the human confirms the scope in one step.
+3. **How much code.** Recommendation: up to a Tweak's size (one area, no design decision), recorded on the Skill ticket. Bigger code becomes its own Tweak or Idea that the Skill depends on.
+4. **Trial runs.** An earlier draft had a fresh Agent run the changed skills on test scenarios before the human's final review. This flow drops them. Recommendation: leave them out for now and add them back if final reviews keep finding skills that don't work when run.
