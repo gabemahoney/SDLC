@@ -35,28 +35,21 @@ skill-writing-skill gets the map validated by the User only in two cases, and ot
 flowchart TD
   MI["Managing Intelligence"]:::other
   SS["skill-writing-skill"]:::newSkill
-  subgraph LOOPM ["skill-writing-skill repeats M3 and M4 until fixed"]
-    SW["skill-writer"]:::newSkill
-    SR["skill-review"]:::newSkill
-  end
+  SW["skill-writer"]:::newSkill
   SKW["skill-writing<br/>method skill"]:::unchanged
 
   MI -->|"the approved Skill"| SS
-  SS -->|"M1. draft map<br/>M3. fix map"| SW
-  SS -->|"M2. review map<br/>M4. re-check fixes"| SR
+  SS -->|"M1. draft map<br/>M3. apply the User's changes"| SW
   SW -.->|"loads"| SKW
-  SR -.->|"loads"| SKW
 
   classDef newSkill fill:#d9f2d9,stroke:#2e7d32,stroke-width:2px,color:#000
   classDef unchanged fill:#ffffff,stroke:#555555,color:#000
   classDef other fill:#eeeeee,stroke:#888888,color:#000
-  style LOOPM fill:#f3f5fb,stroke:#7f8bb3,color:#000
 ```
 
-- **M1.** skill-writer drafts the map: the skills the Skill adds or changes, which calls which, in what order, with loops.
-- **M2.** skill-review reviews the map against the Skill and the Project's existing skills.
-- **M3–M4.** skill-writer fixes accepted findings and the same skill-review re-checks, until none remain.
-- **M5.** skill-writing-skill attaches the map to the Skill and asks the User, through the Managing Intelligence, to approve it. The approved map becomes the Project's map.
+- **M1.** skill-writer drafts the map: the skills the Skill adds or changes, which calls which, in what order, with loops. It checks the draft against the Project's existing skills, such as a new skill that repeats one already there.
+- **M2.** skill-writing-skill attaches the map to the Skill and asks the User, through the Managing Intelligence, to approve it.
+- **M3.** If the User asks for changes, skill-writer makes them and the User sees the map again. The approved map becomes the Project's map.
 
 ### Step 2: build
 
@@ -102,7 +95,7 @@ flowchart TD
 |---|---|---|
 | skill-writing-skill | new | Top-level skill of the Skill flow: the map check, then the build. |
 | skill-writer | new | Writes a skill map or Wording work for the ticket it is given, following skill-writing. |
-| skill-review | new | Reviews a skill map or Wording work against skill-writing, walking each affected flow end to end. |
+| skill-review | new | Reviews Wording work against skill-writing, walking each affected flow end to end. |
 | code-writer | changed | Gains a Skill's code part, taken as it takes a Tweak. Its Idea, Tweak and Bug work stays as it is. |
 | code-review | changed | Gains a Skill's code part, reviewed as it reviews a Tweak. Its Idea, Tweak and Bug work stays as it is. |
 | skill-writing | unchanged | The method skill-writer and skill-review load. |
