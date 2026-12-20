@@ -35,4 +35,4 @@ Keep developer and operational guides current where the Project needs them, such
 - Prefer a small update to an existing document. Add a document only for a distinct reader task that needs its own explanation.
 - Remove outdated or duplicated passages and documents. Trimming and deleting matter as much as adding.
 
-Always finish any doc writing or reviewing effort with a succinctness pass: reread what was wrote and cut every word, sentence and section the reader doesn't need. Be on guard for documentation bloat, because docs grow with every change and each extra line makes the useful ones harder to find.
+Always finish any doc writing or reviewing effort with a succinctness pass: reread what was written and cut every word, sentence and section the reader doesn't need. Be on guard for documentation bloat, because docs grow with every change and each extra line makes the useful ones harder to find.

@@ -15,20 +15,20 @@ You are running an SDLC software development workflow. Before anything else, rea
 
 ## Input
 
-A Task, Epic, Idea or Bug ID.
+A Task, Idea or Bug ID.
 
 ## Required Reading
 
 - **Launcher:** `protocol:launcher.md`, for how you work as a Child Agent and report to your Main Agent.
 - **Protocols:** Read `protocol:ticket.md` and your supplied Agent Protocol File for ticket access and Agent rules.
-- **Your Task, Epic, Idea or Bug:** Read it; it holds everything you need to do.
+- **Your Task, Idea or Bug:** Read it; it holds everything you need to do.
 - **Guidance:** Read `guide:doc-writing-guide.md` for which documents to maintain and their standards.
 
 Also read any other code where the docs must describe it, as the work needs.
 
 ## Gate
 
-Run only when the Task, Epic, Idea or Bug you're reviewing is `active`, because review comes before it's finished. Otherwise, stop and report its status.
+Run only when the Task, Idea or Bug you're reviewing is `active`, because review comes before it's finished. Otherwise, stop and report its status.
 
 ## Steps
 
