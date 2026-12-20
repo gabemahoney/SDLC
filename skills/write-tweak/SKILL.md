@@ -57,10 +57,10 @@ While you work, note under `## Retrospective notes` on your ticket, with evidenc
 
 ## Done
 
-Report as `~/.sdlc/install/workflow-filing.md` says. Suggest the Managing Intelligence approve it, then worktree setup and build-tweak.
+Report as `~/.sdlc/install/workflow-filing.md` says. Suggest the Managing Intelligence have it approved, as `~/.sdlc/install/workflow-flows.md`'s Approvals and acceptance says, then worktree setup and build-tweak.
 
 End with Tool feedback, as `~/.sdlc/install/workflow.md` says.
 
 ## Tweak body
 
-`## Description`: a few sentences on what the user will see change and how we'll know it's done, so the User can approve it in one read.
+`## Description`: a few sentences on what the user will see change and how we'll know it's done, so its approver can approve it in one read.

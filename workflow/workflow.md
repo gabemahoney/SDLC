@@ -110,6 +110,8 @@ Read settings only from `<Project Folder>/.sdlc/project_settings.md`, then `~/.s
 
 `setting:related_projects` is optional: one `<Project Folder>: <scope file>` line per Project that owns some work, its Markdown scope file, kept by that Project, saying what belongs there and, under `## Before starting`, what to check first. A skill that finds work a scope file places in another Project reports that Project to the Managing Intelligence, which hands the work over, moving any filed ticket, so the owning Project builds it. When the setting is unset, no skill checks scope.
 
+`setting:program_manager` is optional: it names a program manager, such as a bot, that approves Tweaks in the User's place, as `~/.sdlc/install/workflow-flows.md`'s Approvals and acceptance says, so the User approves only the Tweaks that need them. Unset, the User approves every Tweak.
+
 If a setting the Run needs is missing from both files, stop before any change and point to project-setup.
 
 Record Dependencies, Associations and Source References, and cite tickets' files, as the Ticket System Protocol File says, or as `setting:ticket_links` says where that file doesn't cover one.
