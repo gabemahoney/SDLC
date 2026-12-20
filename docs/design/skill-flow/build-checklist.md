@@ -22,5 +22,5 @@ Mark each `done` with its commit when pushed.
 
 Pieces 1 to 13 are done and pushed: the three new skills, the workflow files, the bees protocol, project-setup, configure-worktree, teardown-worktree, release, and the lists and user docs. `git log --oneline master..skill-flow-design` shows each commit.
 
-14. One cold, read-only review of all of Apiary for broken hand-offs, contradictions and unclear wording; fix what is accepted.
+14. One cold, read-only review of all of SDLC for broken hand-offs, contradictions and unclear wording; fix what is accepted.
 15. The User's final review. Then merge to `master`, tag `vX.Y.Z` on `origin`, and ask horde_dev_sysadmin to install.
