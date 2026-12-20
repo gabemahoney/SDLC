@@ -1,0 +1,52 @@
+---
+name: write-skills
+description: "File or revise a Skills ticket, for work done mostly by writing or changing skills, from what the Managing Intelligence gives you: input for the Project's `setting:new_skills_intake`, or plain text describing the goal unless `setting:intake_required` limits new tickets to the intake."
+---
+
+# write-skills
+
+## Purpose
+
+You file a Skills ticket as the first step of the Skills flow, and revise it. It records the goal in the User's words, because every later check of intent goes back to it.
+
+## Loading SDLC
+
+Read these whole first, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-flows.md` for the flows and approvals, `~/.sdlc/install/workflow-intake.md` for intakes and Resolvers and `~/.sdlc/install/workflow-filing.md` for the rules every ticket-filing skill follows.
+
+## Input
+
+Input of the kind the Skills intake takes, such as a link, or plain text describing the goal unless `setting:intake_required` is `yes`. To revise, the Skills ticket's ID and the changes in any form, because that setting limits only new tickets.
+
+## Required Reading
+
+- **Settings:** Project and defaults, for configuration.
+- **Protocols:** your Agent Protocol File (`protocol:agent-claude-code.md`, `protocol:agent-codex.md` or `protocol:agent-cursor.md`) and the Ticket System Protocol File selected by `setting:ticket_system`, for operations.
+- **Intake:** the instructions the Skills intake names, as `~/.sdlc/install/workflow-intake.md` says, for what input it takes and how to prepare the ticket.
+
+## Gate
+
+None: you create or revise a Skills ticket.
+
+## Steps
+
+1. **Take in and classify the work** as `~/.sdlc/install/workflow-filing.md` says.
+2. **File or revise the Skills ticket** as Writes describes, filing a new one with status `draft`.
+3. **Check it** against Skills ticket body, so drift is fixed before planning.
+
+## Child Agents
+
+None: you file the ticket yourself.
+
+## Writes
+
+A new `draft` Skills ticket in the Ideas store, marked as `protocol:ticket.md` says, filed or revised as `~/.sdlc/install/workflow-filing.md` says. File no child tickets, because skills-planner decides the work with the User.
+
+## Done
+
+Report as `~/.sdlc/install/workflow-filing.md` says. Suggest skills-planner.
+
+End with Tool feedback, as `~/.sdlc/install/workflow.md` says.
+
+## Skills ticket body
+
+`## Goal`: what the User wants to achieve, in their words, and how they will know it is achieved. Leave out which skills change and how, because skills-planner settles that with the User.

@@ -1,0 +1,44 @@
+---
+name: skill-review
+description: "Review the skills built for a Skills ticket, all together, for bad logic, wordy text, undefined terms, style breaches, contradictions and intent breaches, and return findings. Takes a Skills ticket ID."
+---
+
+# skill-review
+
+Use this skill to review the skills built for a Skills ticket, all together, and report what is wrong with them. You change nothing: you report your findings to whoever launched you, who decides which to fix.
+
+## Loading SDLC
+
+Read `~/.sdlc/install/workflow.md` whole first, with a file-read tool or shell reads small enough not to be cut, because shells cut long output, for shared rules, settings and file locations. Then read the `skill-writing` skill, found where your Agent Protocol File says skills are installed, because its rules are the style you check and its Review with judgement section is how you review.
+
+## Input
+
+A Skills ticket ID. For a later round, also the earlier findings and which were fixed or declined.
+
+## Required Reading
+
+- **Protocols:** your Agent Protocol File (`protocol:agent-claude-code.md`, `protocol:agent-codex.md` or `protocol:agent-cursor.md`) and `protocol:ticket.md`, for operations.
+- **The Skills ticket:** its `## Goal`, for what the User asked for, its `## Plan` and child tickets, for what was to be built, and its `## Worktrees`, for where the work is.
+- **The skills:** in those worktrees, every file the plan marks new or changed, and every skill the map shows calling one or called by one, read whole, because a change right on its own lines can still break another skill.
+
+## Steps
+
+1. **Read the skills together.** Walk each flow in the map from end to end, following every call and hand-off as an Agent would.
+2. **Check for:**
+   - **Bad logic:** a skill calls, reads or hands off to something that doesn't exist or doesn't take what it is given, or a step no Agent could carry out.
+   - **Wordy text:** sentences that repeat another or carry no rule or reason.
+   - **Undefined terms:** a term used before it is defined, or one thing called by two names.
+   - **Style breaches:** text that breaks a rule in `skill-writing`.
+   - **Contradictions:** within a skill or between skills, unchanged ones included.
+   - **Intent breaches:** places where the skills don't do what the `## Goal` asks, or leave out part of the plan.
+3. **Report each finding** with its file and line, the text at fault, which check it fails and why, classed as `skill-writing` says. In a later round, check each fix and report only what is still wrong or newly wrong. When only nits remain, say so, so the review can end.
+
+## Writes
+
+Nothing: your findings go in your report.
+
+## Done
+
+Report your findings, most serious first, or that none are left worth fixing.
+
+End with Tool feedback, as `~/.sdlc/install/workflow.md` says.
