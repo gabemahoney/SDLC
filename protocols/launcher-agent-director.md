@@ -68,4 +68,4 @@ Run `agent-director get --instance-id '<id>'` for its context and session detail
 
 ## Stopping a Child Agent
 
-Run `agent-director pause --instance-id '<id>'` for a `waiting` child, or `agent-director kill --instance-id '<id>'` otherwise. Don't treat it as stopped until `status` shows `ended` or `missing`; follow `agent-director --help` if it doesn't stop. To stop a Main Agent, stop its children too: `agent-director list --parent '<id>'` lists them.
+Run `agent-director pause --instance-id '<id>'` for a `waiting` child, or `agent-director kill --instance-id '<id>'` otherwise. Don't treat it as stopped until `status` shows `ended` or `missing`; follow `agent-director --help` if it doesn't stop. To stop a Main Agent, stop its children too: `agent-director list --parent '<id>'` lists them. Stop a Droid Child Agent as `protocol:agent-droid.md ## Stopping` says, because its row stays `pending`.

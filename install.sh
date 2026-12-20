@@ -16,7 +16,7 @@ Claude Code:  skills/<name>/ -> ~/.claude/skills/<name>/
               (--repo: <repo>/.claude/skills)
 Codex CLI:    skills/<name>/ -> ~/.agents/skills/<name>/
               (--repo: <repo>/.agents/skills)
-Droid:        the Codex CLI copy, which Droid Child Agents read
+Droid:        the Codex CLI copy, which Droid Child Agents are told to read
 Cursor:       skills/<name>/ -> ~/.cursor/skills/<name>/
               (--repo: <repo>/.cursor/skills)
 Shared:       workflow/*.md -> ~/.sdlc/install/ (removes installed workflow.md and
