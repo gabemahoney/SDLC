@@ -15,7 +15,7 @@ Read these first: `~/.sdlc/install/workflow.md` for shared rules, settings and f
 
 ## Input
 
-An Idea, Tweak, Bug or Skills ticket ID, any repos the caller names, and any base branch the Managing Intelligence names for each repo. Given an Epic ID instead, give that Epic its own worktrees, as `~/.sdlc/install/workflow-worktrees.md`'s Parallel Epics says. Given several Tweak IDs or several Bug IDs, set up a new bundle's shared worktrees as `~/.sdlc/install/workflow-flows.md`'s Bundles rule says; then each must pass the Gate, and every step and record covers each ticket.
+An Idea, Tweak, Bug or Skills ticket ID, any repos the caller names, and any base branch the Managing Intelligence names for each repo. Given an Epic ID, or the child ticket IDs one Run on a Skills ticket will take, instead, give that Epic or Run its own worktrees, as `~/.sdlc/install/workflow-worktrees.md`'s Parallel Epics says. Given several Tweak IDs or several Bug IDs, set up a new bundle's shared worktrees as `~/.sdlc/install/workflow-flows.md`'s Bundles rule says; then each must pass the Gate, and every step and record covers each ticket.
 
 ## Required Reading
 
@@ -26,11 +26,11 @@ An Idea, Tweak, Bug or Skills ticket ID, any repos the caller names, and any bas
 
 ## Gate
 
-Run only when the Idea and its Plan, or the Tweak, Bug or Skills ticket, are `defined` or `active`, or an Epic input is unpaused during an SRD revision, because only work ready to build needs a branch. Otherwise, stop and report which isn't. Also stop and tell the Managing Intelligence if an input's `## Worktrees` names a bundle, or, for several IDs, if any input already has worktrees, because only tickets without their own worktrees form a bundle and a bundle's record changes on every bundled ticket at once.
+Run only when the Idea and its Plan, or the Tweak, Bug, Skills ticket or child tickets, are `defined` or `active`, or an Epic input is unpaused during an SRD revision, because only work ready to build needs a branch. Otherwise, stop and report which isn't. Also stop and tell the Managing Intelligence if an input's `## Worktrees` names a bundle, or, for several IDs, if any input already has worktrees, because only tickets without their own worktrees form a bundle and a bundle's record changes on every bundled ticket at once.
 
 ## Steps
 
-1. **Create or reuse the worktrees and record them** on the Idea's Plan or the Epic, Tweak, Bug or Skills ticket input, or record `none` when the work changes no repo, as `~/.sdlc/install/workflow-worktrees.md`'s Worktrees rule says, scope-file check first.
+1. **Create or reuse the worktrees and record them** on the Idea's Plan or the Epic, Tweak, Bug, Skills ticket or child ticket input, or record `none` when the work changes no repo, as `~/.sdlc/install/workflow-worktrees.md`'s Worktrees rule says, scope-file check first.
 
 ## Child Agents
 
@@ -38,7 +38,7 @@ None: you prepare the worktrees yourself.
 
 ## Writes
 
-- **The Idea's Plan, or the Epic, Tweak, Bug or Skills ticket input:** its `## Worktrees` record.
+- **The Idea's Plan, or the Epic, Tweak, Bug, Skills ticket or child ticket input:** its `## Worktrees` record.
 - **The Idea, Tweak, Bug or Skills ticket:** each scope-file check's result under `## Progress`.
 - **Repos:** the ticket's branches and worktrees.
 
@@ -51,6 +51,6 @@ While you work, note under `## Retrospective notes` on your ticket, with evidenc
 
 ## Done
 
-Report each ticket's ID and worktree paths, or `none`, and suggest the skill that needs them next: write-epic for a new Plan's first `draft` Epic or a `draft` Epic input, otherwise develop-epic for an Idea or Epic, build-tweak for Tweaks or fix-bug for Bugs, one Run for a whole bundle, or the Skills flow's build for a Skills ticket.
+Report each ticket's ID and worktree paths, or `none`, and suggest the skill that needs them next: write-epic for a new Plan's first `draft` Epic or a `draft` Epic input, otherwise develop-epic for an Idea or Epic, build-tweak for Tweaks or fix-bug for Bugs, one Run for a whole bundle, or the Skills flow's build for a Skills ticket or its child tickets.
 
 End with Tool feedback, as `~/.sdlc/install/workflow.md` says.

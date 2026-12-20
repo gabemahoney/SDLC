@@ -38,7 +38,7 @@ At any step, if the change needs a design decision or grows past one area, stop 
 
 ## Coding tickets
 
-A coding ticket is a child of a Skills ticket, tagged as `protocol:ticket.md` says, and that tag stands in for the Tweak mark at your Gate. Its worktrees are the ones recorded under `## Worktrees` on its Skills ticket, and one Run may take several coding tickets of one Skills ticket, each committed on its own and not as a bundle, so they need no bundle record. Tell your Child Agents to read the coding ticket as their Tweak. If it needs a design decision or grows past one area, stop as for a Tweak, because that code becomes its own Idea. In Done, suggest the next step in the Skills flow. Build a documentation ticket as you build a coding ticket.
+A coding ticket is a child of a Skills ticket, tagged as `protocol:ticket.md` says, and that tag stands in for the Tweak mark at your Gate. Its worktrees are the ones recorded under `## Worktrees` on it while they exist, or else on its Skills ticket; in its own, merge the Skills ticket's branches in after your last commit and rerun step 4's tests, as `~/.sdlc/install/workflow-worktrees.md`'s Parallel Epics says, handling a failure as step 4 does. One Run may take several coding tickets of one Skills ticket, each committed on its own and not as a bundle, so they need no bundle record. Tell your Child Agents to read the coding ticket as their Tweak. If it needs a design decision or grows past one area, stop as for a Tweak, because that code becomes its own Idea. In Done, suggest the next step in the Skills flow. Build a documentation ticket as you build a coding ticket.
 
 ## Child Agents
 
