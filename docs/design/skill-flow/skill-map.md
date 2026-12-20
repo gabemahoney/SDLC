@@ -15,7 +15,7 @@ flowchart TD
   GOAL["Human states a goal"]
   PICK{"Bot loads SDLC:<br/>Idea, Tweak, Bug or Skill?"}
   ITB["Idea, Tweak or Bug flow,<br/>as today"]
-  PLAN["1. Bot plans with skill-map:<br/>the map, a ticket per skill<br/>and per coding task,<br/>shown as one graph"]
+  PLAN["1. Bot plans with skills-planner:<br/>the map, a ticket per skill<br/>and per coding task,<br/>shown as one graph"]
   HPLAN["Human checks the plan"]
   SKW["2a. Each skill ticket:<br/>bot or a worker writes it<br/>with skill-writing"]
   CODE["2b. Each coding ticket:<br/>a code worker writes it"]
@@ -42,7 +42,7 @@ flowchart TD
 
 The bot judges whether feedback is trivial.
 
-1. **Plan.** The bot loads skill-map, the planner. It builds the skeleton: which skills exist, which calls which, in what order. If the Project already has a map, it starts from it and marks what is new, changed or removed. It then decides which skills and which code need writing, and files a ticket for each skill and each coding task under the Skill ticket. It shows the human the whole flow as one mermaid graph, with a short list of what each skill and coding task does. The human and the bot iterate, the bot still following skill-map, until the human approves. The approved map becomes the Project's map and is the go-ahead to build.
+1. **Plan.** The bot loads skills-planner. It builds the skeleton: which skills exist, which calls which, in what order. If the Project already has a map, it starts from it and marks what is new, changed or removed. It then decides which skills and which code need writing, and files a ticket for each skill and each coding task under the Skill ticket. It shows the human the whole flow as one mermaid graph, with a short list of what each skill and coding task does. The human and the bot iterate, the bot still following skills-planner, until the human approves. The approved map becomes the Project's map and is the go-ahead to build.
 2. **Build.** Skill and coding tickets can run at the same time.
    - **(a) Skills.** The bot writes each skill ticket following skill-writing, the method skill Apiary already has, itself or across workers, whichever suits the size of the change.
    - **(b) Code.** For each coding ticket, the bot launches a code worker with a plain brief, then a code reviewer that checks it against the Project's engineering guides, or common defaults if the Project has none. The code worker fixes the findings and the reviewer checks again, until the bot decides the remaining feedback is trivial.
@@ -61,7 +61,7 @@ The bot judges whether feedback is trivial.
 
 | Skill | Status | Role |
 |---|---|---|
-| skill-map | new | The planner: how to draft or update a Project's skill map, decide which skills and code need writing, file a ticket for each, and show the whole flow to the human. |
+| skills-planner | new | How to draft or update a Project's skill map, decide which skills and code need writing, file a ticket for each, and show the whole flow to the human. |
 | skill-review | new | One review of built skills for the six checks above. Reports to whoever launched it and names no caller. |
 | skill-writing | unchanged | The method the bot and its workers follow to write the skills. |
 
@@ -70,6 +70,6 @@ Outside these skills, the workflow files, write-idea, configure-worktree and rel
 ## Open questions
 
 1. **Where Skills live.** Recommendation: in the Ideas store with a `skill` mark, as Tweaks carry a `tweak` mark, with skill and coding tickets as its children, so no new store, statuses or setup are needed.
-2. **A Skill that leaves the map unchanged,** such as rewording inside one skill. Recommendation: the bot still loads skill-map and shows the existing map with nothing marked, so the human confirms the scope in one step.
+2. **A Skill that leaves the map unchanged,** such as rewording inside one skill. Recommendation: the bot still loads skills-planner and shows the existing map with nothing marked, so the human confirms the scope in one step.
 3. **How much code.** Recommendation: coding tickets up to a Tweak's size each (one area, no design decision). Code that needs a design decision becomes its own Idea that the Skill depends on.
 4. **Trial runs.** An earlier draft had a fresh Agent run the changed skills on test scenarios before the human's final review. This flow drops them. Recommendation: leave them out for now and add them back if final reviews keep finding skills that don't work when run.
