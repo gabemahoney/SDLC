@@ -8,6 +8,8 @@ A human says they want to achieve a goal. The bot loads SDLC and picks Idea, Twe
 
 The bot files a Skill ticket with write-skills, as write-idea, write-tweak and write-bug file the other kinds. The ticket records the goal in the human's words, and every later check of intent goes back to it.
 
+A Skill ticket lives in the Ideas store with a `skill` mark, as a Tweak carries a `tweak` mark, so no new store or setup is needed. Its skill and coding tickets are its children, each tagged with its kind.
+
 ## The flow
 
 ```mermaid
@@ -108,7 +110,6 @@ No code tickets: install.sh already copies every skill folder, so the new skills
 
 ## Open questions
 
-1. **Where Skills live.** Recommendation: in the Ideas store with a `skill` mark, as Tweaks carry a `tweak` mark, with skill and coding tickets as its children, so no new store, statuses or setup are needed.
-2. **A Skill that leaves the map unchanged,** such as rewording inside one skill. Recommendation: the bot still loads skills-planner and shows the existing map with nothing marked, so the human confirms the scope in one step.
-3. **How much code.** Recommendation: coding tickets up to a Tweak's size each (one area, no design decision). Code that needs a design decision becomes its own Idea that the Skill depends on.
-4. **Trial runs.** An earlier draft had a fresh Agent run the changed skills on test scenarios before the human's final review. This flow drops them. Recommendation: leave them out for now and add them back if final reviews keep finding skills that don't work when run.
+1. **A Skill that leaves the map unchanged,** such as rewording inside one skill. Recommendation: the bot still loads skills-planner and shows the existing map with nothing marked, so the human confirms the scope in one step.
+2. **How much code.** Recommendation: coding tickets up to a Tweak's size each (one area, no design decision). Code that needs a design decision becomes its own Idea that the Skill depends on.
+3. **Trial runs.** An earlier draft had a fresh Agent run the changed skills on test scenarios before the human's final review. This flow drops them. Recommendation: leave them out for now and add them back if final reviews keep finding skills that don't work when run.
