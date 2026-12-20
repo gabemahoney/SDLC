@@ -15,7 +15,7 @@ Read these first: `~/.sdlc/install/workflow.md` for shared rules, settings and f
 
 ## Input
 
-An Idea, Tweak, Bug or Skills ticket ID. For a bundle, any one of its IDs, because each ticket's `## Worktrees` lists every bundled ID.
+An Idea, Tweak, Bug or Skills ticket ID, and the Managing Intelligence's confirmation, which the Gate needs, that no Agent is at work there. For a bundle, any one of its IDs, because each ticket's `## Worktrees` lists every bundled ID.
 
 ## Required Reading
 
@@ -31,7 +31,7 @@ Run only when all of these are true:
 - The Idea's Plan or the Tweak, Bug or Skills ticket has a `## Worktrees` record. Otherwise, stop and tell the Managing Intelligence, because there is nothing recorded to merge. If it says `none`, change nothing and suggest release, because no repo changed.
 - For a bundle, every bundled ticket's record agrees, as `~/.sdlc/install/workflow-worktrees.md`'s Merging Bugs and Tweaks says. Otherwise, stop and tell the Managing Intelligence which differ.
 - The worktrees still to merge are on their recorded branches, and they and their base checkouts, as `~/.sdlc/install/workflow-worktrees.md`'s Worktrees rule finds them, have no uncommitted changes, because merging could otherwise mix in or lose someone's work. Otherwise, stop and tell the Managing Intelligence which ones aren't.
-- No agent is still working in its worktrees or changing files in their base checkouts, because you remove the one and merge into the other. Otherwise, stop and tell the Managing Intelligence.
+- The Managing Intelligence's launch confirms that no Agent works in the worktrees or changes files in their base checkouts, because you remove the one and merge into the other, and only it sees which Agents run. Otherwise, stop and ask it to confirm.
 - In each repo, `git diff --name-only --no-renames <base>...<branch>` lists no file `setting:locked_files` names, unless the ticket records the User's OK for it, or, for a bundle, the OKs `~/.sdlc/install/workflow-worktrees.md`'s Merging Bugs and Tweaks requires are recorded, because only the User changes those (`~/.sdlc/install/workflow.md`'s Locked files). Otherwise, stop and tell the Managing Intelligence which files changed; once it commits any wanted change itself on the base, in its base checkout, and merges the base into the branch, keeping the base's copy, the diff clears.
 
 ## Steps
