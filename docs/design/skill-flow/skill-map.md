@@ -43,7 +43,7 @@ flowchart TD
 Green: follows a new skill. White: follows an existing skill. Grey: a decision or a human step.
 
 1. **Map.** The bot loads skill-map, which tells it how to build the skeleton: which skills exist, which calls which, in what order. If the Project already has a map, the bot starts from it and marks what is new, changed or removed. skill-map also tells the bot how to show the map to the human, as a mermaid graph with a short list of what each skill does. The human and the bot iterate, the bot still following skill-map, until the human approves. The approved map becomes the Project's map and is the go-ahead to build.
-2. **Build.** The bot writes the skills following skill-writing, the method skill Apiary already has. It writes them itself or spreads them across workers, whichever suits the size of the change. For a small code part, such as a script a skill runs, it can launch one code-writer; that code gets a Tweak's checks.
+2. **Build.** The bot writes the skills following skill-writing, the method skill Apiary already has. It writes them itself or spreads them across workers, whichever suits the size of the change. For a small code part, such as a script a skill runs, it can launch a code worker with a plain brief.
 3. **Review.** One reviewer, following skill-review, reads the whole build against the approved map and the Skill ticket, and reports:
    - **Bad logic:** for example, skill A calls skill B, but skill B doesn't exist.
    - **Overly wordy** text.
@@ -55,15 +55,13 @@ Green: follows a new skill. White: follows an existing skill. Grey: a decision o
    The bot fixes the findings it accepts, and the reviewer checks again. This loops until the bot decides the remaining feedback is trivial.
 4. **Final review.** The human reviews the finished skills and accepts the Skill or asks for changes.
 
-## New and changed skills
+## New skills
 
 | Skill | Status | Role |
 |---|---|---|
 | skill-map | new | How to draft a Project's skill map, mark changes to an existing one, and show it to the human. |
 | skill-review | new | One review of built skills for the six checks above. Reports to whoever launched it and names no caller. |
 | skill-writing | unchanged | The method the bot and its workers follow to write the skills. |
-| code-writer | changed | Gains a Skill's small code part, taken as it takes a Tweak. Its Idea, Tweak and Bug work stays as it is. |
-
 Outside these skills, the workflow files, write-idea, configure-worktree and release gain the Skill kind, with no change to how they handle Ideas, Tweaks and Bugs.
 
 ## Open questions
