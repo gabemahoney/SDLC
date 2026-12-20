@@ -30,7 +30,7 @@ Also read the Project's code, tests and any linked Research tickets as the work 
 ## Gate
 
 The Idea's PRD is `defined`, because the SRD builds on the approved product requirements. If it isn't, stop and return it to the Managing Intelligence for approval.
-Every PRD Open Question that names the User as decider has the User's answer, with its date and source, under that question, because only the User settles it. Otherwise, stop and report each unanswered one to the Managing Intelligence, which gets the User's answer and has write-prd record it.
+Every PRD Open Question that names the User as decider has the User's answer, with its date, under that question, because only the User settles it. Otherwise, stop and report each unanswered one to the Managing Intelligence, which gets the User's answer and has write-prd record it.
 
 ## Steps
 
@@ -63,7 +63,7 @@ Every PRD Open Question that names the User as decider has the User's answer, wi
 
 ## Writes
 
-Record each waiver of a respected rule once under `## Guide exceptions` on the SRD, stating the rule, what the spec does instead, why and the User's approval, with its date and source, so later work preserves the decision.
+Record each waiver of a respected rule once under `## Guide exceptions` on the SRD, stating the rule, what the spec does instead, why and the User's approval, with its date, so later work preserves the decision.
 
 - **SRD:** create or update the Idea's Doc titled `SRD`, set `draft` because new or revised requirements need approval. Use `## Requirements` for numbered SR groups and their Model Doc links, and each change the Managing Intelligence decides to an earlier accepted Idea's SR or documented software design, naming that SR or doc with its SRD's ID or path, and why, as `~/.sdlc/install/workflow.md`'s Respected rules says, `## Technology and architecture` for choices, reasons and supporting Research links, `## Progress` for repaired review findings and any proposal comparison, and `## Declined findings` for declined or unaddressed review findings with reasons.
 - **Plan:** reset to `draft` when revising the SRD it was built from, with changed SRs and previously active Epics recorded under `## SRD changes` and the paused Epics, or `none`, under `## Paused Epics`.

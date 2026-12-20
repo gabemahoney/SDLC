@@ -21,7 +21,7 @@ Use this skill to write or review text a Project ships or keeps for Agents to fo
 - Open with what the text is for, such as "Use this skill to <get this outcome>", not a principle or lesson, so the reader knows at once when to use it.
 - Use short, complete sentences, clear subjects, concrete verbs and plain words over compressed phrasing, so rules, especially opening ones, are clear on first read. Rewrite unclear paragraphs around their purpose, because brevity must preserve meaning.
 - Give each rule its reason in the same sentence, so the reader can apply it with judgement.
-- State the User's direction in a plain, clear paraphrase that keeps every requirement and adds none, and never paste the User's chat messages, because chat is informal shorthand and readers need a clear statement.
+- State the User's direction in a plain, clear paraphrase that keeps every requirement and adds none, and never paste or cite the User's chat messages, because chat is informal shorthand, Agents can't read it and readers need a clear statement.
 - Address the reader as "you" and name the User only as "the User", so the text fits whoever holds that role; use the Project's defined terms consistently and define novel terms before use, so responsibilities and concepts stay clear.
 
 ## Give each rule one home
@@ -48,7 +48,7 @@ Use this skill to write or review text a Project ships or keeps for Agents to fo
 Check these before you hand back your writing or your review, and after each review round you run, so review covers the rules without a second copy. As a reviewer, report cuts and word counts as findings rather than making them.
 
 - [ ] Keep what matters: preservation, scope, current requirements and commands; each rule and lesson guides other cases in the scope the User set, and the text holds no case evidence and tells no one to add any; one project's delivery, host and storage rules stay out of general skills.
-- [ ] Write plainly: an opening that says what the text is for, rules clear on first read, reasons, the User's direction paraphrased with no pasted chat, terminology and "the User", not a name.
+- [ ] Write plainly: an opening that says what the text is for, rules clear on first read, reasons, the User's direction paraphrased with no pasted or cited chat, terminology and "the User", not a name.
 - [ ] Give each rule one home: ownership, consistency with other files, handoffs and reading; no called skill names or describes its caller.
 - [ ] Self-contained: no documents the Agent must read to act, except files it already reads, its inputs and skills it builds on; Project facts as inputs.
 - [ ] Review with judgement: evidence, flows walked, severity, revision and stopping.

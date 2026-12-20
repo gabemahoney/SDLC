@@ -69,6 +69,6 @@ Leave out:
 
 - Anything write-prd or write-srd settles, because they own it.
 - Restated engineering principles, because the Guidance Documents carry them.
-- Status notes, and chat links and timestamps outside a Source Reference or a cited User direction, because they go stale.
+- Status notes, because they go stale.
 
 Merge sections covering one concept, so it has one account.
