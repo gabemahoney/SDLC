@@ -59,7 +59,7 @@ The bot judges whether feedback is trivial.
    - **Intent breaches:** places where the skills don't do what the Skill ticket asked for.
 
    The bot fixes the findings it accepts, and the reviewer checks again. This loops until the bot decides the remaining feedback is trivial.
-4. **Final review.** The human reviews the finished skills and code and accepts the Skill or asks for changes.
+4. **Final review.** The human reviews the finished skills and code, running A/B tests of their own if they want them, and accepts the Skill or asks for changes.
 
 ## New skills
 
@@ -107,7 +107,3 @@ flowchart LR
 | release | change skill | Releases a Skill. |
 
 No code tickets: install.sh already copies every skill folder, so the new skills need no code.
-
-## Open questions
-
-1. **Trial runs.** An earlier draft had a fresh Agent run the changed skills on test scenarios before the human's final review. This flow drops them. Recommendation: leave them out for now and add them back if final reviews keep finding skills that don't work when run.
