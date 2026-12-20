@@ -41,6 +41,7 @@ When your launch says this is a later round, apply these steps only to what `~/.
    - Does any doc need updating, and which sections?
    - Does any doc need trimming, and which sections?
    - Should any doc be deleted?
+   - Does the work add its changelog note, and edit no changelog, as `~/.sdlc/install/workflow.md`'s Changelogs says?
 4. **Check completion.** Check each reviewed Subtask's `## Acceptance criteria` and report unmet criteria, because they define completion.
 
 ## Child Agents

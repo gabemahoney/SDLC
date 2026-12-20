@@ -155,6 +155,10 @@ When work touches credentials, permissions or redacted output, whoever writes an
 
 "Your ticket" in a skill is the one its Input names or it files; model-writer's is its Model Doc. Add to `## Retrospective notes` without replacing others' notes, because several agents write there.
 
+### Changelogs
+
+In a repo that keeps a changelog, each change the changelog would list adds its note as a new file in the repo's `changelog.d/` folder, written as the changelog writes entries and named starting with the ID of the ticket whose commit adds it, so no two notes collide. No change edits the changelog itself, because when a release branch merges back into main, git silently files entries main gained meanwhile under the shipped release. Release prep joins the notes on the commit it releases into the changelog under that version and deletes those files in the same commit, so a merge never moves a note between releases. A repo without a changelog gets no notes.
+
 ### Tool feedback
 
 End every Run's report with `Tool feedback:`, because a tool's problems noted only in retrospectives never reach the owner who can fix it. As a Main Agent, before you report or hand off, report each bug or wasted effort you or your Child Agents met in a tool from outside the Project, SDLC included, to the tool's owner through that tool's issue tracker, following `guide:bug-writing-guide.md`, which you load only when you file one. Then list the issues you filed, any you couldn't file with why, or `none` with why. As a Child Agent, list the tool problems you met, with evidence, for your Main Agent to file, or `none` with why.
