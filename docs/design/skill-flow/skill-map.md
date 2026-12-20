@@ -13,7 +13,7 @@ An unclear case goes to the human before filing.
 
 The bot files a Skills ticket with write-skills, as write-idea, write-tweak and write-bug file the other kinds. The ticket records the goal in the human's words, and every later check of intent goes back to it.
 
-A Skills ticket lives in the Ideas store with a `skills` mark, as a Tweak carries a `tweak` mark, so no new store or setup is needed. Its skill and coding tickets are its children, each tagged with its kind.
+A Skills ticket lives in the Ideas store with a `skills` mark, as a Tweak carries a `tweak` mark, so no new store or setup is needed. Its markdown and coding tickets are its children, each tagged with its kind.
 
 ## The flow
 
@@ -25,7 +25,7 @@ flowchart TD
   FILE["Bot files the Skills ticket<br/>with write-skills"]
   PLAN["1. Bot plans with skills-planner:<br/>the map, a ticket per new<br/>or changed skill or code piece,<br/>shown as one graph"]
   HPLAN["Human checks the plan"]
-  SKW["2a. Each skill ticket:<br/>bot or a worker writes it<br/>with skill-writing"]
+  SKW["2a. Each markdown ticket:<br/>bot or a worker writes it<br/>with skill-writing"]
   CODE["2b. Each coding ticket:<br/>a code worker writes it"]
   CREV["Code reviewer checks it<br/>against engineering guides,<br/>or defaults"]
   REV["3. One reviewer checks<br/>all the skills<br/>with skill-review"]
@@ -52,8 +52,8 @@ flowchart TD
 The bot judges whether feedback is trivial.
 
 1. **Plan.** Every Skills ticket goes through this step, however small, because the map shows whether another skill relies on what changes. The bot loads skills-planner. It builds the skeleton: which skills exist, which calls which, in what order. It looks for the Project's map at `docs/skill-map.md` in the repo that holds the skills, the same place in every Project, and if it finds one, starts from it and marks what is new, changed or removed. If the map is missing but skills exist, it asks the human whether to make a new map or to point it to the existing one. It then decides the work and files one ticket per piece under the Skills ticket, each one of four kinds: make a new skill, change an existing skill, make a new code piece, or change an existing code piece. A coding ticket is at most a Tweak's size: one area, with no design decision left open. Code that needs a design decision becomes its own Idea that the Skills ticket depends on. The human judges at approval whether the plan holds too much code to be a Skills ticket. It shows the human the whole flow as one mermaid graph, with a short list of what each ticket does. The human and the bot iterate, the bot still following skills-planner, until the human approves. The approved plan is recorded on the Skills ticket and is the go-ahead to build. Tickets don't last, so the build writes the approved map to `docs/skill-map.md` on the Skills ticket's branch, where it merges with the skills it describes.
-2. **Build.** Skill tickets (new or changed skill) and coding tickets (new or changed code piece) can run at the same time.
-   - **(a) Skills.** The bot writes each skill ticket following skill-writing, the method skill Apiary already has, itself or across workers, whichever suits the size of the change.
+2. **Build.** Markdown tickets (new or changed skill) and coding tickets (new or changed code piece) can run at the same time.
+   - **(a) Skills.** The bot writes each markdown ticket following skill-writing, the method skill Apiary already has, itself or across workers, whichever suits the size of the change.
    - **(b) Code.** For each coding ticket, the bot launches a code worker with a plain brief, then a code reviewer that checks it against the Project's engineering guides, or common defaults if the Project has none. The code worker fixes the findings and the reviewer checks again, until the bot decides the remaining feedback is trivial.
 3. **Review.** One reviewer, following skill-review, reads all the skills against the approved plan and the Skills ticket, and reports:
    - **Bad logic:** for example, skill A calls skill B, but skill B doesn't exist.
