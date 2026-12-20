@@ -1,13 +1,13 @@
 ---
 name: doc-writer-planner
-description: "Write documentation Subtasks for a Task ID during write-epic."
+description: "Write documentation Subtasks for a Task ID."
 ---
 
 # doc-writer-planner
 
 ## Purpose
 
-You write documentation Subtasks for write-epic.
+You write documentation Subtasks for a Task.
 
 ## Loading SDLC
 
@@ -28,7 +28,7 @@ Also read the Project's existing docs, and the code where the docs must describe
 
 ## Gate
 
-Run only when your Task is `draft`, because write-epic is planning its work. Otherwise, stop and report its status.
+Run only when your Task is `draft`, because a Task is planned only while `draft`. Otherwise, stop and report its status.
 
 ## Steps
 

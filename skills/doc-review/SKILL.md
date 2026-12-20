@@ -7,7 +7,7 @@ description: "Review documentation for a Task, Idea or Bug ID and return finding
 
 ## Purpose
 
-You review documentation for develop-epic, idea-review or fix-bug.
+You review documentation for a Task, Idea or Bug.
 
 ## Loading SDLC
 

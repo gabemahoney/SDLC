@@ -7,7 +7,7 @@ description: "Write or revise an Idea's Product Requirements Document (PRD) from
 
 ## Purpose
 
-You follow write-idea and write the product requirements for write-srd and planning.
+You write an Idea's product requirements for write-srd and planning.
 
 ## Loading SDLC
 
@@ -42,7 +42,7 @@ A revision that adds scope the Idea doesn't describe stops and returns to the Ma
 4. **Review the whole draft** for succinctness, product requirements, dropped ideas and the Quality checklist, in that order. Repeat all four checks after changes until a full round changes nothing, so revisions receive the same scrutiny as a first draft.
    - Fold changes into the affected requirements so readers find one current account. Cut superseded text and padding while preserving current requirements, acceptance criteria, supplied edge cases and Managing Intelligence decisions. Only acceptance criteria and summaries may repeat behaviour.
    - State what people need from the product; software design belongs in the SRD.
-   - Include a boundary from a dropped idea only if the Managing Intelligence wants it stated.
+   - Mention a dropped idea, including a requirement a revision removes, only under the PRD's `## Progress` or `## Declined findings` or in a history file linked under its `## Artifacts`, never elsewhere, Non-Goals and Open Questions included, because the User said "never include things we dropped". Non-Goals hold only things a reader might expect that aren't in scope.
 
 5. **Save the PRD** as `draft`, as described under Writes. Then read the Source References, letting the Idea's approved text win where one conflicts, as `~/.sdlc/install/workflow.md`'s Source Reference term says, and take any proposal, as its Proposals rule says. Record how a proposal's behaviour compares with yours under the PRD's `## Progress`, leaving out its design, because write-srd reads the PRD before taking it. Fold any change in through steps 3 and 4, then save again.
 
@@ -58,7 +58,7 @@ Record each waiver of a respected rule once under `## Guide exceptions` on the P
 
 State behaviour the Idea leaves unchanged as a requirement, not a question for the User. Name the User as decider only for a choice that changes what users or callers get, and give that question enough context to answer without reading the PRD: what changes and the options.
 
-Record the User's answer to an Open Question that names the User as decider under that question, quoted with its date and leaving out any proposal, as `~/.sdlc/install/workflow.md`'s Proposals rule says, and keep both, because write-srd's Gate checks them.
+Record the User's answer to an Open Question that names the User as decider under that question, quoted with its date and leaving out any proposal, as `~/.sdlc/install/workflow.md`'s Proposals rule says, and keep both, except as step 4 says for a dropped idea, because write-srd's Gate checks them.
 
 Create or update the Idea's Doc titled `PRD`. Set it `draft` because a new or revised PRD needs approval. Record repaired review findings and any proposal comparison under `## Progress`, and declined or unaddressed ones with their reasons under `## Declined findings`, on the PRD.
 
@@ -93,7 +93,7 @@ If an Open Question stops a check below from passing, say so in your report and 
 
 - [ ] The problem statement names who has the problem and why it matters to them.
 - [ ] Every requirement is user-facing product behaviour; nothing describes code, components or data structures.
-- [ ] Nothing mentions an idea that was discussed and dropped, except a Non-Goal the Managing Intelligence asked to keep.
+- [ ] Only the places step 4 names mention a dropped idea or removed requirement, and each Non-Goal is something a reader might expect that isn't in scope.
 - [ ] Supplied edge cases and error scenarios have expected behaviours.
 - [ ] Each requirement states one testable obligation, serves a stated need and has an acceptance check.
 - [ ] Supplied priorities and trade-offs are explicit.

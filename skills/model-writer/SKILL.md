@@ -1,13 +1,13 @@
 ---
 name: model-writer
-description: "Model an SR group for write-srd, or run one Model Doc's during-build checks. Takes an SRD ID and any Model Doc ID."
+description: "Model an SR group, or run one Model Doc's during-build checks. Takes an SRD ID and any Model Doc ID."
 ---
 
 # model-writer
 
 ## Purpose
 
-You build models and run gating checks as write-srd's Child Agent; as a Main Agent, run one Doc's during-build checks.
+You build models and run gating checks as a Child Agent; as a Main Agent, run one Doc's during-build checks.
 
 ## Loading SDLC
 
@@ -31,7 +31,7 @@ As a Child Agent, require a `draft` SRD and any existing Model Doc `defined`, be
 
 ## Steps
 
-As a Main Agent, do only step 3, because write-srd coordinates repairs.
+As a Main Agent, do only step 3, because repairs need an SRD revision.
 
 Before submitting any checker run, pre-flight its exact attachments in the job context that run uses: parse every module and load every configuration with an initial-state or one-step check, because a mistake caught there fails in seconds rather than after a queued run. Stop if the parse-only command is missing, because the pre-flight needs it.
 
@@ -39,7 +39,7 @@ Where `guide:build-commands.md ## Model check` names a symbolic checker, use it 
 
 1. **Size the SR group.** Tabulate every independently falsifiable clause, including qualifications and exceptions, with SRD source, events, outcomes, assertions and controls, because invariant names hide omissions. Classify by the workflow and justify minimal bounds covering actors, faults, races and data relationships, including two racing peers, because runtime cannot set scope. Establish a history mapping and estimate composed states and invocation/suite time ranges from retained dimensions and interactions, counting partitions, fingerprints and concurrency; use only minimal reviewed probes for unknown growth/throughput, because kernels expose runtime late. If history coverage or credible estimates are missing, upper forecasts exceed the cap, or gates cannot finish in hours, stop before kernel construction and return a decomposition naming clause allocation, component assumptions/guarantees, cross-component races and runtimes for the caller to choose, because partial models leave gaps.
 2. **Finish one clause before expanding.** At those bounds, close its source event, returned/durable outcomes, independent assertion and inspected controls before adding another interacting mechanism, because skeletons hide missing endpoints. Retain bounds and reductions; measure each change separately from repairs, because bundled changes hide multipliers. If an exhaustive invocation exceeds two minutes of checker process wall time, freeze expansion until same-case reduction or complete partitions restore invocations below two minutes, because expansion compounds runtime; only the configured cap stops execution. Measure slow partitions and reconcile whole-suite forecasts before expanding, because short partitions can still multiply work.
-3. **Run reviewed work when asked.** As a Child Agent, expect your Main Agent to obtain scoped model-review before diagnostics for changes to behaviour, clauses, assertions, controls, bounds or reductions (rerun mechanical fixes unreviewed), and whole-group review closing gating rows before gates, with repairs fixed, because open clauses need resolution. During-build checks await the Managing Intelligence, except write-srd's revision reruns, so coding can proceed.
+3. **Run reviewed work when asked.** As a Child Agent, expect your Main Agent to obtain scoped model-review before diagnostics for changes to behaviour, clauses, assertions, controls, bounds or reductions (rerun mechanical fixes unreviewed), and whole-group review closing gating rows before gates, with repairs fixed, because open clauses need resolution. During-build checks await the Managing Intelligence, except reruns your Main Agent asks for during an SRD revision, so coding can proceed.
    - Refresh forecasts from measured growth/throughput before full-size runs; refuse over-cap upper forecasts or gates beyond hours and return options as for a capped run, because composition can invalidate estimates.
    - Cap each invocation, including partitions and any fingerprint reruns, as configured; gating defaults to 30 minutes, never over one hour, because overlong gates are model defects. Give batches their own wall-time cap, covering summed upper forecasts plus overhead.
    - After one capped invocation or batch, stop model work, cancel owned siblings, explain growth and return options in the order `~/.sdlc/install/workflow-models.md`'s Model Check term gives, before any during-build or cap options; resume only after the caller chooses, with longer caps approved by the Managing Intelligence within workflow limits, because retrying repeats the defect.
@@ -56,7 +56,7 @@ Maintain one `defined` Model Doc per SR group, writing only it and attachments o
 - `## Model`: SR group and model.
 - `## Modelling assumptions`: bounds, reductions, history mapping and reasons, distinct from product limits.
 - `## Artifacts`: files and logs.
-- `## Progress`: repairs, deviations with reasons, unfinished coverage, unresolved findings with reasons and effects on other work; leave `## Declined findings` to write-srd, because it judges review findings.
+- `## Progress`: repairs, deviations with reasons, unfinished coverage, unresolved findings with reasons and effects on other work; as a Child Agent, leave `## Declined findings` to your Main Agent, because it judges review findings.
 - `## Checks`: clause/phase table with reasons; SRD/model versions, forecasts, measurements, controls, completion, capped runs, unreached checks and violations.
 
 ## Retrospective notes (as a Main Agent)
@@ -68,6 +68,6 @@ While you work, note under `## Retrospective notes` on your ticket, with evidenc
 
 ## Done
 
-Report the Model Doc ID, violations, unresolved work, reasons and questions through `protocol:launcher.md` to your Main Agent, or to the Managing Intelligence as a Main Agent, so the caller can continue. Distinguish model from design errors and route violations through write-srd, because during-build failures need revision, not Bugs.
+Report the Model Doc ID, violations, unresolved work, reasons and questions through `protocol:launcher.md` to your Main Agent, or to the Managing Intelligence as a Main Agent, so the caller can continue. Distinguish model from design errors and route violations to an SRD revision, because during-build failures need revision, not Bugs.
 
 End with Tool feedback, as `~/.sdlc/install/workflow.md` says.

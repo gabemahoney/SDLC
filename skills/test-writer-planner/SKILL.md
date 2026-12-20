@@ -1,13 +1,13 @@
 ---
 name: test-writer-planner
-description: "Write unit and integration testing Subtasks for a Task ID during write-epic."
+description: "Write unit and integration testing Subtasks for a Task ID."
 ---
 
 # test-writer-planner
 
 ## Purpose
 
-You write testing Subtasks and plan fixture work for write-epic.
+You write testing Subtasks and plan fixture work for a Task.
 
 ## Loading SDLC
 
@@ -28,7 +28,7 @@ Also read the Project's code, tests and any linked Research tickets as the work 
 
 ## Gate
 
-Run only when your Task is `draft`, because write-epic is planning its work. Otherwise, stop and report its status.
+Run only when your Task is `draft`, because a Task is planned only while `draft`. Otherwise, stop and report its status.
 
 ## Steps
 

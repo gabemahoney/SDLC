@@ -7,7 +7,7 @@ description: Break one draft Epic into Tasks and Subtasks
 
 ## Purpose
 
-You break one Epic into Tasks and Subtasks for develop-epic, after write-plan or a round of idea-review. You revise existing work when the Epic's requirements change.
+You break one Epic into Tasks and Subtasks for develop-epic. You revise existing work when the Epic's requirements change.
 
 ## Loading SDLC
 

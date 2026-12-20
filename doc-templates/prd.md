@@ -17,7 +17,7 @@ What problem exists today? Who has it? Why does it matter?
 Keep this to two or three sentences.
 
 ## Non-Goals / Out of Scope (if any)
-State the boundaries the Managing Intelligence wants kept to prevent scope creep.
+State only things a reader might expect that aren't in scope, to prevent scope creep, never a dropped idea or removed requirement.
 Remove this section when there are none.
 
 ## Requirements
