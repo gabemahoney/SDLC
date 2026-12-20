@@ -29,7 +29,7 @@ Green: new. Yellow, dashed border: changed. White: unchanged. Grey: not a skill.
 Only in two cases:
 
 - **No map yet:** the map shows the new top-level skill and everything it calls, in order.
-- **The Skill changes the map:** the map shows that tree as it is today, with the added, removed and rewired parts marked new, changed or unchanged, as this map does.
+- **The Skill changes the map:** the map shows the Project's skill tree as it is today, with the added, removed and rewired parts marked new, changed or unchanged, as this map does.
 
 ```mermaid
 flowchart TD
