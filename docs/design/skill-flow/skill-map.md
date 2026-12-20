@@ -1,19 +1,19 @@
-# Skill flow
+# Skills flow
 
-Draft for the User's review, before any skill text is written. It adds the Skill kind and its flow; the Idea, Tweak and Bug flows stay exactly as they are.
+Draft for the User's review, before any skill text is written. It adds the Skills kind and its flow; the Idea, Tweak and Bug flows stay exactly as they are.
 
-## Choosing a Skill
+## Choosing Skills
 
 A human says they want to achieve a goal. The bot loads SDLC and first asks one question: is this code or skills?
 
-- **Skills:** the bot files a Skill. A problem that can be treated as a skills problem is one: it is solved mostly by writing or changing skills, even with a little code, whether it fixes a defect, makes a small change or adds something new. Skills here means plain-English text a Project ships or keeps for agents to follow, such as skills, prompts and agent guides.
+- **Skills:** the bot files a Skills ticket. A problem that can be treated as a skills problem is one: it is solved mostly by writing or changing skills, even with a little code, whether it fixes a defect, makes a small change or adds something new. Skills here means plain-English text a Project ships or keeps for agents to follow, such as skills, prompts and agent guides.
 - **Code:** the bot picks Idea, Tweak or Bug as today, and an Idea may still change skills as part of its work.
 
 An unclear case goes to the human before filing.
 
-The bot files a Skill ticket with write-skills, as write-idea, write-tweak and write-bug file the other kinds. The ticket records the goal in the human's words, and every later check of intent goes back to it.
+The bot files a Skills ticket with write-skills, as write-idea, write-tweak and write-bug file the other kinds. The ticket records the goal in the human's words, and every later check of intent goes back to it.
 
-A Skill ticket lives in the Ideas store with a `skill` mark, as a Tweak carries a `tweak` mark, so no new store or setup is needed. Its skill and coding tickets are its children, each tagged with its kind.
+A Skills ticket lives in the Ideas store with a `skills` mark, as a Tweak carries a `tweak` mark, so no new store or setup is needed. Its skill and coding tickets are its children, each tagged with its kind.
 
 ## The flow
 
@@ -22,7 +22,7 @@ flowchart TD
   GOAL["Human states a goal"]
   PICK{"Bot loads SDLC:<br/>code or skills?"}
   ITB["Idea, Tweak or Bug,<br/>picked and run as today"]
-  FILE["Bot files the Skill ticket<br/>with write-skills"]
+  FILE["Bot files the Skills ticket<br/>with write-skills"]
   PLAN["1. Bot plans with skills-planner:<br/>the map, a ticket per new<br/>or changed skill or code piece,<br/>shown as one graph"]
   HPLAN["Human checks the plan"]
   SKW["2a. Each skill ticket:<br/>bot or a worker writes it<br/>with skill-writing"]
@@ -51,50 +51,50 @@ flowchart TD
 
 The bot judges whether feedback is trivial.
 
-1. **Plan.** Every Skill goes through this step, however small, because the map shows whether another skill relies on what changes. The bot loads skills-planner. It builds the skeleton: which skills exist, which calls which, in what order. It looks for the Project's map at `docs/skill-map.md` in the repo that holds the skills, the same place in every Project, and if it finds one, starts from it and marks what is new, changed or removed. If the map is missing but skills exist, it asks the human whether to make a new map or to point it to the existing one. It then decides the work and files one ticket per piece under the Skill ticket, each one of four kinds: make a new skill, change an existing skill, make a new code piece, or change an existing code piece. A coding ticket is at most a Tweak's size: one area, with no design decision left open. Code that needs a design decision becomes its own Idea that the Skill depends on. The human judges at approval whether the plan holds too much code to be a Skill. It shows the human the whole flow as one mermaid graph, with a short list of what each ticket does. The human and the bot iterate, the bot still following skills-planner, until the human approves. The approved plan is recorded on the Skill ticket and is the go-ahead to build. Tickets don't last, so the build writes the approved map to `docs/skill-map.md` on the Skill's branch, where it merges with the skills it describes.
+1. **Plan.** Every Skills ticket goes through this step, however small, because the map shows whether another skill relies on what changes. The bot loads skills-planner. It builds the skeleton: which skills exist, which calls which, in what order. It looks for the Project's map at `docs/skill-map.md` in the repo that holds the skills, the same place in every Project, and if it finds one, starts from it and marks what is new, changed or removed. If the map is missing but skills exist, it asks the human whether to make a new map or to point it to the existing one. It then decides the work and files one ticket per piece under the Skills ticket, each one of four kinds: make a new skill, change an existing skill, make a new code piece, or change an existing code piece. A coding ticket is at most a Tweak's size: one area, with no design decision left open. Code that needs a design decision becomes its own Idea that the Skills ticket depends on. The human judges at approval whether the plan holds too much code to be a Skills ticket. It shows the human the whole flow as one mermaid graph, with a short list of what each ticket does. The human and the bot iterate, the bot still following skills-planner, until the human approves. The approved plan is recorded on the Skills ticket and is the go-ahead to build. Tickets don't last, so the build writes the approved map to `docs/skill-map.md` on the Skills ticket's branch, where it merges with the skills it describes.
 2. **Build.** Skill tickets (new or changed skill) and coding tickets (new or changed code piece) can run at the same time.
    - **(a) Skills.** The bot writes each skill ticket following skill-writing, the method skill Apiary already has, itself or across workers, whichever suits the size of the change.
    - **(b) Code.** For each coding ticket, the bot launches a code worker with a plain brief, then a code reviewer that checks it against the Project's engineering guides, or common defaults if the Project has none. The code worker fixes the findings and the reviewer checks again, until the bot decides the remaining feedback is trivial.
-3. **Review.** One reviewer, following skill-review, reads all the skills against the approved plan and the Skill ticket, and reports:
+3. **Review.** One reviewer, following skill-review, reads all the skills against the approved plan and the Skills ticket, and reports:
    - **Bad logic:** for example, skill A calls skill B, but skill B doesn't exist.
    - **Overly wordy** text.
    - **Undefined terms.**
    - **Style breaches:** places where the text breaks skill-writing's own advice.
    - **Contradictions,** within a skill or between skills.
-   - **Intent breaches:** places where the skills don't do what the Skill ticket asked for.
+   - **Intent breaches:** places where the skills don't do what the Skills ticket asked for.
 
    The bot fixes the findings it accepts, and the reviewer checks again. This loops until the bot decides the remaining feedback is trivial.
-4. **Final review.** The human reviews the finished skills and code, running A/B tests of their own if they want them, and accepts the Skill or asks for changes.
+4. **Final review.** The human reviews the finished skills and code, running A/B tests of their own if they want them, and accepts the Skills ticket or asks for changes.
 
-A Skill and its child tickets are `draft` until the human approves the plan, then `defined`, `active` while built and `done` when the human accepts. The plan is the only approval before building, and nothing is built on a `draft` Skill. A change of scope after approval returns the Skill to `draft` for the human's approval of the revised plan.
+A Skills ticket and its child tickets are `draft` until the human approves the plan, then `defined`, `active` while built and `done` when the human accepts. The plan is the only approval before building, and nothing is built on a `draft` Skills ticket. A change of scope after approval returns the Skills ticket to `draft` for the human's approval of the revised plan.
 
 ## New skills
 
 | Skill | Status | Role |
 |---|---|---|
-| write-skills | new | Files a Skill ticket with the goal in the human's words. |
+| write-skills | new | Files a Skills ticket with the goal in the human's words. |
 | skills-planner | new | How to draft or update a Project's skill map, file a ticket for each new or changed skill or code piece, and show the whole flow to the human. |
 | skill-review | new | One review of built skills for the six checks above. Reports to whoever launched it and names no caller. |
 | skill-writing | unchanged | The method the bot and its workers follow to write the skills. |
 
-Outside these skills, the workflow files, configure-worktree, teardown-worktree and release gain the Skill kind, with no change to how they handle Ideas, Tweaks and Bugs.
+Outside these skills, the workflow files, configure-worktree, teardown-worktree and release gain the Skills kind, with no change to how they handle Ideas, Tweaks and Bugs.
 
 ## Example: skills-planner's plan for this design
 
-What skills-planner might show the human if this design were itself filed as a Skill. Arrows are calls, numbered in order.
+What skills-planner might show the human if this design were itself filed as a Skills ticket. Arrows are calls, numbered in order.
 
 ```mermaid
 flowchart LR
   BOT["Bot<br/>follows the workflow files<br/>(change)"]
-  WS["write-skills<br/>(new: files Skill tickets)"]
+  WS["write-skills<br/>(new: files Skills tickets)"]
   SP["skills-planner<br/>(new)"]
-  CW["configure-worktree<br/>(change: Skill worktrees)"]
+  CW["configure-worktree<br/>(change: Skills worktrees)"]
   SKW["skill-writing<br/>(unchanged)"]
   SR["skill-review<br/>(new; loads skill-writing)"]
-  TW["teardown-worktree<br/>(change: merges a Skill)"]
-  REL["release<br/>(change: releases a Skill)"]
+  TW["teardown-worktree<br/>(change: merges a Skills ticket)"]
+  REL["release<br/>(change: releases a Skills ticket)"]
 
-  BOT -->|"1. file the Skill"| WS
+  BOT -->|"1. file the Skills ticket"| WS
   BOT -->|"2. plan with the human"| SP
   BOT -->|"3. set up worktrees"| CW
   BOT -->|"4. write the skills,<br/>itself or via workers"| SKW
@@ -105,12 +105,12 @@ flowchart LR
 
 | Ticket | Kind | What it does |
 |---|---|---|
-| write-skills | new skill | Files a Skill ticket with the goal in the human's words. |
+| write-skills | new skill | Files a Skills ticket with the goal in the human's words. |
 | skills-planner | new skill | Plans the map and tickets and shows them to the human. |
 | skill-review | new skill | Reviews the built skills for the six checks. |
-| Workflow files and the bees protocol | change skill | Add the Skill kind, its flow, the `skill` mark and its child tickets. |
-| configure-worktree | change skill | Creates worktrees for a Skill. |
-| teardown-worktree | change skill | Merges an accepted Skill. |
-| release | change skill | Releases a Skill. |
+| Workflow files and the bees protocol | change skill | Add the Skills kind, its flow, the `skills` mark and its child tickets. |
+| configure-worktree | change skill | Creates worktrees for a Skills ticket. |
+| teardown-worktree | change skill | Merges an accepted Skills ticket. |
+| release | change skill | Releases a Skills ticket. |
 
 No code tickets: install.sh already copies every skill folder, so the new skills need no code.
