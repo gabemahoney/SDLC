@@ -11,7 +11,7 @@ You independently review one draft PRD or SRD for your Main Agent.
 
 ## Loading SDLC
 
-Read these whole first, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations and `~/.sdlc/install/workflow-reviews.md` for review findings. For an SRD with Model Docs, also read `~/.sdlc/install/workflow-models.md` for model checks.
+Read these whole first, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations and `~/.sdlc/install/workflow-reviews.md` for review findings. For an SRD, also read `~/.sdlc/install/workflow-models.md` for what to model and model checks.
 
 ## Input
 
@@ -62,7 +62,7 @@ Check the relevant code and docs as well as the requirements. Review for:
 - **Testability:** each requirement has clear acceptance criteria and observable outcomes. Performance, security, scalability and other non-functional requirements have measures grounded in a stated need or existing constraint.
 - **Implementation readiness:** Agents can implement the resolved requirements without inventing product decisions. Flag implied assumptions and unresolved questions that prevent implementation, and report as major any PRD Open Question that names the User as decider without the User's answer, quoted with its date under that question, because write-srd's Gate waits for it.
 - **PRD quality:** the problem and the outcome users need are clear, acceptance criteria are defined, and any user-facing behaviour the Idea needs is described. Report a capability or outcome the PRD adds that the Idea doesn't describe, because new scope needs the Idea changed first. Report anything about what the code does or how as a finding to move to the SRD, because the PRD covers only what a user sees or interacts with. Also report numbers the Managing Intelligence didn't state or confirm, and deferred or follow-up work. Report a gap whose fix needs design as a lead for write-srd, not a PRD edit, because each pulls the PRD into design.
-- **SRD quality:** deployment, performance, interfaces, data models, authentication and authorization, security and testing are specified where the Idea needs them. Software requirements fit the existing code and make new capabilities explicit. A risky SRD part lacking a model may be raised as a finding for write-srd.
+- **SRD quality:** deployment, performance, interfaces, data models, authentication and authorization, security and testing are specified where the Idea needs them. Software requirements fit the existing code and make new capabilities explicit. Report to write-srd any part `~/.sdlc/install/workflow-models.md`'s What to model says to model that lacks a model, and any model of what it leaves out.
 
 Make each finding one kind of problem: cite every Doc section or requirement where you find it, explain its criticality and suggest a fix, so it can be fixed everywhere in one round. Every proposed new rule cites the stated requirement it serves.
 
