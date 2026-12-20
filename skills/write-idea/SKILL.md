@@ -11,7 +11,7 @@ You file an Idea as the first step of the Idea flow, and revise it, including re
 
 ## Loading SDLC
 
-Read these whole first, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-flows.md` for the flows and approvals and `~/.sdlc/install/workflow-intake.md` for intakes and Resolvers.
+Read these whole first, with a file-read tool or shell reads small enough not to be cut, because shells cut long output: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-flows.md` for the flows and approvals, `~/.sdlc/install/workflow-intake.md` for intakes and Resolvers and `~/.sdlc/install/workflow-filing.md` for the rules every ticket-filing skill follows.
 
 ## Input
 
@@ -30,7 +30,7 @@ None: you create or revise an Idea.
 
 ## Steps
 
-1. **Take in and classify the work.** Follow the intake's instructions for input it takes. Otherwise, for new work, when `setting:intake_required` is `yes`, file nothing and return the input as `~/.sdlc/install/workflow-intake.md` says; else, or for a revision, work out the Idea or change with the Managing Intelligence. Check the work against `~/.sdlc/install/workflow-flows.md`'s Flows rule and keep the choices settled under it; when the input reads as a Tweak or Bug, or you would change a settled choice, ask the Managing Intelligence before filing, naming the rule, because the User owns scope. For a Tweak or Bug, file nothing and suggest write-tweak or write-bug. If a `setting:related_projects` scope file places the work in another Project, file nothing and report that Project.
+1. **Take in and classify the work** as `~/.sdlc/install/workflow-filing.md` says.
 2. **File or revise the Idea** as Writes describes, filing a new one with status `draft`.
 3. **Check it** against Idea body, so drift is fixed before approval.
 
@@ -40,11 +40,9 @@ None: you file the Idea yourself.
 
 ## Writes
 
-A new `draft` Idea in the Ideas store, with `## Description` saying what the work is. Keep the link or path the input came from, or a chat message's quoted words as `~/.sdlc/install/workflow-intake.md` says, as a Source Reference, through `protocol:ticket.md`, so write-prd can read the original.
+A new `draft` Idea in the Ideas store, with `## Description` saying what the work is, filed or revised as `~/.sdlc/install/workflow-filing.md` says.
 
-Leave any proposal off a new or revised Idea, such as a design the User suggests without requiring it, as `~/.sdlc/install/workflow.md`'s Proposals rule says, so it doesn't steer planners or builders.
-
-Revise in place, so the body shows only the current direction, and link its history under `## Artifacts`, so it survives. A revision keeps sections other skills own, such as `## Review rounds`, `## Declined findings`, `## Guide exceptions` and `## Retrospective notes`. A revision of an approved Idea's scope, or refiling a Tweak as an Idea, resets its approval and status as `~/.sdlc/install/workflow-flows.md`'s Approvals and acceptance says. To refile a Tweak as an Idea, remove its mark and Thinking Level tag and rewrite its body.
+To refile a Tweak as an Idea, remove its mark and Thinking Level tag and rewrite its body.
 
 ## Retrospective notes
 
@@ -55,7 +53,7 @@ While you work, note under `## Retrospective notes` on your ticket, with evidenc
 
 ## Done
 
-Report the Idea's ID and any proposal, with its source. Suggest the Managing Intelligence approve it, then write-prd.
+Report as `~/.sdlc/install/workflow-filing.md` says. Suggest the Managing Intelligence approve it, then write-prd.
 
 End with Tool feedback, as `~/.sdlc/install/workflow.md` says.
 
