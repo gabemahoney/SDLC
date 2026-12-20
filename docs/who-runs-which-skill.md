@@ -1,7 +1,7 @@
 # SDLC: who runs which skill (b.v38)
 
-- **Managing Intelligence:** starts one Main Agent per skill, and does the git work for Bugs, Tweaks and Skills tickets itself, or starts configure-worktree or teardown-worktree for them. It runs no skill itself except in the Skills flow, where it follows skills-planner.
-- **Main Agent skills that launch no Child Agents:** project-setup, write-idea, write-tweak, write-bug, write-skills, write-skill-file, skill-review, define-bug, research, rcca, model-writer (for during-build checks), configure-worktree, teardown-worktree, release.
+- **Managing Intelligence:** starts one Main Agent per skill, and does the git work for Bugs, Tweaks and Skills tickets itself, or starts configure-worktree or teardown-worktree for them. It runs no skill itself except in the Skills flow, where it follows skills-planner and may hand its edits to a Main Agent.
+- **Main Agent skills that launch no Child Agents:** project-setup, write-idea, write-tweak, write-bug, write-skills, write-skill-file, skill-review, define-bug, research, rcca, model-writer (for during-build checks), configure-worktree, teardown-worktree, release, and skills-planner's edits when the Managing Intelligence hands them over.
 - **Main Agent skills that launch Child Agents:** one diagram each below.
 
 ## write-prd

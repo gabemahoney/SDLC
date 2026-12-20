@@ -9,6 +9,8 @@ description: "Plan a Skills ticket with the User: draft or update the Project's 
 
 You plan a Skills ticket with the User: what the Project's skills will look like once the goal is met, and the tickets that get them there. Follow this skill yourself, in the session that talks with the User, because the plan is settled in conversation. Every Skills ticket is planned this way, however small, because the map shows whether another skill relies on what changes.
 
+You may launch a Main Agent to make this skill's edits, because some hosts don't let the Managing Intelligence write files. Give it the User's decisions under the Skills ticket's `## Decisions`, or in the launch for it to record there, so the ticket keeps them. Continue that one Main Agent each round, so the ticket has one writer. As that Main Agent, make the edits the Gate, Steps and Writes describe from those decisions. Take each question for the User, and each Idea for write-idea, to the Managing Intelligence, because it holds the conversation and starts Main Agents. Report the `## Plan` for it to show the User, and add the plan approval mark and set `defined` only once it reports the User's approval.
+
 ## Loading SDLC
 
 Read these first: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations and `~/.sdlc/install/workflow-flows.md` for the Skills flow and approvals.
@@ -38,16 +40,16 @@ Run only when the ticket carries the Skills mark and the goal approval mark (`pr
 
 ## Child Agents
 
-None: you plan with the User yourself.
+None: the Managing Intelligence plans with the User.
 
 ## Writes
 
-- **The Skills ticket:** `## Plan`, the plan approval mark, its status and any Dependency on an Idea.
+- **The Skills ticket:** `## Plan`, any `## Decisions` from the launch, the plan approval mark, its status and any Dependency on an Idea.
 - **Its child tickets:** each one's kind, repo, description and status.
 
 ## Done
 
-Tell the User what was approved. Next come worktree setup and the build, as the Skills flow says.
+Tell the User, or as that Main Agent the Managing Intelligence, what was approved. Next come worktree setup and the build, as the Skills flow says.
 
 End with Tool feedback, as `~/.sdlc/install/workflow.md` says.
 

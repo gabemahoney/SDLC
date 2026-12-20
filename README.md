@@ -44,7 +44,7 @@ Setup chooses settings, ticket stores and guides with you. If you use Cursor wit
 
 ## Use
 
-Start each skill in a fresh session, passing the ticket ID after intake, except skills-planner, which you follow in your own session; fix-bug and build-tweak can bundle small tickets. Each reports what to run next.
+Start each skill in a fresh session, passing the ticket ID after intake, except skills-planner, which you follow in your own session, though you may hand its edits to a fresh session; fix-bug and build-tweak can bundle small tickets. Each reports what to run next.
 
 - **Idea:** write-idea → write-prd → write-srd → write-plan → configure-worktree → write-epic and develop-epic for each Epic, independent ones at the same time → idea-review.
 - **Tweak** (a change in one area whose behaviour you, or your program manager, have specified): write-tweak → build-tweak.
