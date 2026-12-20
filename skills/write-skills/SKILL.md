@@ -41,6 +41,13 @@ None: you file the ticket yourself.
 
 A new `draft` Skills ticket in the Ideas store, marked as `protocol:ticket.md` says, filed or revised as `~/.sdlc/install/workflow-filing.md` says. File no child tickets, because skills-planner decides the work with the User.
 
+## Retrospective notes
+
+While you work, note under `## Retrospective notes` on your ticket, with evidence, your answers to these questions, because the Managing Intelligence builds the retrospective from them:
+
+- Where did we introduce a quality issue? How could it have been avoided?
+- Where did we take too long and not gain value? How could it have been avoided?
+
 ## Done
 
 Report as `~/.sdlc/install/workflow-filing.md` says. Suggest skills-planner.

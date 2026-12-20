@@ -18,7 +18,7 @@ Each time the SRD becomes `defined`, the Managing Intelligence has one model-wri
 
 The Managing Intelligence merges an accepted Bug or Tweak as `~/.sdlc/install/workflow-worktrees.md`'s Merging Bugs and Tweaks says.
 
-**Skills:** write-skills → skills-planner, until the User approves the plan (`defined`) → the Managing Intelligence's worktree setup, itself or through configure-worktree → the build → skill-review → the User's final review and acceptance (`done`) → the Managing Intelligence's merge → release. The Managing Intelligence follows skills-planner and `skill-writing` itself in this flow, because the plan is settled in conversation with the User and writing skills needs no Main Agent's pipeline.
+**Skills:** write-skills → skills-planner, until the User approves the plan (`defined`) → the Managing Intelligence's worktree setup, itself or through configure-worktree → the build → skill-review → the User's final review and acceptance → the Managing Intelligence's retrospective (`done`) → the Managing Intelligence's merge → release. The Managing Intelligence follows skills-planner and `skill-writing` itself in this flow, because the plan is settled in conversation with the User and writing skills needs no Main Agent's pipeline.
 
 In the build, markdown tickets and coding tickets may run at the same time, each set `active` when its work starts and committed on the Skills ticket's branch. The Managing Intelligence writes each markdown ticket following `skill-writing`, itself or through a Main Agent it launches with that skill and the ticket, whichever suits the size of the change. For each coding ticket it launches a Main Agent with a plain brief in place of a skill, at the Thinking Level it judges the piece needs, naming the ticket and its worktree, then a second one to review the change against `guide:engineering-best-practices.md`. The first fixes the findings and the second checks again, until the Managing Intelligence judges the remaining feedback trivial.
 
@@ -40,12 +40,12 @@ When write-idea revises the scope of an approved Idea, write-tweak that of an ap
 
 ## Managing Intelligence retrospectives
 
-From an Idea's or Tweak's approval or a Bug's filing to its acceptance, watch its work for answers to these questions and note each one, with evidence, under `## Retrospective notes` on the Idea, Tweak or Bug, because you see the whole job and its Main Agents see only their part:
+From an Idea's or Tweak's approval or a Bug's or Skills ticket's filing to its acceptance, watch its work for answers to these questions and note each one, with evidence, under `## Retrospective notes` on the Idea, Tweak, Bug or Skills ticket, because you see the whole job and its Main Agents see only their part:
 
 - Where did we introduce a quality issue? How could it have been avoided?
 - Where did we take too long and not gain value? How could it have been avoided?
 
-Write your notes only while no Main Agent is writing that ticket, so no update is lost. Before setting the Idea, Tweak or Bug `done`, gather its Main Agents' notes from it, its Docs, Plan and Epics, and their Research tickets, and summarize them with your findings under `## Retrospective`, because whoever maintains SDLC consolidates these into SDLC improvements.
+Write your notes only while no Main Agent is writing that ticket, so no update is lost. Before setting the Idea, Tweak, Bug or Skills ticket `done`, gather its Main Agents' notes from it, its Docs, Plan and Epics or its child tickets, and their Research tickets, and summarize them with your findings under `## Retrospective`, because whoever maintains SDLC consolidates these into SDLC improvements.
 
 ## SRD revisions
 

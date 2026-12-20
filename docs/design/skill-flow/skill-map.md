@@ -64,7 +64,7 @@ The bot judges whether feedback is trivial.
    - **Intent breaches:** places where the skills don't do what the Skills ticket asked for.
 
    The bot fixes the findings it accepts, and the reviewer checks again. This loops until the bot decides the remaining feedback is trivial.
-4. **Final review.** The human reviews the finished skills and code, running A/B tests of their own if they want them, and accepts the Skills ticket or asks for changes.
+4. **Final review.** The human reviews the finished skills and code, running A/B tests of their own if they want them, and accepts the Skills ticket or asks for changes. On acceptance the bot writes the ticket's retrospective, as it does for an Idea, Tweak or Bug.
 
 A Skills ticket and its child tickets are `draft` until the human approves the plan, then `defined`, `active` while built and `done` when the human accepts. The plan is the only approval before building, and nothing is built on a `draft` Skills ticket. A change of scope after approval returns the Skills ticket to `draft` for the human's approval of the revised plan.
 
