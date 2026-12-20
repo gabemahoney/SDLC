@@ -4,7 +4,12 @@ Draft for the User's review, before any skill text is written. It adds the Skill
 
 ## Choosing a Skill
 
-A human says they want to achieve a goal. The bot loads SDLC and picks Idea, Tweak, Bug or Skill. It picks Skill if the problem can likely be solved mostly with skills, even with a little code. Anything else is an Idea, Tweak or Bug as today, and an Idea may still change skills as part of its work. An unclear case goes to the human before filing.
+A human says they want to achieve a goal. The bot loads SDLC and first asks one question: is this code or skills?
+
+- **Skills:** the bot files a Skill. A problem that can be treated as a skills problem is one: it is solved mostly by writing or changing skills, even with a little code, whether it fixes a defect, makes a small change or adds something new. Skills here means plain-English text a Project ships or keeps for agents to follow, such as skills, prompts and agent guides.
+- **Code:** the bot picks Idea, Tweak or Bug as today, and an Idea may still change skills as part of its work.
+
+An unclear case goes to the human before filing.
 
 The bot files a Skill ticket with write-skills, as write-idea, write-tweak and write-bug file the other kinds. The ticket records the goal in the human's words, and every later check of intent goes back to it.
 
@@ -15,8 +20,8 @@ A Skill ticket lives in the Ideas store with a `skill` mark, as a Tweak carries 
 ```mermaid
 flowchart TD
   GOAL["Human states a goal"]
-  PICK{"Bot loads SDLC:<br/>Idea, Tweak, Bug or Skill?"}
-  ITB["Idea, Tweak or Bug flow,<br/>as today"]
+  PICK{"Bot loads SDLC:<br/>code or skills?"}
+  ITB["Idea, Tweak or Bug,<br/>picked and run as today"]
   FILE["Bot files the Skill ticket<br/>with write-skills"]
   PLAN["1. Bot plans with skills-planner:<br/>the map, a ticket per new<br/>or changed skill or code piece,<br/>shown as one graph"]
   HPLAN["Human checks the plan"]
@@ -28,8 +33,8 @@ flowchart TD
   FINAL["4. Human's final review"]
 
   GOAL --> PICK
-  PICK -->|"Idea, Tweak or Bug"| ITB
-  PICK -->|"Skill"| FILE
+  PICK -->|"code"| ITB
+  PICK -->|"skills"| FILE
   FILE --> PLAN
   PLAN --> HPLAN
   HPLAN -->|"asks for changes"| PLAN
