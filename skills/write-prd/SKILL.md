@@ -42,7 +42,7 @@ A revision that adds scope the Idea doesn't describe stops and returns to the Ma
 4. **Review the whole draft** for succinctness, product requirements, dropped ideas and the Quality checklist, in that order. Repeat all four checks after changes until a full round changes nothing, so revisions receive the same scrutiny as a first draft.
    - Fold changes into the affected requirements so readers find one current account. Cut superseded text and padding while preserving current requirements, acceptance criteria, supplied edge cases and Managing Intelligence decisions. Only acceptance criteria and summaries may repeat behaviour.
    - State what people need from the product; software design belongs in the SRD.
-   - Mention a dropped idea, including a requirement a revision removes, only under the PRD's `## Progress` or `## Declined findings` or in a history file linked under its `## Artifacts`, never elsewhere, Non-Goals and Open Questions included, because the User said "never include things we dropped". Non-Goals hold only things a reader might expect that aren't in scope.
+   - Mention a dropped idea, including a requirement a revision removes, only under the PRD's `## Progress` or `## Declined findings` or in a history file linked under its `## Artifacts`, never elsewhere, Non-Goals and Open Questions included, because the User wants specs to state only current scope, and a dropped idea mentioned elsewhere reads as scope. Non-Goals hold only things a reader might expect that aren't in scope.
 
 5. **Save the PRD** as `draft`, as described under Writes. Then read the Source References, letting the Idea's approved text win where one conflicts, as `~/.sdlc/install/workflow.md`'s Source Reference term says, and take any proposal, as its Proposals rule says. Record how a proposal's behaviour compares with yours under the PRD's `## Progress`, leaving out its design, because write-srd reads the PRD before taking it. Fold any change in through steps 3 and 4, then save again.
 
@@ -54,11 +54,11 @@ A revision that adds scope the Idea doesn't describe stops and returns to the Ma
 
 ## Writes
 
-Record each waiver of a respected rule once under `## Guide exceptions` on the PRD, stating the rule, what the spec does instead, why and the User's approval, quoted with its date, so later work preserves the decision.
+Record each waiver of a respected rule once under `## Guide exceptions` on the PRD, stating the rule, what the spec does instead, why and the User's approval, with its date and source, so later work preserves the decision.
 
 State behaviour the Idea leaves unchanged as a requirement, not a question for the User. Name the User as decider only for a choice that changes what users or callers get, and give that question enough context to answer without reading the PRD: what changes and the options.
 
-Record the User's answer to an Open Question that names the User as decider under that question, quoted with its date and leaving out any proposal, as `~/.sdlc/install/workflow.md`'s Proposals rule says, and keep both, except as step 4 says for a dropped idea, because write-srd's Gate checks them.
+Record the User's answer to an Open Question that names the User as decider under that question, with its date and source and leaving out any proposal, as `~/.sdlc/install/workflow.md`'s Proposals rule says, and keep both, except as step 4 says for a dropped idea, because write-srd's Gate checks them.
 
 Create or update the Idea's Doc titled `PRD`. Set it `draft` because a new or revised PRD needs approval. Record repaired review findings and any proposal comparison under `## Progress`, and declined or unaddressed ones with their reasons under `## Declined findings`, on the PRD.
 

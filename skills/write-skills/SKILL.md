@@ -7,7 +7,7 @@ description: "File or revise a Skills ticket, for work done mostly by writing or
 
 ## Purpose
 
-You file a Skills ticket as the first step of the Skills flow, and revise it. It records the goal in the User's words, because every later check of intent goes back to it.
+You file a Skills ticket as the first step of the Skills flow, and revise it. It records the goal the User stated, as `~/.sdlc/install/workflow.md`'s Tickets carry the information says, because every later check of intent goes back to it.
 
 ## Loading SDLC
 

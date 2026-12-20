@@ -30,7 +30,7 @@ Also read the Project's code, tests and any linked Research tickets as the work 
 ## Gate
 
 The Idea's PRD is `defined`, because the SRD builds on the approved product requirements. If it isn't, stop and return it to the Managing Intelligence for approval.
-Every PRD Open Question that names the User as decider has the User's answer, quoted with its date under that question, because only the User settles it. Otherwise, stop and report each unanswered one to the Managing Intelligence, which gets the User's answer and has write-prd record it.
+Every PRD Open Question that names the User as decider has the User's answer, with its date and source, under that question, because only the User settles it. Otherwise, stop and report each unanswered one to the Managing Intelligence, which gets the User's answer and has write-prd record it.
 
 ## Steps
 
@@ -48,7 +48,7 @@ Every PRD Open Question that names the User as decider has the User's answer, qu
 4. **Review the whole draft** for succinctness, software obligations, dropped ideas and the Quality checklist, in that order. Repeat after changes until a full round changes nothing, so revisions receive the same scrutiny as a first draft.
    - Fold changes into the affected requirements. Cut superseded text and padding while preserving current SRs, invariants, acceptance criteria, supplied edge cases and Managing Intelligence decisions. Only acceptance criteria and summaries may repeat behaviour; otherwise reference the existing SR.
    - Make each SR a verifiable obligation grounded in the PRD and existing code.
-   - Mention a dropped idea, including a requirement a revision removes, only under the SRD's `## Progress` or `## Declined findings`, because the User said "never include things we dropped".
+   - Mention a dropped idea, including a requirement a revision removes, only under the SRD's `## Progress` or `## Declined findings`, because the User wants specs to state only current scope, and a dropped idea mentioned elsewhere reads as scope.
 
    Save the SRD, then return changed or newly modelled groups to step 3 so models cover the final requirements.
 
@@ -63,7 +63,7 @@ Every PRD Open Question that names the User as decider has the User's answer, qu
 
 ## Writes
 
-Record each waiver of a respected rule once under `## Guide exceptions` on the SRD, stating the rule, what the spec does instead, why and the User's approval, quoted with its date, so later work preserves the decision.
+Record each waiver of a respected rule once under `## Guide exceptions` on the SRD, stating the rule, what the spec does instead, why and the User's approval, with its date and source, so later work preserves the decision.
 
 - **SRD:** create or update the Idea's Doc titled `SRD`, set `draft` because new or revised requirements need approval. Use `## Requirements` for numbered SR groups and their Model Doc links, and each change the Managing Intelligence decides to an earlier accepted Idea's SR or documented software design, naming that SR or doc with its SRD's ID or path, and why, as `~/.sdlc/install/workflow.md`'s Respected rules says, `## Technology and architecture` for choices, reasons and supporting Research links, `## Progress` for repaired review findings and any proposal comparison, and `## Declined findings` for declined or unaddressed review findings with reasons.
 - **Plan:** reset to `draft` when revising the SRD it was built from, with changed SRs and previously active Epics recorded under `## SRD changes` and the paused Epics, or `none`, under `## Paused Epics`.
