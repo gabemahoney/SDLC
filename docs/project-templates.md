@@ -66,6 +66,7 @@ A template can hold any of these. Each takes the same value it would in `project
 | `prd_template` | Absolute path to the PRD layout, such as `/home/you/.sdlc/install/doc-templates/prd.md`. |
 | `new_idea_intake` | Absolute path to the intake for new Ideas. |
 | `new_bug_intake` | Absolute path to the intake for new Bugs. |
+| `new_skills_intake` | Optional absolute path to the intake for new Skills tickets. |
 | `intake_required` | Optional `yes` to make the intakes the only way to file new tickets, or `no` to override a default `yes`. |
 | `resolvers` | An optional `## resolvers` block: one `<kind>: <absolute path>` line per custom or overridden kind; unmapped kinds use shipped resolvers. |
 | `research_location` | Absolute path to the folder for Research tickets and Reports. |

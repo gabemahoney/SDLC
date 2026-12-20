@@ -29,7 +29,7 @@ None: you create or revise a Tweak.
 
 ## Steps
 
-1. **Take in and classify the work** as `~/.sdlc/install/workflow-filing.md` says. write-idea also refiles an existing Tweak that has become an Idea.
+1. **Take in and classify the work** as `~/.sdlc/install/workflow-filing.md` says. If an existing Tweak has become an Idea, suggest write-idea, which refiles it.
 2. **File or revise the Tweak** as Writes describes, filing a new one with status `draft`.
 3. **Check it** against Tweak body, so drift is fixed before approval.
 

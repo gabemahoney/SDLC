@@ -4,7 +4,7 @@ For whoever continues this build. The design is `skill-map.md` beside this file;
 
 ## How to work
 
-- Worktree `/home/horde/projects/sdlc-project/.worktrees/skill-flow/sdlc-main`, branch `skill-flow-design`. Use `git -C <that path>`. Leave `master` and other worktrees alone until the User's final review.
+- Worktree `/home/horde/projects/sdlc-project/worktrees/skill-flow/sdlc-main`, branch `skill-flow-design`; the old `.worktrees/skill-flow/sdlc-main` path is a link to it. Use `git -C <that path>`. Leave `master` and other worktrees alone until the User's final review.
 - Commit and push each piece on this branch. Messages start `skill-flow design: `.
 - Use no SDLC skills to do this work. Write all skill and workflow text by `skills/skill-writing/SKILL.md` in this repo.
 - Never edit installed skills under `~/.claude/skills`.
@@ -22,5 +22,5 @@ Mark each `done` with its commit when pushed.
 
 Pieces 1 to 13 are done and pushed: the three new skills, the workflow files, the bees protocol, project-setup, configure-worktree, teardown-worktree, release, and the lists and user docs. `git log --oneline master..skill-flow-design` shows each commit.
 
-14. One cold, read-only review of all of SDLC for broken hand-offs, contradictions and unclear wording; fix what is accepted.
+14. Done: one cold read-only review ran against `b8d0dbc` and its accepted findings are fixed. The branch has changed since, so run it again if more than wording nits change.
 15. The User's final review. Then merge to `master`, tag `vX.Y.Z` on `origin`, and ask horde_dev_sysadmin to install.

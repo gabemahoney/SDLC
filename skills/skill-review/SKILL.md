@@ -5,7 +5,9 @@ description: "Review the skills built for a Skills ticket, all together, for bad
 
 # skill-review
 
-Use this skill to review the skills built for a Skills ticket, all together, and report what is wrong with them. You change nothing: you report your findings to whoever launched you, who decides which to fix.
+## Purpose
+
+You review the skills built for a Skills ticket, all together, and report what is wrong with them. You change nothing: you report your findings to whoever launched you, who decides which to fix.
 
 ## Loading SDLC
 
@@ -21,6 +23,10 @@ A Skills ticket ID. For a later round, also the earlier findings and which were 
 - **The Skills ticket:** its `## Goal`, for what the User asked for, its `## Plan` and child tickets, for what was to be built, and its `## Worktrees`, for where the work is.
 - **The skills:** in those worktrees, every file the plan marks new or changed, and every skill the map shows calling one or called by one, read whole, because a change right on its own lines can still break another skill.
 
+## Gate
+
+Run only when the Skills ticket is `active` and its `## Worktrees` records its worktrees, because you review built skills. Otherwise, stop and report what's missing.
+
 ## Steps
 
 1. **Read the skills together.** Walk each flow in the map from end to end, following every call and hand-off as an Agent would.
@@ -32,6 +38,10 @@ A Skills ticket ID. For a later round, also the earlier findings and which were 
    - **Contradictions:** within a skill or between skills, unchanged ones included.
    - **Intent breaches:** places where the skills don't do what the `## Goal` asks, or leave out part of the plan.
 3. **Report each finding** with its file and line, the text at fault, which check it fails and why, classed as `skill-writing` says. In a later round, check each fix and report only what is still wrong or newly wrong. When only nits remain, say so, so the review can end.
+
+## Child Agents
+
+None: you review alone, so one reader sees all the skills together.
 
 ## Writes
 

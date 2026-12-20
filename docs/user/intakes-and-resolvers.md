@@ -4,7 +4,7 @@ An **intake** tells write-idea, write-tweak, write-bug or write-skills how to tu
 
 ## Choose files
 
-Set `new_idea_intake` and `new_bug_intake` independently to the chosen file's absolute path in either [settings file](settings.md). The shipped choices are:
+Set `new_idea_intake` and `new_bug_intake` independently to the chosen file's absolute path in either [settings file](settings.md). `new_skills_intake` is optional and does the same for Skills tickets; unset, they use the shipped interview intake. The shipped choices are:
 
 | File under `~/.sdlc/` | Use |
 | --- | --- |

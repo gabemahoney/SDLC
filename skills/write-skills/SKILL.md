@@ -15,13 +15,13 @@ Read these whole first, with a file-read tool or shell reads small enough not to
 
 ## Input
 
-Input of the kind the Skills intake takes, such as a link, or plain text describing the goal unless `setting:intake_required` is `yes`. To revise, the Skills ticket's ID and the changes in any form, because that setting limits only new tickets.
+Input of the kind the intake takes, such as a link, or plain text describing the goal unless `setting:intake_required` is `yes`. To revise, the Skills ticket's ID and the changes in any form, because that setting limits only new tickets.
 
 ## Required Reading
 
 - **Settings:** Project and defaults, for configuration.
 - **Protocols:** your Agent Protocol File (`protocol:agent-claude-code.md`, `protocol:agent-codex.md` or `protocol:agent-cursor.md`) and the Ticket System Protocol File selected by `setting:ticket_system`, for operations.
-- **Intake:** the instructions the Skills intake names, as `~/.sdlc/install/workflow-intake.md` says, for what input it takes and how to prepare the ticket.
+- **Intake:** the instructions `setting:new_skills_intake` names, or `~/.sdlc/install/intakes/interview.md` when it is unset, for what input it takes and how to prepare the ticket.
 
 ## Gate
 
@@ -39,7 +39,7 @@ None: you file the ticket yourself.
 
 ## Writes
 
-A new `draft` Skills ticket in the Ideas store, marked as `protocol:ticket.md` says, filed or revised as `~/.sdlc/install/workflow-filing.md` says. File no child tickets, because skills-planner decides the work with the User.
+A new `draft` Skills ticket in the Ideas store, marked as `protocol:ticket.md` says, filed or revised as `~/.sdlc/install/workflow-filing.md` says. File no child tickets, because skills-planner decides the work with the User. When you revise an approved goal, also set its child tickets `draft`, as `~/.sdlc/install/workflow-flows.md`'s Approvals and acceptance says.
 
 ## Retrospective notes
 
@@ -56,4 +56,4 @@ End with Tool feedback, as `~/.sdlc/install/workflow.md` says.
 
 ## Skills ticket body
 
-`## Goal`: what the User wants to achieve, in their words, and how they will know it is achieved. Leave out which skills change and how, because skills-planner settles that with the User.
+`## Goal`: what the User wants to achieve, in their words. Leave out which skills change and how, because skills-planner settles that with the User.

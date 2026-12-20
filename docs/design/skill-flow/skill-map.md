@@ -41,15 +41,15 @@ flowchart TD
   HPLAN -->|"approves"| SKW
   HPLAN -->|"approves"| CODE
   CODE --> CREV
-  CREV -->|"feedback not trivial"| CODE
-  CREV -->|"feedback trivial"| REV
+  CREV -->|"findings to fix"| CODE
+  CREV -->|"passes"| REV
   SKW --> REV
   REV -->|"feedback not trivial"| FIX
   FIX --> REV
   REV -->|"feedback trivial"| FINAL
 ```
 
-The bot judges whether feedback is trivial.
+The bot judges whether skill-review's feedback is trivial; build-tweak handles its own review.
 
 1. **Plan.** Every Skills ticket goes through this step, however small, because the map shows whether another skill relies on what changes. The bot loads skills-planner. It builds the skeleton: which skills exist, which calls which, in what order. It looks for the Project's map at `docs/skill-map.md` in the repo that holds the skills, the same place in every Project, and if it finds one, starts from it and marks what is new, changed or removed. If the map is missing but skills exist, it asks the human whether to make a new map or to point it to the existing one. It then decides the work and files one ticket per piece under the Skills ticket, each one of four kinds: make a new skill, change an existing skill, make a new code piece, or change an existing code piece. A coding ticket is at most a Tweak's size: one area, with no design decision left open. Code that needs a design decision becomes its own Idea that the Skills ticket depends on. The human judges at approval whether the plan holds too much code to be a Skills ticket. It shows the human the whole flow as one mermaid graph, with a short list of what each ticket does. The human and the bot iterate, the bot still following skills-planner, until the human approves. The approved plan is recorded on the Skills ticket and is the go-ahead to build. Tickets don't last, so the build writes the approved map to `docs/skill-map.md` on the Skills ticket's branch, where it merges with the skills it describes.
 2. **Build.** Markdown tickets (new or changed skill) and coding tickets (new or changed code piece) can run at the same time.

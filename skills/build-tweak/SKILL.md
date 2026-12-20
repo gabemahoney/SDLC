@@ -38,7 +38,7 @@ At any step, if the change needs a design decision or grows past one area, stop 
 
 ## Coding tickets
 
-A coding ticket is a child of a Skills ticket, tagged as `protocol:ticket.md` says, and that tag stands in for the Tweak mark at your Gate. Its worktrees are the ones recorded under `## Worktrees` on its Skills ticket, and one Run may take several coding tickets of one Skills ticket, each committed on its own. Tell your Child Agents to read the coding ticket as their Tweak. If it needs a design decision or grows past one area, stop as for a Tweak, because that code becomes its own Idea. In Done, suggest the next step in the Skills flow.
+A coding ticket is a child of a Skills ticket, tagged as `protocol:ticket.md` says, and that tag stands in for the Tweak mark at your Gate. Its worktrees are the ones recorded under `## Worktrees` on its Skills ticket, and one Run may take several coding tickets of one Skills ticket, each committed on its own and not as a bundle, so they need no bundle record. Tell your Child Agents to read the coding ticket as their Tweak. If it needs a design decision or grows past one area, stop as for a Tweak, because that code becomes its own Idea. In Done, suggest the next step in the Skills flow.
 
 ## Child Agents
 
