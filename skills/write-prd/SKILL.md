@@ -37,7 +37,7 @@ A revision that adds scope the Idea doesn't describe stops and returns to the Ma
 
 2. **Interview the Managing Intelligence.** Settle the problem, outcomes, acceptance criteria, boundaries, edge cases, errors, UI/UX, performance, security and dependencies as the Idea needs. Establish users, operators and deployment constraints that affect the product. Follow dependent decisions only where they change product behaviour. Look up facts; ask the Managing Intelligence for decisions. Finish when they confirm the shared understanding; decisions they leave unresolved become Open Questions.
 
-3. **Write or revise the PRD** using the body sections in `setting:prd_template` and the craft guidance below. Before writing a requirement that needs new code, apply `~/.sdlc/install/workflow-flows.md`'s Flows rule on skills or code.
+3. **Write or revise the PRD** using the body sections in `setting:prd_template` and the craft guidance below.
 
 4. **Review the whole draft** for succinctness, product requirements, dropped ideas and the Quality checklist, in that order. Repeat all four checks after changes until a full round changes nothing, so revisions receive the same scrutiny as a first draft.
    - Fold changes into the affected requirements so readers find one current account. Cut superseded text and padding while preserving current requirements, acceptance criteria, supplied edge cases and Managing Intelligence decisions. Only acceptance criteria and summaries may repeat behaviour.
@@ -56,7 +56,7 @@ A revision that adds scope the Idea doesn't describe stops and returns to the Ma
 
 Record each waiver of a respected rule once under `## Guide exceptions` on the PRD, stating the rule, what the spec does instead, why and the User's approval, quoted with its date, so later work preserves the decision.
 
-State behaviour the Idea leaves unchanged as a requirement, not a question for the User. Name the User as decider only for a choice that changes what users or callers get or an unclear choice of skills or code, and give that question enough context to answer without reading the PRD: what changes and the options.
+State behaviour the Idea leaves unchanged as a requirement, not a question for the User. Name the User as decider only for a choice that changes what users or callers get, and give that question enough context to answer without reading the PRD: what changes and the options.
 
 Record the User's answer to an Open Question that names the User as decider under that question, quoted with its date and leaving out any proposal, as `~/.sdlc/install/workflow.md`'s Proposals rule says, and keep both, because write-srd's Gate checks them.
 

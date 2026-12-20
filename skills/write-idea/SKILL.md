@@ -30,7 +30,7 @@ None: you create or revise an Idea or Tweak.
 
 ## Steps
 
-1. **Take in and classify the work.** Follow the intake's instructions for input it takes. Otherwise, for new work, when `setting:intake_required` is `yes`, file nothing and return the input as `~/.sdlc/install/workflow-intake.md` says; else, or for a revision, work out the Idea or change with the Managing Intelligence. Check the kind you were given and the choice of skills or code against the Flows rule and keep the other choices settled under it; when the input reads as the other kind, the choice of skills or code is unclear, or you would change a settled choice, ask the Managing Intelligence before filing, naming the rule, because the User owns scope. If a `setting:related_projects` scope file places the work in another Project, file nothing and report that Project.
+1. **Take in and classify the work.** Follow the intake's instructions for input it takes. Otherwise, for new work, when `setting:intake_required` is `yes`, file nothing and return the input as `~/.sdlc/install/workflow-intake.md` says; else, or for a revision, work out the Idea or change with the Managing Intelligence. Check the kind you were given against the Flows rule and keep the other choices settled under it; when the input reads as the other kind or you would change a settled choice, ask the Managing Intelligence before filing, naming the rule, because the User owns scope. If a `setting:related_projects` scope file places the work in another Project, file nothing and report that Project.
 2. **File or revise the Idea or Tweak** as Writes describes, filing a new one with status `draft`.
 3. **Check it** against Idea body or Tweak body, so drift is fixed before approval.
 
