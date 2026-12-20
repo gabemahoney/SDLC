@@ -1,6 +1,6 @@
 # SDLC
 
-SDLC turns Ideas, Tweaks and Bugs into reviewed, tested changes using Claude Code, Codex CLI or Cursor CLI. Agents plan the work, build it and hand it back for your acceptance.
+SDLC turns Ideas, Tweaks, Bugs and Skills tickets into reviewed, tested changes using Claude Code, Codex CLI or Cursor CLI. Agents plan the work, build it and hand it back for your acceptance.
 
 ## Requirements
 
@@ -48,12 +48,13 @@ Start each skill in a fresh session, passing the ticket ID after intake; fix-bug
 - **Idea:** write-idea → write-prd → write-srd → write-plan → configure-worktree → write-epic and develop-epic for each Epic, independent ones at the same time → idea-review.
 - **Tweak** (a change in one area whose behaviour you've specified): write-tweak → build-tweak.
 - **Bug:** write-bug → define-bug → fix-bug.
+- **Skills** (work done mostly by writing or changing skills, even with a little code): write-skills → skills-planner, which you approve → the build with skill-writing → skill-review.
 - **Research:** research answers a question with a cited Report, revising it until you accept it.
 - **RCCA:** after a significant problem, rcca lists the problems for you to agree, traces each one with a Five Whys to its root cause anywhere in your stack and proposes corrective actions, each with its costs and owner, for you to accept or reject; it implements none.
 
 When your Project ships or keeps skills, prompts or agent guides for Agents to follow, its writers and reviewers use the `skill-writing` skill for that text in place of the code rules in your engineering and test guides; any rule your guides set for that text, or for every change, still applies.
 
-Read `~/.sdlc/install/workflow.md` and every workflow file it lists, because you run every flow. Before write-idea or write-tweak for new work, follow the [Flows rule](workflow/workflow-flows.md#flows), so its first draft reflects the agreed scope. Approve the Idea before write-prd, and approve the PRD and SRD before planning. Approve a Tweak once and set up its worktrees, yourself or with configure-worktree, before build-tweak, or record `none` under its `## Worktrees` when it changes no repo. Approve again after a revision that changes an Idea's or Tweak's scope, because write-idea or write-tweak removes the earlier approval. Once you approve an SRD with Formal Models, run model-writer on each Model Doc alongside the build, for the model checks that didn't need to pass before coding. Send each violation it reports through write-srd, write-plan and write-epic, and accept the Idea only once every check passes. After implementation and review, test the Idea, Tweak or Bug, write its retrospective and accept it. Then run teardown-worktree, or for a Tweak or Bug merge its branch and remove its worktrees yourself, and run release. Your release guide controls what may ship.
+Read `~/.sdlc/install/workflow.md` and every workflow file it lists, because you run every flow. Before write-idea or write-tweak for new work, follow the [Flows rule](workflow/workflow-flows.md#flows), so its first draft reflects the agreed scope. Approve the Idea before write-prd, and approve the PRD and SRD before planning. Approve a Tweak once and set up its worktrees, yourself or with configure-worktree, before build-tweak, or record `none` under its `## Worktrees` when it changes no repo. Approve again after a revision that changes an Idea's or Tweak's scope, because write-idea or write-tweak removes the earlier approval. For a Skills ticket, approve the plan skills-planner shows you, which is its one approval before the build, and review the finished skills yourself before accepting it. Once you approve an SRD with Formal Models, run model-writer on each Model Doc alongside the build, for the model checks that didn't need to pass before coding. Send each violation it reports through write-srd, write-plan and write-epic, and accept the Idea only once every check passes. After implementation and review, test the Idea, Tweak or Bug, write its retrospective and accept it. Then run teardown-worktree, or for a Tweak or Bug merge its branch and remove its worktrees yourself, and run release. Your release guide controls what may ship.
 
 ## Customize
 

@@ -6,6 +6,8 @@ SDLC fixes each skill's Thinking Level below, so callers resolve the same level 
 project-setup: medium
 write-idea: medium
 write-tweak: medium
+write-skills: medium
+skills-planner: xhigh
 write-bug: medium
 define-bug: high
 fix-bug: medium
@@ -35,6 +37,7 @@ test-review: high
 doc-review: high
 product-manager: high
 skill-writing: high
+skill-review: high
 ```
 
 ## Agents, models and effort

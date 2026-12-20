@@ -1,13 +1,13 @@
 ---
 name: teardown-worktree
-description: "Merge an accepted Idea's, Tweak's or Bug's branch back into each repo's base branch and remove its worktrees and branches. Takes an Idea, Tweak or Bug ID."
+description: "Merge an accepted Idea's, Tweak's, Bug's or Skills ticket's branch back into each repo's base branch and remove its worktrees and branches. Takes an Idea, Tweak, Bug or Skills ticket ID."
 ---
 
 # teardown-worktree
 
 ## Purpose
 
-You merge an accepted Idea's, Tweak's or Bug's branch into each repo's base branch, then remove its worktrees and branches.
+You merge an accepted Idea's, Tweak's, Bug's or Skills ticket's branch into each repo's base branch, then remove its worktrees and branches.
 
 ## Loading SDLC
 
@@ -15,20 +15,20 @@ Read these whole first, with a file-read tool or shell reads small enough not to
 
 ## Input
 
-An Idea, Tweak or Bug ID. For a bundle, any one of its IDs, because each ticket's `## Worktrees` lists every bundled ID.
+An Idea, Tweak, Bug or Skills ticket ID. For a bundle, any one of its IDs, because each ticket's `## Worktrees` lists every bundled ID.
 
 ## Required Reading
 
 - **Settings:** Project and defaults, for configuration.
 - **Protocols:** your Agent Protocol File (`protocol:agent-claude-code.md`, `protocol:agent-codex.md` or `protocol:agent-cursor.md`), `protocol:launcher.md` and `protocol:ticket.md`, for operations.
-- **The Idea's Plan, or the Tweak or Bug:** its `## Worktrees` record, for each repo's worktree, branch and base branch, any bundled tickets, and what earlier Runs already did.
+- **The Idea's Plan, or the Tweak, Bug or Skills ticket:** its `## Worktrees` record, for each repo's worktree, branch and base branch, any bundled tickets, and what earlier Runs already did.
 
 ## Gate
 
 Run only when all of these are true:
 
-- The Idea, Tweak or Bug is `done`, and so is every ticket bundled on its branch, because only accepted work goes back to the base branch. Otherwise, stop and report which isn't.
-- The Idea's Plan or the Tweak or Bug has a `## Worktrees` record. Otherwise, stop and tell the Managing Intelligence, because there is nothing recorded to merge. If it says `none`, change nothing and suggest release, because no repo changed.
+- The Idea, Tweak, Bug or Skills ticket is `done`, and so is every ticket bundled on its branch, because only accepted work goes back to the base branch. Otherwise, stop and report which isn't.
+- The Idea's Plan or the Tweak, Bug or Skills ticket has a `## Worktrees` record. Otherwise, stop and tell the Managing Intelligence, because there is nothing recorded to merge. If it says `none`, change nothing and suggest release, because no repo changed.
 - For a bundle, every bundled ticket's record agrees, as `~/.sdlc/install/workflow-worktrees.md`'s Merging Bugs and Tweaks says. Otherwise, stop and tell the Managing Intelligence which differ.
 - The worktrees still to merge are on their recorded branches, and they and their base checkouts, as `~/.sdlc/install/workflow-worktrees.md`'s Worktrees rule finds them, have no uncommitted changes, because merging could otherwise mix in or lose someone's work. Otherwise, stop and tell the Managing Intelligence which ones aren't.
 - No agent is still working in its worktrees or changing files in their base checkouts, because you remove the one and merge into the other. Otherwise, stop and tell the Managing Intelligence.
@@ -45,7 +45,7 @@ None: you merge and clean up yourself.
 
 ## Writes
 
-- **The Idea's Plan, or each Tweak or Bug on the branch:** under `## Worktrees`, what merged, with each repo's resulting base commit, what was removed, and any conflict, so it can be resolved, a later Run can finish and release finds each ticket's record.
+- **The Idea's Plan, the Skills ticket, or each Tweak or Bug on the branch:** under `## Worktrees`, what merged, with each repo's resulting base commit, what was removed, and any conflict, so it can be resolved, a later Run can finish and release finds each ticket's record.
 - **Repos:** merge commits on the local base branches, and the removed worktrees and branches.
 
 ## Done

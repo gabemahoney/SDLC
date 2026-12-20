@@ -1,13 +1,13 @@
 ---
 name: release
-description: "Release accepted, merged Ideas, Tweaks and Bugs by following the Project's `guide:release-guide.md`, including its permissions and human approvals. Takes Idea, Tweak and Bug IDs."
+description: "Release accepted, merged Ideas, Tweaks, Bugs and Skills tickets by following the Project's `guide:release-guide.md`, including its permissions and human approvals. Takes Idea, Tweak, Bug and Skills ticket IDs."
 ---
 
 # release
 
 ## Purpose
 
-You release accepted, merged Ideas, Tweaks and Bugs by following the Project's release guide, which defines what releasing means and who may authorize each step.
+You release accepted, merged Ideas, Tweaks, Bugs and Skills tickets by following the Project's release guide, which defines what releasing means and who may authorize each step.
 
 ## Loading SDLC
 
@@ -15,13 +15,13 @@ Read these whole first, with a file-read tool or shell reads small enough not to
 
 ## Input
 
-The IDs of the Ideas, Tweaks and Bugs to release, chosen by the Managing Intelligence, plus anything else the Project's guide requires, such as a version.
+The IDs of the Ideas, Tweaks, Bugs and Skills tickets to release, chosen by the Managing Intelligence, plus anything else the Project's guide requires, such as a version.
 
 ## Required Reading
 
 - **Agent:** your Agent Protocol File (`protocol:agent-claude-code.md`, `protocol:agent-codex.md` or `protocol:agent-cursor.md`), for Agent instructions.
 - **Settings and protocol:** Project and default settings, and `protocol:ticket.md`, for ticket operations.
-- **The Ideas, Tweaks and Bugs:** their status, and the `## Worktrees` records on the Tweaks, the Bugs and the Ideas' Plans, for the Gate.
+- **The Ideas, Tweaks, Bugs and Skills tickets:** their status, and the `## Worktrees` records on the Tweaks, the Bugs, the Skills tickets and the Ideas' Plans, for the Gate.
 - **Guidance:** `guide:release-guide.md` and the files it points to, for the release process, permissions and approvals.
 - **User docs:** the README and user guides, for step 3's version statements.
 
@@ -30,8 +30,8 @@ The IDs of the Ideas, Tweaks and Bugs to release, chosen by the Managing Intelli
 Run only when all of these are true:
 
 - The guide defines a release process. Otherwise, stop and suggest project-setup, which helps the Managing Intelligence write it.
-- Each Idea, Tweak and Bug is `done`, because only accepted work ships. Otherwise, stop and name the ones the Managing Intelligence hasn't accepted.
-- The `## Worktrees` record on each Tweak, each Bug and each Idea's Plan shows every repo merged and its worktrees removed, or says `none`, because unmerged work isn't in the release. Otherwise, stop and suggest teardown-worktree, or the Managing Intelligence's merge for a Tweak or Bug.
+- Each Idea, Tweak, Bug and Skills ticket is `done`, because only accepted work ships. Otherwise, stop and name the ones the Managing Intelligence hasn't accepted.
+- The `## Worktrees` record on each Tweak, each Bug, each Skills ticket and each Idea's Plan shows every repo merged and its worktrees removed, or says `none`, because unmerged work isn't in the release. Otherwise, stop and suggest teardown-worktree, or the Managing Intelligence's merge for a Tweak, Bug or Skills ticket.
 - In each repo those `## Worktrees` records name, the branch the guide releases from holds every recorded merge, which, for a record that names no resulting base commit, means its recorded base is that branch, and any checkout that has it checked out has no uncommitted changes to tracked files, so the release holds every recorded merge and no uncommitted work. Otherwise, stop and tell the Managing Intelligence which ones aren't.
 - The guide names the Project's "works with" spot, the one user doc stating which versions of other tools each release works with, or the user docs state no such pairing, because scattered pairings go stale apart. Otherwise, stop and suggest project-setup to name one.
 
@@ -51,10 +51,10 @@ None: you follow the guide yourself.
 
 ## Writes
 
-The files, release artifacts and ticket changes specified by `guide:release-guide.md`, its "works with" spot included. Leave Idea, Tweak and Bug statuses unchanged, because the Managing Intelligence owns them.
+The files, release artifacts and ticket changes specified by `guide:release-guide.md`, its "works with" spot included. Leave Idea, Tweak, Bug and Skills ticket statuses unchanged, because the Managing Intelligence owns them.
 
 ## Done
 
-Report the version released and its commit, the Idea, Tweak and Bug IDs it includes, the IDs of any compatibility check jobs, the work any new gate blocks, whether a schema or record format changed, the prior version to roll back to, anything left incomplete, and the next step from the guide, because whoever coordinates releases needs these to schedule the release and roll it back.
+Report the version released and its commit, the Idea, Tweak, Bug and Skills ticket IDs it includes, the IDs of any compatibility check jobs, the work any new gate blocks, whether a schema or record format changed, the prior version to roll back to, anything left incomplete, and the next step from the guide, because whoever coordinates releases needs these to schedule the release and roll it back.
 
 End with Tool feedback, as `~/.sdlc/install/workflow.md` says.
