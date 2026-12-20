@@ -11,7 +11,7 @@ A human says they want to achieve a goal. The bot loads SDLC and first asks one 
 
 An unclear case goes to the human before filing.
 
-The bot files a Skills ticket with write-skills, as write-idea, write-tweak and write-bug file the other kinds. The ticket records the goal in the human's words, and every later check of intent goes back to it.
+The bot files a Skills ticket with write-skills, as write-idea, write-tweak and write-bug file the other kinds. It takes requests through the Project's existing intake settings, as write-tweak does, so no setting changes. The ticket records the goal in the human's words, and every later check of intent goes back to it.
 
 A Skills ticket lives in the Ideas store with a `skills` mark, as a Tweak carries a `tweak` mark, so no new store or setup is needed. Its markdown and coding tickets are its children, each tagged with its kind.
 
