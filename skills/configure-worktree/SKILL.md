@@ -51,6 +51,6 @@ While you work, note under `## Retrospective notes` on your ticket, with evidenc
 
 ## Done
 
-Report each ticket's ID and worktree paths, or `none`, and suggest the skill that needs them next: write-epic for a new Plan's first `draft` Epic or a `draft` Epic input, develop-epic for another Epic input or if it sent you here, build-tweak for Tweaks or fix-bug for Bugs, one Run for a whole bundle.
+Report each ticket's ID and worktree paths, or `none`, and suggest the skill that needs them next: write-epic for a new Plan's first `draft` Epic or a `draft` Epic input, otherwise develop-epic for an Idea or Epic, build-tweak for Tweaks or fix-bug for Bugs, one Run for a whole bundle.
 
 End with Tool feedback, as `~/.sdlc/install/workflow.md` says.

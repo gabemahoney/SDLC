@@ -7,7 +7,7 @@ description: "Review source changes for Task, Idea, Tweak or Bug IDs and return 
 
 ## Purpose
 
-You review source changes for develop-epic, idea-review or fix-bug, and the whole change in fix-bug's Small or Wording pipeline or a Task whose `## Pipeline` says `single executor` or `wording`, because you are then its only reviewer. Review for build-tweak as in the Small pipeline, reading the Tweak as the Bug.
+You review source changes for a Task, Idea or Bug, and the whole change for a Bug whose current pipeline, recorded under its `## Progress`, is Small or Wording, or a Task whose `## Pipeline` says `single executor` or `wording`, because you are then its only reviewer. Review a Tweak as in the Small pipeline, reading the Tweak as the Bug.
 
 ## Loading SDLC
 
@@ -32,7 +32,7 @@ Run only when the Task, Epic, Idea, Tweak or Bug you're reviewing is `active`, b
 
 ## Steps
 
-1. **Review the source changes and the code around them.** Assess correctness, security and engineering quality against the assignment and engineering guidance. Also review the code that calls the changed code and the code it calls, because a change can break its neighbours without breaking itself. Check each reviewed Subtask's `## Acceptance criteria`, or a Tweak's `## Description`, and report unmet criteria, because they define completion. When you review the whole change, also review its tests and docs against their guides, including docs the change leaves wrong. Review Wording work against the `skill-writing` skill as `~/.sdlc/install/workflow.md`'s Wording work says, and report as a blocker any change other than Wording work and the docs it leaves wrong in a Task whose `## Pipeline` says `wording` or a Bug fixed in fix-bug's Wording pipeline, because it skipped the tests and reviews code gets.
+1. **Review the source changes and the code around them.** Assess correctness, security and engineering quality against the assignment and engineering guidance. Also review the code that calls the changed code and the code it calls, because a change can break its neighbours without breaking itself. Check each reviewed Subtask's `## Acceptance criteria`, or a Tweak's `## Description`, and report unmet criteria, because they define completion. When you review the whole change, also review its tests and docs against their guides, including docs the change leaves wrong. Review Wording work against the `skill-writing` skill as `~/.sdlc/install/workflow.md`'s Wording work says, and report as a blocker any change other than Wording work and the docs it leaves wrong in a Task whose `## Pipeline` says `wording` or a Bug in the Wording pipeline, because it skipped the tests and reviews code gets.
 
 ## Child Agents
 

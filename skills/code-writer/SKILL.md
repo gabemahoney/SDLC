@@ -7,9 +7,9 @@ description: "Implement source changes for assigned Subtask IDs, or Bug or Tweak
 
 ## Purpose
 
-You implement source changes for develop-epic or fix-bug. You also write the regression tests and doc changes in fix-bug's small pipeline, and the tests and docs when your Subtask's Task has a `## Pipeline` saying `single executor`, or only the Wording work and the docs it leaves wrong when it says `wording`, or in fix-bug's Wording pipeline. As a Main Agent's helper, you make exactly the edits it sends, in source, tests or docs, because each comes already worded from an accepted finding.
+You implement source changes for a Subtask, Bug or Tweak. You also write the regression tests and doc changes when your Bug's current pipeline, recorded under its `## Progress`, is Small, and the tests and docs when your Subtask's Task has a `## Pipeline` saying `single executor`, or only the Wording work and the docs it leaves wrong when it says `wording` or your Bug's pipeline is Wording. As a Main Agent's helper, you make exactly the edits it sends, in source, tests or docs, because each comes already worded from an accepted finding.
 
-In build-tweak, work as in fix-bug's small pipeline, reading the Tweak as your Bug, writing the tests `guide:test-guide.md` asks for in place of regression tests, and report any design decision or growth past one area.
+For a Tweak, work as in the Small pipeline, reading the Tweak as your Bug, writing the tests `guide:test-guide.md` asks for in place of regression tests, and report any design decision or growth past one area.
 
 ## Loading SDLC
 
@@ -46,9 +46,9 @@ None: you perform the assigned implementation yourself.
 ## Writes
 
 - Change only source files, plus tests and docs when Purpose gives you them, because other executors own the rest. Leave changes uncommitted, because the Main Agent owns commits. Change a test kept as a ticket in a repo's own ticket store as `protocol:ticket.md ## SDLC records in bees` says, because raw edits skip the ticket system's checks.
-- In fix-bug's small pipeline, write the regression tests before the fix, run them in the environment the Bug reports, and report failing-before and passing-after results, commands, that environment, revisions and coverage limits to fix-bug, so the tests prove they catch the defect.
+- In a Bug's Small pipeline, write the regression tests before the fix, run them in the environment the Bug reports, and report failing-before and passing-after results, commands, that environment, revisions and coverage limits to your Main Agent, so the tests prove they catch the defect.
 - Set each assigned Subtask `active` when starting and `done` when complete, so its status tracks your work.
-- On a Subtask, record only deviations with reasons, unfinished work, and effects on documentation or other work under `## Progress`, so the Main Agent can coordinate what remains. On a Bug, report them to fix-bug instead, because several Child Agents work on one Bug at once and fix-bug records them.
+- On a Subtask, record only deviations with reasons, unfinished work, and effects on documentation or other work under `## Progress`, so the Main Agent can coordinate what remains. On a Bug, report them to your Main Agent instead, because several Child Agents work on one Bug at once and it records them.
 
 ## Done
 

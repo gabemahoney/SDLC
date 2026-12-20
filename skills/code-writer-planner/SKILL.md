@@ -1,13 +1,13 @@
 ---
 name: code-writer-planner
-description: "Write implementation Subtasks for a Task ID during write-epic."
+description: "Write implementation Subtasks for a Task ID."
 ---
 
 # code-writer-planner
 
 ## Purpose
 
-You write source implementation Subtasks for write-epic.
+You write source implementation Subtasks for a Task.
 
 ## Loading SDLC
 
@@ -28,13 +28,13 @@ Also read the Project's code, tests and any linked Research tickets as the work 
 
 ## Gate
 
-Run only when your Task is `draft`, because write-epic is planning its work. Otherwise, stop and report its status.
+Run only when your Task is `draft`, because a Task is planned only while `draft`. Otherwise, stop and report its status.
 
 ## Steps
 
 1. **Plan the implementation.** Ground the source changes in the Task, its requirements and current code. Follow the SRD so execution stays within the agreed design.
 2. **Ask before choosing.** When the SRD leaves open a design choice the Subtasks must commit to, ask your Main Agent, because design choices belong to the Managing Intelligence.
-3. **Write Subtasks.** Create or revise your Subtasks as `draft` children of the Task using the template below. Identify prerequisites so write-epic can order the work. Also report any rule this Task sets up that later Tasks must follow, such as an ordering, a shared resource or an invariant, so your Main Agent can add it to those Tasks.
+3. **Write Subtasks.** Create or revise your Subtasks as `draft` children of the Task using the template below. Identify prerequisites so your Main Agent can order the work. Also report any rule this Task sets up that later Tasks must follow, such as an ordering, a shared resource or an invariant, so your Main Agent can add it to those Tasks.
 4. **Make edits.** When your Main Agent sends edits, apply them to your Subtasks.
 
 ## Child Agents

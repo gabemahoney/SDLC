@@ -7,7 +7,7 @@ description: "Check planned or implemented work against the PRD and SRD for requ
 
 ## Purpose
 
-You review planned or implemented work for write-plan, write-epic, develop-epic and idea-review. The PRD and SRD are the source of truth: your job is to validate that the work conforms to them exactly, with nothing missing and nothing added.
+You review planned or implemented work. The PRD and SRD are the source of truth: your job is to validate that the work conforms to them exactly, with nothing missing and nothing added.
 
 ## Loading SDLC
 
@@ -30,7 +30,7 @@ Also read the Project's code, tests and any linked Research tickets as the work 
 
 Run only when your assigned ticket is in one of these states:
 
-- A Plan is `draft`, `defined`, `active` or `done`, because write-plan can revise a completed Plan.
+- A Plan is `draft`, `defined`, `active` or `done`, because a completed Plan can be revised.
 - An Epic is `draft` for planning review, or `active` or `done` for implementation review.
 - A Task is `active` or `done`.
 - An Idea is `active`.
@@ -39,14 +39,7 @@ Otherwise, stop and report its status.
 
 ## Steps
 
-You're launched at one of five points:
-- By write-plan, to check the Plan it just wrote.
-- By write-epic, to check the Epic it just planned.
-- By develop-epic, to check a Task it just finished.
-- By develop-epic, to check the whole Epic once the Integration gate has passed.
-- By idea-review, to check the Idea.
-
-Do the common checks, then the checks for your point.
+Do the common checks, then the checks for what you were given.
 
 **Common checks, every time:**
 1. **It does what was asked.** Compare the work with the PRD, SRD and acceptance criteria. Flag anything missing, and anything that behaves differently from the requirements.
@@ -55,11 +48,11 @@ Do the common checks, then the checks for your point.
 4. **Surface decisions.** Report product questions, conflicts with the PRD or SRD, and disagreements between executors (for example, the code-writer and a test-writer chose different approaches) to your Main Agent for the Managing Intelligence, because they own expected behaviour and approved requirements.
 
 **Then, depending on what you were given:**
-- **A Plan (from write-plan):** check the Epics together cover every PRD and SRD requirement, without overlapping or adding work the requirements don't ask for.
-- **A planned Epic (from write-epic):** check its Tasks and Subtasks together will meet every acceptance criterion of the Epic, and fit with sibling Epics without overlapping them.
-- **A finished Task (from develop-epic):** check the work fits with the rest of the Epic. Read its other Tasks and any earlier Epics this work touches, and flag anything this Task changes that they rely on, because each Task is reviewed on its own and a clash between them would otherwise go unseen.
-- **A finished Epic (from develop-epic, after the Integration gate):** check the combined work of all its Tasks meets every acceptance criterion of the Epic and covers everything it needs.
-- **An Idea (from idea-review):** check the combined work of all its Epics, or in a later round its commits, against every PRD acceptance criterion and requirement.
+- **A Plan:** check the Epics together cover every PRD and SRD requirement, without overlapping or adding work the requirements don't ask for.
+- **A planned (`draft`) Epic:** check its Tasks and Subtasks together will meet every acceptance criterion of the Epic, and fit with sibling Epics without overlapping them.
+- **A finished Task:** check the work fits with the rest of the Epic. Read its other Tasks and any earlier Epics this work touches, and flag anything this Task changes that they rely on, because each Task is reviewed on its own and a clash between them would otherwise go unseen.
+- **A finished (`active` or `done`) Epic, after its Integration gate:** check the combined work of all its Tasks meets every acceptance criterion of the Epic and covers everything it needs.
+- **An Idea:** check the combined work of all its Epics, or in a later round its commits, against every PRD acceptance criterion and requirement.
 
 Leave full unit and integration suites to your Main Agent, which owns those checks.
 

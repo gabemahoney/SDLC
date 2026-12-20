@@ -7,7 +7,7 @@ description: "Review a Formal Model against its SRD and return findings. Takes M
 
 ## Purpose
 
-You review a Formal Model against its SRD for write-srd before its checker runs.
+You review a Formal Model against its SRD before its checker runs.
 
 ## Loading SDLC
 

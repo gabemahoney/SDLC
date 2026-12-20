@@ -7,7 +7,7 @@ description: "Write or revise an Idea's Product Requirements Document (PRD) from
 
 ## Purpose
 
-You follow write-idea and write the product requirements for write-srd and planning.
+You write an Idea's product requirements for write-srd and planning.
 
 ## Loading SDLC
 

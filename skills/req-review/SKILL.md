@@ -1,6 +1,6 @@
 ---
 name: req-review
-description: "Review one PRD or SRD as a Child Agent and return findings to write-prd or write-srd."
+description: "Review one PRD or SRD as a Child Agent and return findings."
 ---
 
 # req-review
@@ -60,9 +60,9 @@ Check the relevant code and docs as well as the requirements. Review for:
 - **Consistency:** statements agree, terms keep their meanings, and control flows have complete outcomes without unintended gaps or cycles. When an SRD is reviewed, it agrees with the PRD and covers every PRD acceptance criterion.
 - **Completeness:** requirements state the dependencies, assumptions, boundaries and expected behaviour for relevant edge cases and errors. Cover the decisions this change needs in proportion to the Idea.
 - **Testability:** each requirement has clear acceptance criteria and observable outcomes. Performance, security, scalability and other non-functional requirements have measures grounded in a stated need or existing constraint.
-- **Implementation readiness:** Agents can implement the resolved requirements without inventing product decisions. Flag implied assumptions and unresolved questions that prevent implementation, and report as major any PRD Open Question that names the User as decider without the User's answer, quoted with its date under that question, because write-srd's Gate waits for it.
-- **PRD quality:** the problem and the outcome users need are clear, acceptance criteria are defined, and any user-facing behaviour the Idea needs is described. Report a capability or outcome the PRD adds that the Idea doesn't describe, because new scope needs the Idea changed first. Report anything about what the code does or how as a finding to move to the SRD, because the PRD covers only what a user sees or interacts with. Also report numbers the Managing Intelligence didn't state or confirm, and deferred or follow-up work. Report a gap whose fix needs design as a lead for write-srd, not a PRD edit, because each pulls the PRD into design.
-- **SRD quality:** deployment, performance, interfaces, data models, authentication and authorization, security and testing are specified where the Idea needs them. Software requirements fit the existing code and make new capabilities explicit. Report to write-srd any part `~/.sdlc/install/workflow-models.md`'s What to model says to model that lacks a model, and any model of what it leaves out.
+- **Implementation readiness:** Agents can implement the resolved requirements without inventing product decisions. Flag implied assumptions and unresolved questions that prevent implementation, and report as major any PRD Open Question that names the User as decider without the User's answer, quoted with its date under that question, because the SRD waits for it.
+- **PRD quality:** the problem and the outcome users need are clear, acceptance criteria are defined, and any user-facing behaviour the Idea needs is described. Report a capability or outcome the PRD adds that the Idea doesn't describe, because new scope needs the Idea changed first. Report anything about what the code does or how as a finding to move to the SRD, because the PRD covers only what a user sees or interacts with. Also report numbers the Managing Intelligence didn't state or confirm, and deferred or follow-up work. Report a gap whose fix needs design as a lead for the SRD, not a PRD edit, because each pulls the PRD into design.
+- **SRD quality:** deployment, performance, interfaces, data models, authentication and authorization, security and testing are specified where the Idea needs them. Software requirements fit the existing code and make new capabilities explicit. Report any part `~/.sdlc/install/workflow-models.md`'s What to model says to model that lacks a model, and any model of what it leaves out.
 
 Make each finding one kind of problem: cite every Doc section or requirement where you find it, explain its criticality and suggest a fix, so it can be fixed everywhere in one round. Every proposed new rule cites the stated requirement it serves.
 

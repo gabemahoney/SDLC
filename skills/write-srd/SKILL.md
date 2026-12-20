@@ -7,7 +7,7 @@ description: "Write or revise an Idea's Software Requirements Document (SRD) fro
 
 ## Purpose
 
-You follow write-prd and define what the software must do to meet the PRD. The SRD settles technology choices and architecture, contains no code, and feeds planning.
+You define what the software must do to meet the PRD. The SRD settles technology choices and architecture, contains no code, and feeds planning.
 
 ## Loading SDLC
 

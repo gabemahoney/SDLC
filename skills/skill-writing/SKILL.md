@@ -30,6 +30,7 @@ Use this skill to write or review text a Project ships or keeps for Agents to fo
 - Make writers and readers of a handoff agree, and derive checks from stated requirements, so handoffs add no hidden obligations.
 - Make a skill or prompt self-contained: put what the Agent needs to act in it, not behind links to files or web pages other than its inputs, files it already reads and a skill it builds on, and link nothing it doesn't need, such as sources or evidence, because the Agent can't tell whether to read them and either fills its context or skips what it needs.
 - Link a skill you build on rather than copy it, because copies drift. The User's test, from 2026-12-19: "if you would otherwise have to just copy/paste that entire skill into the skill you are writing then yes, link to it."
+- In a called skill, never name or describe the skill that calls it, and keep the call order only in the calling skill, because an Agent reading a caller's name may try to load that skill. State instead what the called skill needs: its inputs, what it hands back and to whom, such as "your Main Agent".
 - Take Project facts as inputs the skill names, not as links to a notes file, so the skill stays general.
 - Name reading the Agent can't avoid, such as its task's inputs, with its purpose, and separate reading needed only in some cases, so each reader loads what it needs.
 
@@ -47,7 +48,7 @@ Check these before you hand back your writing or your review, and after each rev
 
 - [ ] Keep what matters: preservation, scope, current requirements and commands; each rule and lesson guides other cases in the scope the User set, and the text holds no case evidence and tells no one to add any; one project's delivery, host and storage rules stay out of general skills.
 - [ ] Write plainly: an opening that says what the text is for, rules clear on first read, reasons, terminology and "the User", not a name.
-- [ ] Give each rule one home: ownership, consistency with other files, handoffs and reading.
+- [ ] Give each rule one home: ownership, consistency with other files, handoffs and reading; no called skill names or describes its caller.
 - [ ] Self-contained: no documents the Agent must read to act, except files it already reads, its inputs and skills it builds on; Project facts as inputs.
 - [ ] Review with judgement: evidence, flows walked, severity, revision and stopping.
 - [ ] Succinctness: in a separate pass, cut every sentence that repeats another within what one reader sees or carries no rule or reason, and report word counts before and after with a reason for any growth, because text grows with every revision.
