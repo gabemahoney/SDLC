@@ -50,7 +50,7 @@ While you work, note under `## Retrospective notes` on your ticket, with evidenc
 
 ## Done
 
-Report as `~/.sdlc/install/workflow-filing.md` says. Suggest skills-planner.
+Report as `~/.sdlc/install/workflow-filing.md` says. Suggest the User approve the goal, then skills-planner.
 
 End with Tool feedback, as `~/.sdlc/install/workflow.md` says.
 

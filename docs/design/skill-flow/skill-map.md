@@ -23,6 +23,7 @@ flowchart TD
   PICK{"Bot loads SDLC:<br/>code or skills?"}
   ITB["Idea, Tweak or Bug,<br/>picked and run as today"]
   FILE["Bot files the Skills ticket<br/>with write-skills"]
+  HGOAL["Human approves the goal"]
   PLAN["1. Bot plans with skills-planner:<br/>the map, a ticket per new<br/>or changed skill or code piece,<br/>shown as one graph"]
   HPLAN["Human checks the plan"]
   SKW["2a. Each markdown ticket:<br/>a worker writes it<br/>with write-skill-file"]
@@ -35,7 +36,9 @@ flowchart TD
   GOAL --> PICK
   PICK -->|"code"| ITB
   PICK -->|"skills"| FILE
-  FILE --> PLAN
+  FILE --> HGOAL
+  HGOAL -->|"asks for changes"| FILE
+  HGOAL -->|"approves"| PLAN
   PLAN --> HPLAN
   HPLAN -->|"asks for changes"| PLAN
   HPLAN -->|"approves"| SKW
@@ -67,7 +70,7 @@ The bot judges whether skill-review's feedback is trivial; build-tweak handles i
    The bot fixes the findings it accepts, and the reviewer checks again. This loops until the bot decides the remaining feedback is trivial.
 4. **Final review.** The human reviews the finished skills and code, running A/B tests of their own if they want them, and accepts the Skills ticket or asks for changes. On acceptance the bot writes the ticket's retrospective, as it does for an Idea, Tweak or Bug.
 
-A Skills ticket and its child tickets are `draft` until the human approves the plan, then `defined`, `active` while built and `done` when the human accepts. The plan is the only approval before building, and nothing is built on a `draft` Skills ticket. A change of scope after approval returns the Skills ticket to `draft` for the human's approval of the revised plan.
+A Skills ticket and its child tickets are `draft` until the human approves the plan, then `defined`, `active` while built and `done` when the human accepts. The human approves the goal before planning and the plan before building, and nothing is built on a `draft` Skills ticket. A change of scope after approval returns the Skills ticket to `draft` for the human's approval of the revised goal and plan, or of the plan alone.
 
 ## New skills
 

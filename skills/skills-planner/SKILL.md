@@ -26,7 +26,7 @@ A Skills ticket ID.
 
 ## Gate
 
-Run only when the ticket carries the Skills mark (`protocol:ticket.md`) and is `draft`. Otherwise, change nothing and say why. To add or remove a skill or code piece in an approved plan, first set the ticket and its child tickets `draft`, as `~/.sdlc/install/workflow-flows.md`'s Approvals and acceptance says, because the User approved only the plan they saw.
+Run only when the ticket carries the Skills mark (`protocol:ticket.md`), is `draft` and records the User's approval of its goal, because the plan builds on that goal. Otherwise, change nothing and say why. To add or remove a skill or code piece in an approved plan, first set the ticket and its child tickets `draft`, as `~/.sdlc/install/workflow-flows.md`'s Approvals and acceptance says, because the User approved only the plan they saw.
 
 ## Steps
 
@@ -34,7 +34,7 @@ Run only when the ticket carries the Skills mark (`protocol:ticket.md`) and is `
 2. **Draft the map the goal needs.** Show which skills exist, which calls which and in what order, and label each skill new, changed, removed or unchanged against the current map. For each skill you change or remove, check the skills that call it and the ones it calls, and label any that must change with it.
 3. **File the tickets.** File one `draft` child ticket under the Skills ticket for each piece of work, tagged with its kind as `protocol:ticket.md` says: a markdown ticket makes a new skill or changes an existing one, removal included, a coding ticket makes a new code piece or changes an existing one, and a documentation ticket writes a new doc or changes an existing one. File a documentation ticket for each doc the plan's skills leave wrong, because a markdown ticket changes only skill text, and one for the Skills ticket's changelog note in each repo that needs one, as `~/.sdlc/install/workflow.md`'s Changelogs says. Each names the repo it changes and says what its piece does when finished; a coding or documentation ticket says it under `## Description`, as a Tweak does: what will change and how we'll know it's done. Keep tickets from editing the same file, so their writers can work at the same time. Keep a coding ticket to a Tweak's size: one area, with no design decision left open. Code that needs a design decision becomes its own Idea, because this flow gives code no requirements or design step: have write-idea file it, then add a Dependency of the Skills ticket on it, so the build waits until it is `done` and merged.
 4. **Show the plan.** Record it under `## Plan` on the Skills ticket and show it to the User, laid out as Plan layout gives: the map as one mermaid graph of which skill calls which, with each call numbered in order and each skill's label written in its node, not shown by colour, then a table of the tickets. If the plan holds so much code that the work is no longer mostly skills, say so, because the User decides at approval whether it is still a Skills ticket. If they decide it is not, stop and suggest write-idea, which refiles it as an Idea.
-5. **Iterate until the User approves.** For each change the User asks for, revise the map, the tickets and the graph together, and delete tickets the plan no longer needs, reverting their commits and discarding their uncommitted changes, so the worktree holds only planned work. Leave the work of tickets that stay, because a changed ticket's writer builds on it. When the User approves, record the approval on the Skills ticket and set it and its child tickets `defined`, because the approved plan is the go-ahead to build.
+5. **Iterate until the User approves.** For each change the User asks for, revise the map, the tickets and the graph together, and delete tickets the plan no longer needs, reverting their commits and discarding their uncommitted changes, so the worktree holds only planned work. Leave the work of tickets that stay, because a changed ticket's writer builds on it. When the User approves, record the plan's approval on the Skills ticket and set it and its child tickets `defined`, because the approved plan is the go-ahead to build.
 
 ## Child Agents
 
@@ -42,7 +42,7 @@ None: you plan with the User yourself.
 
 ## Writes
 
-- **The Skills ticket:** `## Plan`, the User's approval, its status and any Dependency on an Idea.
+- **The Skills ticket:** `## Plan`, the User's approval of the plan, its status and any Dependency on an Idea.
 - **Its child tickets:** each one's kind, repo, description and status.
 
 ## Done
