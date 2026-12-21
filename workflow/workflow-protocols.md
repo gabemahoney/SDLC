@@ -6,7 +6,7 @@
 
 - `protocol:ticket.md ## Prerequisites`: the ticket system and how to reach the stores.
 - `protocol:ticket.md ## Create or check stores`: the four stores, their child tiers and statuses, including shared Research.
-- `protocol:ticket.md ## SDLC records in bees`: how to keep the records that have no direct equivalent in the ticket system: updating one body section, Dependencies, Associations, Source References, attached files, citing a ticket's file, Thinking Level tags, marking a Tweak, marking a Skills ticket and its child tickets, marking a Skills ticket's goal and plan approvals, deleting a ticket and its links, keeping Research from automatic archival, and changing bees records kept in a repo.
+- `protocol:ticket.md ## SDLC records in bees`: how to keep the records that have no direct equivalent in the ticket system: updating one body section, Dependencies, Associations, Source References, attached files, citing a ticket's file, Thinking Level tags, marking a Tweak, marking a Skills ticket and its child tickets, marking a Skills ticket's goal and plan approvals and a Bug's `xhigh` approval, deleting a ticket and its links, keeping Research from automatic archival, and changing bees records kept in a repo.
 
 Plain operations (create, read, find and update tickets, set status) use the ticket system directly.
 

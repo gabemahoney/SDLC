@@ -56,12 +56,13 @@ Maintain one `defined` Model Doc per SR group, writing only it and attachments o
 - `## Model`: SR group and model.
 - `## Modelling assumptions`: bounds, reductions, history mapping and reasons, distinct from product limits.
 - `## Artifacts`: files and logs.
-- `## Progress`: repairs, deviations with reasons, unfinished coverage, unresolved findings with reasons and effects on other work; as a Child Agent, leave `## Declined findings` to your Main Agent, because it judges review findings.
+- `## Open`: delete each repair once made.
+- `## Progress`: deviations with reasons, unfinished coverage, unresolved findings with reasons and effects on other work; as a Child Agent, leave `## Declined findings` to your Main Agent, because it judges review findings.
 - `## Checks`: clause/phase table with reasons; SRD/model versions, forecasts, measurements, controls, completion, capped runs, unreached checks and violations.
 
 ## Retrospective notes (as a Main Agent)
 
-While you work, note under `## Retrospective notes` on your ticket, with evidence, your answers to these questions, because the Managing Intelligence builds the retrospective from them:
+While you work, note in your ticket's retrospective notes file, with evidence, your answers to these questions:
 
 - Where did we introduce a quality issue? How could it have been avoided?
 - Where did we take too long and not gain value? How could it have been avoided?

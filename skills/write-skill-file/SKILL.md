@@ -20,7 +20,7 @@ A markdown ticket ID.
 ## Required Reading
 
 - **Settings and protocols:** Project and default settings, your Agent Protocol File (`protocol:agent-claude-code.md`, `protocol:agent-codex.md` or `protocol:agent-cursor.md`) and `protocol:ticket.md`, for configuration and operations.
-- **Your markdown ticket:** what its piece does when finished, and `## Decisions`, for any repair.
+- **Your markdown ticket:** what its piece does when finished, and `## Open`, for any repair.
 - **Its Skills ticket:** `## Goal`, for what the User asked for, `## Plan`, for the skills that call yours and the ones it calls, and `## Worktrees`, for where you write.
 - **Guidance:** `guide:engineering-best-practices.md`, for any rule it sets for such text or for every change, and `guide:build-commands.md`, for the tests that load the text.
 - **The text:** the files you change, and each skill the plan shows calling yours or called by it, because their hand-offs must agree with yours.
@@ -31,7 +31,7 @@ Run only when your ticket carries a markdown ticket's tag (`protocol:ticket.md`)
 
 ## Steps
 
-1. **Write.** Set your ticket `active`. Make the change your ticket describes, a new skill, a change to one or its removal, following `skill-writing`, and paraphrase the User's direction rather than paste or cite their chat. Build on the ticket's earlier work, making any repair the newest note under `## Decisions` asks for, because earlier notes are already handled. When the repair changes what your piece does, rewrite your ticket's description of it to match, because later writers and reviewers read the ticket as what was built.
+1. **Write.** Set your ticket `active`. Make the change your ticket describes, a new skill, a change to one or its removal, following `skill-writing`, and paraphrase the User's direction rather than paste or cite their chat. Build on the ticket's earlier work, making each repair under `## Open` and deleting it once made. When the repair changes what your piece does, rewrite your ticket's description of it to match, because later writers and reviewers read the ticket as what was built.
 2. **Keep to your ticket.** When a file outside your ticket must change for your text to hold, report it and leave it, because each ticket owns its own files so writers can work at the same time, and the Managing Intelligence decides work outside your ticket.
 3. **Check.** Run the tests that load the text you changed, as `guide:build-commands.md` gives them, because code that loads text treats it as data. Report a failure outside your ticket's files without fixing it and leave your changes uncommitted, because other writers' half-done files share the worktree and the Managing Intelligence commits each ticket's files.
 
@@ -42,11 +42,11 @@ None: you write the text yourself.
 ## Writes
 
 - **Repos:** your files, left uncommitted.
-- **Your markdown ticket:** any description step 1 rewrote, and under `## Progress`, the files you changed, any departure from the ticket with its reason, each file step 2 reported and each failure step 3 reported. Leave it `active`, because the Managing Intelligence sets it `done`.
+- **Your markdown ticket:** any description step 1 rewrote, and under `## Progress`, kept current, the files you changed, any departure from the ticket with its reason, each file step 2 reported and each failure step 3 reported. Leave it `active`, because the Managing Intelligence sets it `done`.
 
 ## Retrospective notes
 
-While you work, note under `## Retrospective notes` on your ticket, with evidence, your answers to these questions, because the Managing Intelligence builds the retrospective from them:
+While you work, note in your ticket's retrospective notes file, with evidence, your answers to these questions:
 
 - Where did we introduce a quality issue? How could it have been avoided?
 - Where did we take too long and not gain value? How could it have been avoided?

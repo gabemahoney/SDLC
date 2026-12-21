@@ -21,7 +21,7 @@ A Bug ID, or several as `~/.sdlc/install/workflow-flows.md`'s Bundles rule descr
 
 - **Settings:** Project and defaults, for configuration.
 - **Protocols:** your Agent Protocol File (`protocol:agent-claude-code.md`, `protocol:agent-codex.md` or `protocol:agent-cursor.md`), `protocol:launcher.md` and `protocol:ticket.md`, for operations.
-- **Bug and its Dependencies:** for the report, reproduction, decisions and progress. The Bug's `## Reproduction` names the repos the fix is likely to change, its `## Worktrees` holds any worktrees and merge conflict recorded earlier, and its `thinking_level` tag, the highest in a bundle, is the level you launch `code-writer`, `test-writer` and `doc-writer` at, capped at `high` except as `~/.sdlc/install/workflow-agents.md`'s Thinking Levels allows.
+- **Bug and its Dependencies:** for the report, reproduction and progress. The Bug's `## Reproduction` names the repos the fix is likely to change, its `## Worktrees` holds any worktrees and merge conflict recorded earlier, and its `thinking_level` tag, the highest in a bundle, is the level you launch `code-writer`, `test-writer` and `doc-writer` at, capped at `high` except as `~/.sdlc/install/workflow-agents.md`'s Thinking Levels allows.
 - **Guidance:** `guide:engineering-best-practices.md`, `guide:test-guide.md`, `guide:doc-writing-guide.md`, `guide:build-commands.md` and `guide:release-guide.md` for implementation, reviews, checks and commits in each affected repo.
 
 ## Gate
@@ -33,7 +33,7 @@ Run only when all of these are true:
 
 ## Steps
 
-1. **Start or resume.** Set the Bug `active`. If the Managing Intelligence has noted under `## Decisions` what's still wrong after an earlier fix, fix that on top of the earlier commits. Resolve any merge conflict recorded in the Bug's `## Worktrees` on the Bug's branch, because the Managing Intelligence can't merge until it's gone. Before committing work left by an interrupted Run, have it reviewed.
+1. **Start or resume.** Set the Bug `active`. Build on any earlier fix's commits. Resolve any merge conflict recorded in the Bug's `## Worktrees` on the Bug's branch, because the Managing Intelligence can't merge until it's gone. Before committing work left by an interrupted Run, have it reviewed.
 
 2. **Set up worktrees** for each repo the fix changes, now or later, as `~/.sdlc/install/workflow-worktrees.md`'s Worktrees rule says.
 
@@ -45,7 +45,7 @@ Run only when all of these are true:
 
    **Run the commit check yourself** for every code folder the fix changed, as the Checks rule says. Send failures back through your pipeline until it passes.
 
-6. **Test the fix.** Rerun every scenario under `## Reproduction` and every noted failure, in the environment the Bug reports, to check the Bug is gone, then pass the Integration gate.
+6. **Test the fix.** Rerun every scenario under `## Reproduction`, in the environment the Bug reports, to check the Bug is gone, then pass the Integration gate.
 
 7. **Commit** in each worktree the fix changed.
 
@@ -64,7 +64,7 @@ Your Bugs are the only tickets you change, except each other bundled Bug's `## W
 
 ## Retrospective notes
 
-While you work, note under `## Retrospective notes` on your ticket, with evidence, your answers to these questions, because the Managing Intelligence builds the retrospective from them:
+While you work, note in your ticket's retrospective notes file, with evidence, your answers to these questions:
 
 - Where did we introduce a quality issue? How could it have been avoided?
 - Where did we take too long and not gain value? How could it have been avoided?
@@ -74,7 +74,7 @@ While you work, note under `## Retrospective notes` on your ticket, with evidenc
 Report each Bug's ID, each worktree's path, branch and commit, and unaddressed findings with reasons.
 
 - If you stopped before committing, say what you need, and suggest re-running fix-bug once it's settled.
-- Otherwise, suggest the Managing Intelligence test the fix in its worktrees, then accept and merge it, or note what's still wrong under `## Decisions` and run fix-bug again, as `~/.sdlc/install/workflow-flows.md`'s Bug flow describes.
+- Otherwise, suggest the Managing Intelligence test the fix in its worktrees, then accept and merge it, or add what's still wrong to `## Reproduction` and run fix-bug again, as `~/.sdlc/install/workflow-flows.md`'s Bug flow describes.
 
 End with Tool feedback, as `~/.sdlc/install/workflow.md` says.
 
@@ -84,7 +84,7 @@ For each finding from code-review, test-review or doc-review:
 
 - **Fix it:** return it to the executor that owns the files, or to your helper, as `~/.sdlc/install/workflow-agents.md`'s Child Agents rule says.
 - **Decline it:** use your judgement to decline findings that are minor or trivial and break no respected rule, and record each one with its reason under `## Declined findings` and in the Done report.
-- **Ask the Managing Intelligence:** for expected behaviour, or conflicts with the Bug's report and decisions, because those are theirs to decide, and for the User's decision on a respected-rule departure you don't fix.
+- **Ask the Managing Intelligence:** for expected behaviour, or conflicts with the Bug's report, because those are theirs to decide, and for the User's decision on a respected-rule departure you don't fix.
 
 ## Fix pipelines
 
@@ -97,7 +97,7 @@ If fixes stop making progress, stop for the Managing Intelligence, so a stuck fi
 
 ## Regression evidence
 
-In the docs-only and Wording pipelines, and for any scenario or noted failure only Wording work fixes, unless code that loads the text shows it or a Guidance Document rule requires a test, step 6's rerun of the reproduction is the evidence, because tests can't show text is clear. Have any Agent the rerun starts load the fixed text from the worktree the way the Bug reports, such as through the worktree's skills folder, or by naming the file when the defect isn't in how the text is found or loaded, because an installed copy still holds the old text and replacing it changes other sessions. Repeat the rerun for a defect seen in only some runs as many times as `## Reproduction` records, or as the Managing Intelligence says when it records none, because one good run can't show it's gone. Otherwise, each scenario under `## Reproduction` and each failure noted under `## Decisions` needs an automated regression test that fails before the fix and passes after it, run in the environment the Bug reports, such as the same tool, shell or process, because a passing test alone doesn't prove it catches the defect and a cleaner environment can pass while the defect remains. For a flaky test, repeat the flake measurement under `## Reproduction` on the fixed code, with the same run count and environment, and expect no failures, because one passing run can't show a flake is gone. If you can't get this evidence, ask the Managing Intelligence what verification is enough.
+In the docs-only and Wording pipelines, and for any scenario only Wording work fixes, unless code that loads the text shows it or a Guidance Document rule requires a test, step 6's rerun of the reproduction is the evidence, because tests can't show text is clear. Have any Agent the rerun starts load the fixed text from the worktree the way the Bug reports, such as through the worktree's skills folder, or by naming the file when the defect isn't in how the text is found or loaded, because an installed copy still holds the old text and replacing it changes other sessions. Repeat the rerun for a defect seen in only some runs as many times as `## Reproduction` records, or as the Managing Intelligence says when it records none, because one good run can't show it's gone. Otherwise, each scenario under `## Reproduction` needs an automated regression test that fails before the fix and passes after it, run in the environment the Bug reports, such as the same tool, shell or process, because a passing test alone doesn't prove it catches the defect and a cleaner environment can pass while the defect remains. For a flaky test, repeat the flake measurement under `## Reproduction` on the fixed code, with the same run count and environment, and expect no failures, because one passing run can't show a flake is gone. If you can't get this evidence, ask the Managing Intelligence what verification is enough.
 
 ## Integration gate
 

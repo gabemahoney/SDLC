@@ -31,7 +31,7 @@ None: you create or revise a Skills ticket.
 
 1. **Take in and classify the work** as `~/.sdlc/install/workflow-filing.md` says.
 2. **File or revise the Skills ticket** as Writes describes.
-3. **Check it** against Skills ticket body, so drift is fixed before planning.
+3. **Check it** against Skills ticket body and `~/.sdlc/install/workflow.md`'s Tickets carry the information, so drift and history are fixed before the User approves the goal.
 
 ## Child Agents
 
@@ -43,7 +43,7 @@ A new `draft` Skills ticket in the Ideas store, marked as `protocol:ticket.md` s
 
 ## Retrospective notes
 
-While you work, note under `## Retrospective notes` on your ticket, with evidence, your answers to these questions, because the Managing Intelligence builds the retrospective from them:
+While you work, note in your ticket's retrospective notes file, with evidence, your answers to these questions:
 
 - Where did we introduce a quality issue? How could it have been avoided?
 - Where did we take too long and not gain value? How could it have been avoided?

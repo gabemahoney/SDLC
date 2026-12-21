@@ -60,11 +60,11 @@ State behaviour the Idea leaves unchanged as a requirement, not a question for t
 
 Record the User's answer to an Open Question that names the User as decider under that question, with its date and leaving out any proposal, as `~/.sdlc/install/workflow.md`'s Proposals rule says, and keep both, except as step 4 says for a dropped idea, because write-srd's Gate checks them.
 
-Create or update the Idea's Doc titled `PRD`. Set it `draft` because a new or revised PRD needs approval. Record repaired review findings and any proposal comparison under `## Progress`, and declined or unaddressed ones with their reasons under `## Declined findings`, on the PRD.
+Create or update the Idea's Doc titled `PRD`. Set it `draft` because a new or revised PRD needs approval. Record any proposal comparison under `## Progress`, and declined or unaddressed review findings with their reasons under `## Declined findings`, on the PRD.
 
 ## Retrospective notes
 
-While you work, note under `## Retrospective notes` on your ticket, with evidence, your answers to these questions, because the Managing Intelligence builds the retrospective from them:
+While you work, note in your ticket's retrospective notes file, with evidence, your answers to these questions:
 
 - Where did we introduce a quality issue? How could it have been avoided?
 - Where did we take too long and not gain value? How could it have been avoided?

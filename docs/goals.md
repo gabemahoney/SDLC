@@ -47,7 +47,7 @@ Write and review every change to SDLC's instruction text with the shipped `skill
 
 ### Handoffs and delegation
 
-- Use ticket IDs as inputs and keep findings, decisions, progress and handoffs on the affected tickets, so later Agents have one durable record.
+- Use ticket IDs as inputs and keep the work's current state on the affected tickets, with no change log, so later Agents have one durable record.
 - Delegate for independence, scale or parallel work, with the Child Agents contract below, so each launch has a purpose and lifecycle.
 - Give parallel writers distinct files and return revisions to the original planner, so work avoids conflicts and keeps its planning context.
 - Make Main Agents own combined checks and executors own targeted checks, so validation has an owner at each level.

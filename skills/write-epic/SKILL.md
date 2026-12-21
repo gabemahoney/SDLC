@@ -61,11 +61,11 @@ Start each planner fresh for each Task and reuse it for edits to its Subtasks, s
 - **Tasks:** children of the Epic in the Plans store. New and revised Tasks start `draft`. Each gets a `thinking_level:<label>` tag. Record Dependencies so execution follows the required order.
 - **Subtasks:** planners, or you for a single-executor or wording Task, write them as `draft` children of their Tasks, using the planners' Subtask templates. You review them and set them `defined` in step 2. Record Dependencies so execution follows the required order.
 - **Revised work:** reset affected Tasks and Subtasks to `draft`, even if previously `active` or `done`, so develop-epic executes the revised work. Have planners revise the Subtasks. Delete obsolete unimplemented work.
-- **The Epic and its draft children:** set to `defined` in step 5. Record unfinished writing under `## Progress` on the Epic, so a later Run can resume it. Record repaired review findings under `## Progress`, and declined or unaddressed ones with reasons under `## Declined findings`, on the Task or Epic they concern.
+- **The Epic and its draft children:** set to `defined` in step 5. Record unfinished writing under `## Progress` on the Epic, so a later Run can resume it. Record declined or unaddressed review findings with reasons under `## Declined findings` on the Task or Epic they concern.
 
 ## Retrospective notes
 
-While you work, note under `## Retrospective notes` on your ticket, with evidence, your answers to these questions, because the Managing Intelligence builds the retrospective from them:
+While you work, note in your ticket's retrospective notes file, with evidence, your answers to these questions:
 
 - Where did we introduce a quality issue? How could it have been avoided?
 - Where did we take too long and not gain value? How could it have been avoided?

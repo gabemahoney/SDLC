@@ -15,12 +15,12 @@ Read `~/.sdlc/install/workflow.md` first, for shared rules, settings and file lo
 
 ## Input
 
-A Skills ticket ID, and word when the round is a later one.
+A Skills ticket ID, and, in a later round, word of that and of the repairs made.
 
 ## Required Reading
 
 - **Protocols:** your Agent Protocol File (`protocol:agent-claude-code.md`, `protocol:agent-codex.md` or `protocol:agent-cursor.md`) and `protocol:ticket.md`, for operations.
-- **The Skills ticket:** its `## Goal`, for what the User asked for, its `## Plan` and child tickets, for what was to be built, its `## Worktrees`, for where the work is, and in a later round its `## Progress` and `## Declined findings`, for what was repaired and declined.
+- **The Skills ticket:** its `## Goal`, for what the User asked for, its `## Plan` and child tickets, for what was to be built, its `## Worktrees`, for where the work is, and in a later round its `## Declined findings`, for what was declined.
 - **The skills:** in those worktrees, every file the plan labels new or changed, and every skill the map shows calling one or called by one, because a change right on its own lines can still break another skill.
 
 ## Gate
@@ -49,7 +49,7 @@ Only your retrospective notes: your findings go in your report.
 
 ## Retrospective notes
 
-While you work, note under `## Retrospective notes` on your ticket, with evidence, your answers to these questions, because the Managing Intelligence builds the retrospective from them:
+While you work, note in your ticket's retrospective notes file, with evidence, your answers to these questions:
 
 - Where did we introduce a quality issue? How could it have been avoided?
 - Where did we take too long and not gain value? How could it have been avoided?
