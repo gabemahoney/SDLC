@@ -56,8 +56,8 @@ Maintain one `defined` Model Doc per SR group, writing only it and attachments o
 - `## Model`: SR group and model.
 - `## Modelling assumptions`: bounds, reductions, history mapping and reasons, distinct from product limits.
 - `## Artifacts`: files and logs.
-- `## Open`: delete each repair once made.
-- `## Progress`: deviations with reasons, unfinished coverage, unresolved findings with reasons and effects on other work; as a Child Agent, leave `## Declined findings` to your Main Agent, because it judges review findings.
+- `## Open`: repairs, unfinished coverage and unresolved findings with reasons, each deleted once settled.
+- `## Progress`: deviations with reasons and effects on other work; as a Child Agent, leave `## Declined findings` to your Main Agent, because it judges review findings.
 - `## Checks`: clause/phase table with reasons; SRD/model versions, forecasts, measurements, controls, completion, capped runs, unreached checks and violations.
 
 ## Retrospective notes (as a Main Agent)

@@ -52,7 +52,7 @@ Run only when all of these are true:
 
 ## Child Agents
 
-Use the Task pipeline and Integration gate for sequencing. Before sending an executor or your helper a repair, reopen each `done` Subtask the repair concerns: add the repair to that Subtask's `## Progress` and set it `active`, so the Child Agent's Gate admits it. The Child Agent sets it `done` again. Reopen only Subtasks of a Task not yet committed, because each Task gets one commit; send any other repair through a fix Task.
+Use the Task pipeline and Integration gate for sequencing. Before sending an executor or your helper a repair, reopen each `done` Subtask the repair concerns: list the repair under that Subtask's `## Open` and set it `active`, so the Child Agent's Gate admits it. The Child Agent deletes the item once made and sets it `done` again. Reopen only Subtasks of a Task not yet committed, because each Task gets one commit; send any other repair through a fix Task.
 
 Start each executor fresh for each Task and reuse it for that Task's fix rounds, so it keeps its knowledge. Reviewers start and are retained as `~/.sdlc/install/workflow-agents.md`'s Child Agents rule says.
 

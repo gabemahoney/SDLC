@@ -15,7 +15,7 @@ Read `~/.sdlc/install/workflow.md` first, for shared rules, settings and file lo
 
 ## Input
 
-A Skills ticket ID, and, in a later round, word of that and of the repairs made.
+A Skills ticket ID and, in a later round, the repairs made.
 
 ## Required Reading
 

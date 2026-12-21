@@ -49,7 +49,7 @@ Start both fresh each Run and reuse them for its fix rounds, so they keep their 
 
 ## Writes
 
-No Child Agent writes the Tweak, because you record what they report. Keep its `## Progress`, `## Checks` and `## Declined findings` current, and a coding ticket's `## Description` as Coding tickets says, and answer the questions in `~/.sdlc/install/workflow-flows.md`'s Managing Intelligence retrospectives with evidence in the Tweak's retrospective notes file, because the Managing Intelligence builds the retrospective from them.
+No Child Agent writes the Tweak, because you record what they report. Keep its `## Open`, `## Progress`, `## Checks` and `## Declined findings` current, and a coding ticket's `## Description` as Coding tickets says, and answer the questions in `~/.sdlc/install/workflow-flows.md`'s Managing Intelligence retrospectives with evidence in the Tweak's retrospective notes file, because the Managing Intelligence builds the retrospective from them.
 
 ## Done
 
