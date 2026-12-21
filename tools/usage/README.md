@@ -1,12 +1,14 @@
 # SDLC usage collector
 
-Builds one row per SDLC skill run from records that already exist on a box, so token use can be
-compared with results. Read-only: it reads agent-director rows, worker transcripts and, optionally,
-bees tickets, and writes only its own output folder. Python 3 standard library; nothing to install.
+Builds one row per SDLC skill run, and one per orchestrator bot session, from records that already
+exist on a box, so token use can be compared with results. Read-only: it reads agent-director rows,
+worker and bot transcripts, CSCB's `config.json` and, optionally, bees tickets, and writes only its
+own output folder. Python 3 standard library; nothing to install.
 
 ```
-tools/usage/sdlc_usage.py collect [--out DIR] [--box NAME] [--no-quality] [--skills-dir DIR]
+tools/usage/sdlc_usage.py collect [--out DIR] [--box NAME] [--no-quality] [--skills-dir DIR] [--cscb-config FILE]
 tools/usage/sdlc_usage.py report  [--out DIR] [--input FILE...] [--prices FILE] [--summary FIELDS]
+tools/usage/sdlc_usage.py report  [--out DIR] [--input FILE...] [--prices FILE] --over [USD] [--since HOURS]
 ```
 
 `DIR` defaults to `~/.local/share/sdlc-usage`. Run `collect` as the user whose agents it reads,
@@ -36,7 +38,22 @@ same key are replaced, and rows agent-director has since expired are kept.
 5. Quality (skipped with `--no-quality`): for each named ticket, its type, status and tags, the
    last idea-review round under `## Review rounds`, counts of `## Declined findings` and `## Open`
    items; Bugs filed after the run that mention the ticket's bee (`bugs_mentioning_after`); and
-   `review_launches`, the review and product-manager Child Agents the run launched.
+   `review_launches`, the review and product-manager Child Agents the run launched. A ticket bees
+   doesn't return is listed in `tickets_not_found`, never as a null entry. With `--no-quality`, each
+   row keeps the quality an earlier collect found.
+6. Orchestrator sessions: each CSCB persona session becomes a row with skill `orchestrator` and
+   `bot` = persona, keyed `box:orchestrator:<session id>`. Sessions come from the persona rows'
+   current and prior transcripts (`cscb_*` rows) and from the persona working directories inside
+   the Claude config dirs `--cscb-config` names (default
+   `~/.config/claude-slack-channel-bots/config.json`; only config dirs, persona names and working
+   directories are read). A session copied to several folders counts once, as its largest copy, and
+   a session a worker row owns stays the worker's. `children` holds the runs the persona launched
+   during the session; their cost is in their own rows. `skill_source` is `scan` for a session no
+   persona row names, which may be someone else's session in that folder.
+7. `wake_rewrites` (Claude only): requests that came after the cache expired (5 minutes after the
+   same transcript's previous response, or 1 hour when its latest cache write used the 1-hour
+   cache) and wrote more cache than they read, rewriting the prefix; `wake_rewrite_tokens` is what
+   they wrote.
 
 ## Files
 
@@ -55,12 +72,28 @@ price of the same tokens, for comparing routes. `cc_cost_usd` is Claude Code's o
 parts only). `--summary skill,model,effort` groups runs. `--input a.jsonl b.jsonl` reads several
 boxes' rows.
 
+## Hourly over-budget check
+
+`report --over [USD]` prints one line per run whose list cost exceeds USD (default 300) and that is
+live or ended in the last `--since` hours (default 24; 0 for all): box, bot, Project, skill,
+tickets, root instance (with `/<session id prefix>` for an orchestrator session), live or ended, list cost, elapsed time and children. Live runs come first,
+newest first, then ended runs, costliest first, then one total line. A cost ending in `+` has an
+unpriced part. It prints `none` when no run qualifies, and exits 0 either way.
+
+Hourly, from a checkout of this repo (a warm `collect --no-quality` takes about 15 s on dev2; run a
+full `collect` at least daily for quality):
+
+```
+0 * * * * python3 -I <checkout>/tools/usage/sdlc_usage.py collect --no-quality >/dev/null && python3 -I <checkout>/tools/usage/sdlc_usage.py report --over 300
+```
+
 ## Tests
 
 `python3 -I -m unittest discover -s tools/usage/tests`
 
 ## Limits
 
+- A long-lived orchestrator session is one row, so its cost grows until the persona restarts.
 - Cursor and Droid workers have no usage in their records: their rows count them in `children`
   and `unpriced_agents` but not in tokens.
 - Transcripts deleted or rotated before a collect are lost; agent-director keeps finished rows only

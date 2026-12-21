@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Read-only collector of token use per SDLC skill run (b.cho). Python 3 stdlib only.
 
-  sdlc_usage.py collect [--out DIR] [--box NAME] [--no-quality] [--skills-dir DIR]
-  sdlc_usage.py report  [--out DIR] [--prices FILE] [--summary FIELD[,FIELD]]
+  sdlc_usage.py collect [--out DIR] [--box NAME] [--no-quality] [--skills-dir DIR] [--cscb-config FILE]
+  sdlc_usage.py report  [--out DIR] [--prices FILE] [--summary FIELD[,FIELD]] [--over [USD] [--since HOURS]]
 
-collect reads agent-director rows, worker transcripts (Claude Code JSONL, Codex rollouts) and,
-optionally, bees tickets, and merges one row per root run into DIR/runs.jsonl and one row per
-worker into DIR/workers.jsonl. It never writes anywhere else and never reads process environments
-or credential files. report prices the rows with prices.json and prints CSV. See README.md.
+collect reads agent-director rows, worker and orchestrator transcripts (Claude Code JSONL, Codex
+rollouts) and, optionally, bees tickets, and merges one row per root run or orchestrator session
+into DIR/runs.jsonl and one row per worker into DIR/workers.jsonl. It never writes anywhere else and
+never reads process environments or credential files. report prices the rows with prices.json and
+prints CSV, or with --over one line per run above a list cost. See README.md.
 """
 import argparse
 import csv
@@ -22,8 +23,12 @@ import sys
 import time
 
 SCHEMA = 1
+CLAUDE_PARSER = 3  # bump when parse_claude's result changes, so cached results are re-parsed
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_OUT = os.path.join(os.path.expanduser("~"), ".local", "share", "sdlc-usage")
+DEFAULT_CSCB_CONFIG = os.path.join(os.path.expanduser("~"), ".config", "claude-slack-channel-bots", "config.json")
+CACHE_TTL_S = 300  # Claude's 5-minute prompt-cache lifetime; the 1-hour cache lasts CACHE_TTL_1H_S
+CACHE_TTL_1H_S = 3600
 LIVE = {"pending", "waiting", "working", "ask_user", "check_permission"}
 GET_MANY_CAP = 20
 TOKEN_FIELDS = ("in", "out", "cache_read", "cache_write", "cache_write_1h")
@@ -116,17 +121,17 @@ def ad(*args):
 
 
 def load_ad_rows():
-    """All rows, finished ones included. Two filtered lists: an unfiltered list can exceed
-    agent-director's store op limit on busy boxes."""
+    """All rows, finished ones included: (workers, CSCB orchestrator persona rows), each by id.
+    Two filtered lists: an unfiltered list can exceed agent-director's store op limit on busy boxes."""
     light = []
     for states in ("ended,missing", ",".join(sorted(LIVE))):
         light += ad("list", "--state", states).get("spawns", [])
-    ids = [r["instance_id"] for r in light if not r["instance_id"].startswith("cscb_")]
-    full = {}
+    ids = [r["instance_id"] for r in light]
+    full, cscb = {}, {}
     for i in range(0, len(ids), GET_MANY_CAP):
         for r in ad("get-many", *ids[i:i + GET_MANY_CAP]).get("spawns", []):
-            full[r["instance_id"]] = r
-    return light, full
+            (cscb if r["instance_id"].startswith("cscb_") else full)[r["instance_id"]] = r
+    return full, cscb
 
 
 # ---------------------------------------------------------------- transcripts
@@ -147,11 +152,18 @@ def _claude_prompt_text(o):
 
 def parse_claude_file(path, want_prompt=True):
     """One Claude Code JSONL file: deduplicated per-message usage, the last cost-state record,
-    the first human prompt and first/last timestamps."""
+    the first human prompt, first/last timestamps, the first cwd, and wake rewrites: requests that
+    came after the cache's lifetime (1 hour when the file's latest cache write used the 1-hour cache,
+    else 5 minutes) since the file's previous response and wrote more cache than they read, so the
+    cache had expired and its prefix was written again."""
     msgs = {}  # message id -> (model, usage) ; a message is logged once per content block
     cost_state = {}  # startTime -> last record
     prompt = None
     first = last = None
+    cwd = None
+    prev_asst = None
+    ttl = CACHE_TTL_S
+    wake = {"count": 0, "tokens": 0}
     with open(path, "rb") as fh:
         for raw in fh:
             is_asst = b'"type":"assistant"' in raw
@@ -168,16 +180,30 @@ def parse_claude_file(path, want_prompt=True):
             if ts and t in ("assistant", "user"):
                 first = first or ts
                 last = ts
+            if t in ("assistant", "user") and cwd is None:
+                cwd = o.get("cwd")
             if t == "assistant":
                 m = o.get("message") or {}
                 u = m.get("usage")
                 if u and m.get("model") != "<synthetic>":
-                    msgs[m.get("id") or o.get("requestId") or o.get("uuid")] = (m.get("model") or "", u)
+                    mid = m.get("id") or o.get("requestId") or o.get("uuid")
+                    now = parse_ts(ts)
+                    cw = u.get("cache_creation_input_tokens") or 0
+                    if mid not in msgs:
+                        if prev_asst and now and (now - prev_asst).total_seconds() > ttl \
+                                and cw > (u.get("cache_read_input_tokens") or 0):
+                            wake["count"] += 1
+                            wake["tokens"] += cw
+                        if cw:
+                            w1h = (u.get("cache_creation") or {}).get("ephemeral_1h_input_tokens") or 0
+                            ttl = CACHE_TTL_1H_S if w1h else CACHE_TTL_S
+                    msgs[mid] = (m.get("model") or "", u)
+                    prev_asst = now or prev_asst
             elif t == "cost-state":
                 cost_state[o.get("startTime")] = o
             elif t == "user" and prompt is None:
                 prompt = _claude_prompt_text(o)
-    return msgs, cost_state, prompt, first, last
+    return msgs, cost_state, prompt, first, last, cwd, wake
 
 
 def claude_usage_from_msgs(msgs):
@@ -202,11 +228,12 @@ def parse_claude(path):
     (<session>/subagents/*.jsonl). Tokens come from the last cost-state record (Claude Code's own
     tally, which also covers compactions, side queries and subagents) when it is at least the
     per-message sum; otherwise from the per-message sum."""
-    msgs, cost_state, prompt, first, last = parse_claude_file(path)
+    msgs, cost_state, prompt, first, last, cwd, wake = parse_claude_file(path)
     sub_files = sorted(glob.glob(os.path.join(path[:-len(".jsonl")], "subagents", "*.jsonl")))
     for sf in sub_files:
-        smsgs, _, _, _, slast = parse_claude_file(sf, want_prompt=False)
+        smsgs, _, _, _, slast, _, swake = parse_claude_file(sf, want_prompt=False)
         msgs.update(smsgs)
+        wake = {k: wake[k] + swake[k] for k in wake}
         if slast and (not last or slast > last):
             last = slast
     by_msg, geo = claude_usage_from_msgs(msgs)
@@ -232,7 +259,8 @@ def parse_claude(path):
     usage = [dict(model=m, geo=geo.get(canonical_model(m), ""), tier="std", **t) for m, t in sorted(by.items())]
     return {"kind": "claude", "prompt": prompt, "first_ts": first, "last_ts": last, "usage": usage,
             "token_source": source, "cc_cost_usd": round(cc_cost, 6) if cc_cost is not None else None,
-            "msg_tokens": by_msg, "subagents": len(sub_files), "models": sorted(by)}
+            "msg_tokens": by_msg, "subagents": len(sub_files), "models": sorted(by), "cwd": cwd,
+            "wake_rewrites": wake["count"], "wake_rewrite_tokens": wake["tokens"]}
 
 
 CODEX_SKIP_PREFIXES = ("<environment_context>", "# AGENTS.md", "<user_instructions>", "<skill>", "<permissions")
@@ -348,6 +376,7 @@ class Cache:
             return None
         key = [st.st_size, int(st.st_mtime)]
         if parser is parse_claude:  # subagent files change the result too
+            key.append(CLAUDE_PARSER)
             for sf in glob.glob(os.path.join(path[:-len(".jsonl")], "subagents", "*.jsonl")):
                 s2 = os.stat(sf)
                 key += [s2.st_size, int(s2.st_mtime)]
@@ -636,6 +665,8 @@ def build_workers(full, cache, regexes, box):
             "token_source": ",".join(sorted({pl.get("token_source") for pl in parsed_list})) or None,
             "cc_cost_usd": round(sum(cc), 6) if cc else None,
             "subagents": subagents,
+            "wake_rewrites": sum(pl.get("wake_rewrites") or 0 for pl in parsed_list),
+            "wake_rewrite_tokens": sum(pl.get("wake_rewrite_tokens") or 0 for pl in parsed_list),
             "usage": [dict(route=k[0], model=k[1], geo=k[2], tier=k[3], **t) for k, t in sorted(usage.items())],
         }
     return workers, used_paths
@@ -711,9 +742,110 @@ def build_runs(workers, box):
             "missing_transcripts": sum(1 for w in all_members if not w.get("transcript_found")),
             "unpriced_agents": sorted({w["agent"] for w in all_members if w.get("agent") not in ("claude", "codex")}),
             "cc_cost_usd": round(sum(cc), 4) if cc else None,
+            "wake_rewrites": sum(w.get("wake_rewrites") or 0 for w in all_members),
+            "wake_rewrite_tokens": sum(w.get("wake_rewrite_tokens") or 0 for w in all_members),
             "usage": usage, "quality": None,
         })
     return runs
+
+
+# ---------------------------------------------------------------- orchestrator (CSCB persona) sessions
+
+def claude_slug(folder):
+    """Claude Code's folder name under <config dir>/projects for a working directory."""
+    return re.sub(r"[^A-Za-z0-9]", "-", os.path.abspath(os.path.expanduser(folder)))
+
+
+def load_cscb_config(path):
+    """(config dirs, {slug: (persona, working dir)}) from CSCB's config.json; reads no other field."""
+    try:
+        with open(path) as f:
+            cfg = json.load(f)
+    except (OSError, ValueError):
+        return set(), {}
+    dirs = {cfg["claude_config_dir"]} if cfg.get("claude_config_dir") else set()
+    slugs = {}
+    for p in cfg.get("personas") or []:
+        if p.get("claude_config_dir"):
+            dirs.add(p["claude_config_dir"])
+        if p.get("name") and p.get("working_directory"):
+            wd = os.path.expanduser(p["working_directory"])
+            slugs.setdefault(claude_slug(wd), (p["name"], wd))
+    return {os.path.expanduser(d) for d in dirs}, slugs
+
+
+def build_orchestrators(cscb_rows, cscb_cfg, cache, worker_paths, runs, box):
+    """One row per CSCB persona session (skill `orchestrator`, bot = persona), so bot spend is
+    counted. Sessions come from the persona rows' current and prior transcripts and from a scan of
+    the persona working directories in CSCB's config dirs. A session copied to several folders
+    counts once (its largest copy), and any session a worker row owns is left to that worker."""
+    cfg_dirs, slugs = cscb_cfg
+    worker_sids = {os.path.basename(p)[:-len(".jsonl")] for p in worker_paths}
+    cand = {}  # session id -> {"paths": set, "persona", "row", "cwd", "source"}
+    for iid, r in cscb_rows.items():
+        persona = (r.get("labels") or {}).get("persona") or iid[len("cscb_"):]
+        if r.get("cwd"):
+            slugs.setdefault(claude_slug(r["cwd"]), (persona, r["cwd"]))
+        paths = [p.get("jsonl_path") for p in (r.get("prior_sessions") or []) if p.get("jsonl_path")]
+        if r.get("jsonl_path"):
+            paths.append(r["jsonl_path"])
+        for p in paths:
+            cfg_dirs.add(os.path.dirname(os.path.dirname(os.path.dirname(p))))
+            c = cand.setdefault(os.path.basename(p)[:-len(".jsonl")],
+                                {"paths": set(), "persona": persona, "row": iid, "cwd": r.get("cwd"), "source": "agent-director"})
+            c["paths"].add(p)
+    for d in sorted(cfg_dirs):
+        for slug, (persona, wd) in slugs.items():
+            for p in glob.glob(os.path.join(d, "projects", slug, "*.jsonl")):
+                c = cand.setdefault(os.path.basename(p)[:-len(".jsonl")],
+                                    {"paths": set(), "persona": persona, "row": None, "cwd": wd, "source": "scan"})
+                c["paths"].add(p)
+    used, rows = set(), []
+    for sid, c in sorted(cand.items()):
+        if sid in worker_sids:
+            continue
+        existing = [p for p in c["paths"] if os.path.exists(p)]
+        if not existing:
+            continue
+        path = max(existing, key=lambda p: (os.path.getsize(p), p))
+        pl = cache.get(path, parse_claude)
+        if not pl:
+            continue
+        used.add(path)
+        row = cscb_rows.get(c["row"]) or {}
+        model_arg = arg_value(row.get("agent_args"), "--model", "-m") or ""
+        route = route_of("claude", model_arg, None, path)
+        usage = {}
+        for u in pl["usage"]:
+            k = (route, canonical_model(u["model"] or model_arg), u.get("geo", ""), u.get("tier", "std"))
+            add_tokens(usage.setdefault(k, zero()), u)
+        usage = [dict(route=k[0], model=k[1], geo=k[2], tier=k[3], **t) for k, t in sorted(usage.items())]
+        live = bool(row.get("jsonl_path")) and os.path.basename(row["jsonl_path"]) == sid + ".jsonl" \
+            and row.get("state") in LIVE
+        start, last = parse_ts(pl.get("first_ts")), parse_ts(pl.get("last_ts"))
+        end = None if live else last
+        cwd = pl.get("cwd") or c["cwd"]
+        pname, pfolder = project_of(cwd, None)
+        launched = [r for r in runs if r.get("bot") == c["persona"] and start and parse_ts(r.get("start"))
+                    and start <= parse_ts(r["start"]) and (live or not last or parse_ts(r["start"]) <= last)]
+        rows.append({
+            "schema": SCHEMA, "key": f"{box}:orchestrator:{sid}", "box": box, "bot": c["persona"],
+            "project": pname, "project_folder": pfolder, "cwd": cwd,
+            "skill": "orchestrator", "skill_source": c["source"], "tickets": [],
+            "root_instance": c["row"] or f"cscb_{c['persona']}", "session_id": sid, "agent": "claude",
+            "template": None, "model": canonical_model(model_arg) or (pl["models"][0] if pl.get("models") else ""),
+            "effort": arg_value(row.get("agent_args"), "--effort"), "route": route,
+            "models": sorted({u["model"] for u in usage}),
+            **{f"tokens_{k}": v for k, v in totals(usage).items()},
+            "children": len(launched), "inproc_subagents": pl.get("subagents", 0), "child_skills": {},
+            "child_agents": [], "start": iso(start), "end": iso(end), "live": live,
+            "elapsed_s": int((end - start).total_seconds()) if start and end else None,
+            "missing_transcripts": 0, "unpriced_agents": [],
+            "cc_cost_usd": pl.get("cc_cost_usd"),
+            "wake_rewrites": pl.get("wake_rewrites") or 0, "wake_rewrite_tokens": pl.get("wake_rewrite_tokens") or 0,
+            "usage": usage, "quality": None,
+        })
+    return rows, used
 
 
 # ---------------------------------------------------------------- quality (bees, read-only)
@@ -781,12 +913,15 @@ def add_quality(runs):
                 bugs += res.get("tickets") or []
         for r in rs:
             start = parse_ts(r.get("start"))
-            q = {"tickets": {}, "bugs_mentioning_after": [], "review_launches": sum(
+            q = {"tickets": {}, "tickets_not_found": [], "bugs_mentioning_after": [], "review_launches": sum(
                 v for s, v in r["child_skills"].items() if s.endswith("-review") or s == "product-manager"),
                 "reachable": True}
             bees_ids = {bee_of(t) for t in r["tickets"]}
             for t in r["tickets"]:
-                q["tickets"][t] = ticket_quality(tickets[t]) if t in tickets else None
+                if t in tickets:
+                    q["tickets"][t] = ticket_quality(tickets[t])
+                else:  # never a null entry: consumers read every value as a ticket
+                    q["tickets_not_found"].append(t)
             for b in bugs:
                 if b["ticket_id"] in bees_ids:
                     continue
@@ -796,6 +931,17 @@ def add_quality(runs):
                         re.search(rf"(?<![\w.]){re.escape(x)}(?![\w])", text) for x in bees_ids):
                     q["bugs_mentioning_after"].append(b["ticket_id"])
             r["quality"] = q
+
+
+def clean_quality(q):
+    """Drop null ticket entries, which older collects wrote for tickets bees didn't return."""
+    if not q or not isinstance(q.get("tickets"), dict):
+        return q
+    missing = [t for t, v in q["tickets"].items() if v is None]
+    if missing:
+        q["tickets"] = {t: v for t, v in q["tickets"].items() if v is not None}
+        q["tickets_not_found"] = sorted(set(q.get("tickets_not_found") or []) | set(missing))
+    return q
 
 
 # ---------------------------------------------------------------- collect / report
@@ -808,13 +954,20 @@ def collect(opts):
         sys.exit("no SDLC skills found: run from an SDLC checkout or pass --skills-dir")
     regexes = skill_regexes(names)
     cache = Cache(os.path.join(opts.out, "cache.json"))
-    _, full = load_ad_rows()
+    full, cscb = load_ad_rows()
     t_ad = time.time()
     workers, used = build_workers(full, cache, regexes, opts.box)
-    t_tx = time.time()
     runs = build_runs(workers, opts.box)
-    if not opts.no_quality:
+    orch, orch_used = build_orchestrators(cscb, load_cscb_config(opts.cscb_config), cache, used, runs, opts.box)
+    t_tx = time.time()
+    rpath, wpath = os.path.join(opts.out, "runs.jsonl"), os.path.join(opts.out, "workers.jsonl")
+    old_runs = {r["key"]: r for r in read_jsonl(rpath)}
+    if opts.no_quality:  # keep what an earlier collect found, so hourly runs don't erase it
+        for r in runs:
+            r["quality"] = (old_runs.get(r["key"]) or {}).get("quality")
+    else:
         add_quality(runs)
+    runs += orch
     t_q = time.time()
     now = iso(dt.datetime.now(dt.timezone.utc))
     for r in runs:
@@ -822,15 +975,16 @@ def collect(opts):
     for w in workers.values():
         w["collected_at"] = now
     # merge: rows from this pass replace earlier ones with the same key; older keys stay
-    rpath, wpath = os.path.join(opts.out, "runs.jsonl"), os.path.join(opts.out, "workers.jsonl")
-    old_runs = {r["key"]: r for r in read_jsonl(rpath)}
     old_runs.update({r["key"]: r for r in runs})
+    for r in old_runs.values():
+        r["quality"] = clean_quality(r.get("quality"))
     write_jsonl_atomic(rpath, sorted(old_runs.values(), key=lambda r: (r.get("start") or "", r["key"])))
     old_w = {f'{w["box"]}:{w["instance_id"]}': w for w in read_jsonl(wpath)}
     old_w.update({f'{w["box"]}:{w["instance_id"]}': w for w in workers.values()})
     write_jsonl_atomic(wpath, sorted(old_w.values(), key=lambda w: (w.get("start") or "", w["instance_id"])))
-    cache.save(used)
-    print(json.dumps({"workers": len(workers), "runs": len(runs), "rows_total": len(old_runs),
+    cache.save(used | orch_used)
+    print(json.dumps({"workers": len(workers), "runs": len(runs), "orchestrator_sessions": len(orch),
+                      "rows_total": len(old_runs),
                       "transcripts_parsed": cache.misses, "transcripts_cached": cache.hits,
                       "seconds": {"agent_director": round(t_ad - t0, 1), "transcripts": round(t_tx - t_ad, 1),
                                   "quality": round(t_q - t_tx, 1),
@@ -884,11 +1038,11 @@ def price_usage(u, prices, which):
     return cost / 1e6 * geo * mult
 
 
-CSV_FIELDS = ["box", "bot", "project", "skill", "tickets", "root_instance", "agent", "template", "model",
+CSV_FIELDS = ["box", "bot", "project", "skill", "tickets", "root_instance", "session_id", "agent", "template", "model",
               "effort", "route", "models", "tokens_in", "tokens_out", "tokens_cache_read", "tokens_cache_write",
               "tokens_cache_write_1h", "cost_usd", "cost_complete", "list_cost_usd", "cc_cost_usd", "children",
               "inproc_subagents", "child_skills", "start", "end", "elapsed_s", "live", "missing_transcripts",
-              "review_launches", "bugs_mentioning_after", "ticket_status"]
+              "wake_rewrites", "wake_rewrite_tokens", "review_launches", "bugs_mentioning_after", "ticket_status"]
 
 
 def report_rows(runs, prices):
@@ -904,11 +1058,54 @@ def report_rows(runs, prices):
             "cost_usd": round(sum(c for c in costs if c is not None), 4) if any(c is not None for c in costs) else None,
             "cost_complete": all(c is not None for c in costs) and not r.get("unpriced_agents"),
             "list_cost_usd": round(sum(c for c in lists if c is not None), 4) if lists and all(c is not None for c in lists) else None,
+            "list_cost_known_usd": round(sum(c for c in lists if c is not None), 4),
             "review_launches": q.get("review_launches"),
             "bugs_mentioning_after": " ".join(q.get("bugs_mentioning_after") or []),
             "ticket_status": " ".join(f"{t}:{(v or {}).get('status')}" for t, v in (q.get("tickets") or {}).items()),
         })
         out.append(row)
+    return out
+
+
+def fmt_elapsed(s):
+    if s is None:
+        return "?"
+    h, m = divmod(int(s) // 60, 60)
+    return f"{h}h{m:02d}m" if h else f"{m}m"
+
+
+def over_lines(rows, threshold, since_h, now):
+    """Lines for runs whose list cost exceeds threshold, live or ended within since_h hours (0: any):
+    live runs first, newest first, then ended runs by cost, highest first; then a total line.
+    A cost with an unpriced part is the priced part, marked '+'."""
+    hits = []
+    for r in rows:
+        cost = r.get("list_cost_known_usd") or 0.0
+        if cost <= threshold:
+            continue
+        end = parse_ts(r.get("end"))
+        if since_h and not r.get("live") and (not end or now - end > dt.timedelta(hours=since_h)):
+            continue
+        hits.append(r)
+    if not hits:
+        return ["none"]
+    live = sorted((r for r in hits if r.get("live")), key=lambda r: r.get("start") or "", reverse=True)
+    ended = sorted((r for r in hits if not r.get("live")), key=lambda r: -(r.get("list_cost_known_usd") or 0))
+    out = []
+    for r in live + ended:
+        elapsed = r.get("elapsed_s")
+        if elapsed is None and r.get("live") and parse_ts(r.get("start")):
+            elapsed = (now - parse_ts(r["start"])).total_seconds()
+        cost = f"${r['list_cost_known_usd']:,.0f}" + ("" if r.get("list_cost_usd") is not None else "+")
+        out.append(" | ".join([
+            r.get("box") or "", r.get("bot") or "", r.get("project") or "", r.get("skill") or "",
+            r.get("tickets") or "-",
+            (r.get("root_instance") or "") + (f"/{r['session_id'][:8]}" if r.get("session_id") else ""),
+            "live" if r.get("live") else "ended",
+            cost, fmt_elapsed(elapsed),
+            f"{r.get('children') or 0} " + ("runs launched" if r.get("skill") == "orchestrator" else "children")]))
+    total = sum(r.get("list_cost_known_usd") or 0 for r in hits)
+    out.append(f"total: {len(hits)} runs over ${threshold:,.0f} ({len(live)} live), ${total:,.0f} list")
     return out
 
 
@@ -921,6 +1118,9 @@ def report(opts):
         runs = list({r["key"]: r for r in runs}.values())
     prices = load_prices(opts.prices)
     rows = report_rows(runs, prices)
+    if opts.over is not None:
+        print("\n".join(over_lines(rows, opts.over, opts.since, dt.datetime.now(dt.timezone.utc))))
+        return
     w = csv.writer(sys.stdout)
     if opts.summary:
         keys = opts.summary.split(",")
@@ -954,11 +1154,17 @@ def main(argv=None):
     c.add_argument("--box", default=socket.gethostname())
     c.add_argument("--no-quality", action="store_true", help="skip bees lookups")
     c.add_argument("--skills-dir", help="SDLC skills folder (default: this repo's skills/)")
+    c.add_argument("--cscb-config", default=DEFAULT_CSCB_CONFIG,
+                   help="CSCB config.json naming orchestrator config dirs and persona folders")
     r = sub.add_parser("report", help="price rows and print CSV")
     r.add_argument("--out", default=DEFAULT_OUT)
     r.add_argument("--input", nargs="*", help="runs.jsonl files to read instead of OUT/runs.jsonl (e.g. several boxes)")
     r.add_argument("--prices", default=os.path.join(HERE, "prices.json"))
     r.add_argument("--summary", help="group by these comma-separated CSV fields, e.g. skill,model,effort")
+    r.add_argument("--over", type=float, nargs="?", const=300.0, metavar="USD",
+                   help="print one line per run whose list cost exceeds USD (default 300), or 'none'")
+    r.add_argument("--since", type=float, default=24.0, metavar="HOURS",
+                   help="with --over: live runs and runs ended within HOURS (default 24; 0 for all)")
     opts = ap.parse_args(argv)
     if opts.cmd == "collect":
         collect(opts)
