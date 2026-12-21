@@ -37,7 +37,7 @@ Run only when the Skills ticket is `active` and its `## Worktrees` records its w
    - **Style breaches:** text that breaks a rule in `skill-writing`.
    - **Contradictions:** within a skill or between skills, unchanged ones included.
    - **Intent breaches:** places where the skills don't do what the `## Goal` asks, or leave out part of the plan.
-3. **Report each finding** with its file and line, the text at fault, which check it fails and why, classed as `skill-writing` says. In a later round, check each fix and report only what is still wrong or newly wrong. When only nits remain, say so, so the review can end.
+3. **Report each finding** with its file and line, the text at fault, which check it fails and why, classed as `skill-writing` says. In a later round, check each fix and report what is still wrong or newly wrong, and any fault earlier rounds missed in what you read, marked missed earlier, because otherwise it reaches acceptance unreported, but don't re-raise a finding under `## Declined findings`, because it was already judged. When only nits remain, say so, so the review can end.
 
 ## Child Agents
 
