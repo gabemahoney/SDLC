@@ -53,6 +53,6 @@ While you work, note under `## Retrospective notes` on your ticket, with evidenc
 
 ## Done
 
-Report the ticket's ID, the files you changed, each file step 2 reported and each failure step 3 reported.
+Report the ticket's ID, the files you changed, any description you rewrote, each departure with its reason, each file step 2 reported and each failure step 3 reported, because the Managing Intelligence decides departures and checks for changed hand-offs.
 
 End with Tool feedback, as `~/.sdlc/install/workflow.md` says.
