@@ -31,7 +31,7 @@ Run only when your ticket carries a markdown ticket's tag (`protocol:ticket.md`)
 
 ## Steps
 
-1. **Write.** Set your ticket `active`. Make the change your ticket describes, a new skill, a change to one or its removal, following `skill-writing`, and paraphrase the User's direction rather than paste or cite their chat. Build on the ticket's earlier work, making any repair the newest note under `## Decisions` asks for, because earlier notes are already handled.
+1. **Write.** Set your ticket `active`. Make the change your ticket describes, a new skill, a change to one or its removal, following `skill-writing`, and paraphrase the User's direction rather than paste or cite their chat. Build on the ticket's earlier work, making any repair the newest note under `## Decisions` asks for, because earlier notes are already handled. When the repair changes what your piece does, rewrite your ticket's description of it to match, because later writers and reviewers read the ticket as what was built.
 2. **Keep to your ticket.** When a file outside your ticket must change for your text to hold, report it and leave it, because each ticket owns its own files so writers can work at the same time, and the Managing Intelligence decides work outside your ticket.
 3. **Check.** Run the tests that load the text you changed, as `guide:build-commands.md` gives them, because code that loads text treats it as data. Report a failure outside your ticket's files without fixing it and leave your changes uncommitted, because other writers' half-done files share the worktree and the Managing Intelligence commits each ticket's files.
 
@@ -42,7 +42,7 @@ None: you write the text yourself.
 ## Writes
 
 - **Repos:** your files, left uncommitted.
-- **Your markdown ticket:** under `## Progress`, the files you changed, any departure from the ticket with its reason, each file step 2 reported and each failure step 3 reported. Leave it `active`, because the Managing Intelligence sets it `done`.
+- **Your markdown ticket:** any description step 1 rewrote, and under `## Progress`, the files you changed, any departure from the ticket with its reason, each file step 2 reported and each failure step 3 reported. Leave it `active`, because the Managing Intelligence sets it `done`.
 
 ## Retrospective notes
 
