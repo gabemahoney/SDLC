@@ -45,7 +45,7 @@ None: you perform the assigned documentation work yourself.
 
 - Change documentation files only and leave changes uncommitted, because other executors own source and tests and the Main Agent owns commits.
 - Leave files `setting:locked_files` lists unchanged, and report any change one needs, with the proposed text, as an implementation gap, because the Managing Intelligence makes it with the User's approval.
-- Set each assigned Subtask `active` when starting and `done` when complete, so its status tracks your work.
+- Set each assigned Subtask `active` when starting and `done` when complete, so its status tracks your work. Make each repair its `## Open` lists but leave the item, because your Main Agent tracks the repair there until review accepts it.
 - On a Subtask, record only deviations with reasons, unfinished work, and effects on documentation or other work under `## Progress`, so the Main Agent can coordinate what remains. On a Bug, report them to your Main Agent instead, because several Child Agents work on one Bug at once and it records them.
 
 ## Done

@@ -47,7 +47,7 @@ None: you perform the assigned implementation yourself.
 
 - Change only source files, plus tests and docs when Purpose gives you them, because other executors own the rest. Docs include any changelog note, as `~/.sdlc/install/workflow.md`'s Changelogs says. Leave changes uncommitted, because the Main Agent owns commits. Change a test kept as a ticket in a repo's own ticket store as `protocol:ticket.md ## SDLC records in bees` says, because raw edits skip the ticket system's checks.
 - In a Bug's Small pipeline, write the regression tests before the fix, run them in the environment the Bug reports, and report failing-before and passing-after results, commands, that environment, revisions and coverage limits to your Main Agent, so the tests prove they catch the defect.
-- Set each assigned Subtask `active` when starting and `done` when complete, so its status tracks your work.
+- Set each assigned Subtask `active` when starting and `done` when complete, so its status tracks your work. Make each repair its `## Open` lists but leave the item, because your Main Agent tracks the repair there until review accepts it.
 - On a Subtask, record only deviations with reasons, unfinished work, and effects on documentation or other work under `## Progress`, so the Main Agent can coordinate what remains. On a Bug, report them to your Main Agent instead, because several Child Agents work on one Bug at once and it records them.
 
 ## Done

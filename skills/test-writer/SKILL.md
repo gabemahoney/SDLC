@@ -42,7 +42,7 @@ None: you perform the assigned testing work yourself.
 ## Writes
 
 - Change only assigned test and fixture/helper files. Each testing Subtask owns a distinct set of files so writers can work in parallel. Leave changes uncommitted because the Main Agent owns commits. Change a test kept as a ticket in a repo's own ticket store as `protocol:ticket.md ## SDLC records in bees` says, because raw edits skip the ticket system's checks.
-- Set your Subtask `active` when starting and `done` when complete, so its status tracks your work.
+- Set your Subtask `active` when starting and `done` when complete, so its status tracks your work. Make each repair its `## Open` lists but leave the item, because your Main Agent tracks the repair there until review accepts it.
 - On a Subtask, record only deviations with reasons, unfinished work, and effects on documentation or other work under `## Progress`, so the Main Agent can coordinate what remains. On a Bug, report them to your Main Agent instead, because several Child Agents work on one Bug at once and it records them.
 - On a Bug, write the regression test before the fix, so it shows the failure, run it in the environment the Bug reports, and report failing-before and passing-after results, commands, that environment, revisions and coverage limits to your Main Agent, so the regression test proves it catches the defect.
 
