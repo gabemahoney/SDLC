@@ -1,6 +1,6 @@
 # Thinking Levels
 
-SDLC fixes each skill's Thinking Level below, so callers resolve the same level in every Project. Task, Bug and Tweak tags override the executor skills as `~/.sdlc/install/workflow-agents.md` describes.
+SDLC fixes each skill's Thinking Level below, so callers resolve the same level in every Project. Task, Bug and Tweak tags override only the executor skills, never a Main Agent's level, as `~/.sdlc/install/workflow-agents.md` describes.
 
 ```text
 project-setup: medium
