@@ -48,7 +48,7 @@ Every PRD Open Question that names the User as decider has the User's answer, wi
 4. **Review the whole draft** for succinctness, software obligations, dropped ideas and the Quality checklist, in that order. Repeat after changes until a full round changes nothing, so revisions receive the same scrutiny as a first draft.
    - Fold changes into the affected requirements. Cut superseded text and padding while preserving current SRs, invariants, acceptance criteria, supplied edge cases and Managing Intelligence decisions. Only acceptance criteria and summaries may repeat behaviour; otherwise reference the existing SR.
    - Make each SR a verifiable obligation grounded in the PRD and existing code.
-   - Mention a dropped idea, including a requirement a revision removes, only under the SRD's `## Declined findings`, because the User wants specs to state only current scope, and a dropped idea mentioned elsewhere reads as scope.
+   - Mention a dropped idea or removed requirement only in a declined finding under the SRD's `## Declined findings`, because the User wants specs to state only current scope, and a dropped idea mentioned elsewhere reads as scope.
 
    Save the SRD, then return changed or newly modelled groups to step 3 so models cover the final requirements.
 
