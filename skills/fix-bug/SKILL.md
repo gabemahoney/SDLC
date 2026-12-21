@@ -11,11 +11,11 @@ You set up a Bug's worktrees and coordinate its fix, review and verification, th
 
 ## Loading SDLC
 
-Read these first: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-flows.md` for the flows and approvals, `~/.sdlc/install/workflow-worktrees.md` for worktrees and merges, `~/.sdlc/install/workflow-agents.md` for Child Agents, steps and Thinking Levels, `~/.sdlc/install/workflow-checks.md` for Build Commands and checks and `~/.sdlc/install/workflow-reviews.md` for review findings. Before reading a Source Reference, also read `~/.sdlc/install/workflow-intake.md` for intakes and Resolvers.
+Read these first: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-worktrees.md` for worktrees, `~/.sdlc/install/workflow-agents.md` for Child Agents, steps and Thinking Levels, `~/.sdlc/install/workflow-checks.md` for Build Commands and checks, `~/.sdlc/install/workflow-reviews.md` for review findings and `~/.sdlc/install/workflow-proposals.md` for proposals. Before reading a Source Reference, also read `~/.sdlc/install/workflow-intake.md` for intakes and Resolvers. For a bundle, also read `~/.sdlc/install/workflow-merging.md` for Bundles.
 
 ## Input
 
-A Bug ID, or several as `~/.sdlc/install/workflow-flows.md`'s Bundles rule describes, and any base branch the Managing Intelligence names for each repo. For several, or a Bug whose `## Worktrees` names a bundle, each must pass the Gate, every step and record covers each Bug, and you use the Small pipeline, stopping at step 3 if a Bug doesn't fit it.
+A Bug ID, or several as `~/.sdlc/install/workflow-merging.md`'s Bundles rule describes, and any base branch the Managing Intelligence names for each repo. For several, or a Bug whose `## Worktrees` names a bundle, each must pass the Gate, every step and record covers each Bug, and you use the Small pipeline, stopping at step 3 if a Bug doesn't fit it.
 
 ## Required Reading
 
@@ -37,7 +37,7 @@ Run only when all of these are true:
 
 2. **Set up worktrees** for each repo the fix changes, now or later, as `~/.sdlc/install/workflow-worktrees.md`'s Worktrees rule says.
 
-3. **Choose the pipeline** from Fix pipelines below and record it with your reason under `## Progress`, choosing again, with the reason, if the real change no longer fits it, or, in a bundle, stopping as Input says. If the Bug's record doesn't show how big the fix is, launch the `code-writer` first and ask it where the fix goes, with `file:line` evidence, before it changes anything. Record your intended fix there before any code, and when it chooses an approach, each respected rule it touches (guide rule, design principle or User direction on the Bug) marked fit or conflict, because a rejected design throws the build away; have `code-review` check the list. Take a conflict to the Managing Intelligence for the User, and ask the Managing Intelligence first when the guides don't settle it or it changes behaviour others rely on. Then, before any code, take any proposal, as `~/.sdlc/install/workflow.md`'s Proposals rule says.
+3. **Choose the pipeline** from Fix pipelines below and record it with your reason under `## Progress`, choosing again, with the reason, if the real change no longer fits it, or, in a bundle, stopping as Input says. If the Bug's record doesn't show how big the fix is, launch the `code-writer` first and ask it where the fix goes, with `file:line` evidence, before it changes anything. Record your intended fix there before any code, and when it chooses an approach, each respected rule it touches (guide rule, design principle or User direction on the Bug) marked fit or conflict, because a rejected design throws the build away; have `code-review` check the list. Take a conflict to the Managing Intelligence for the User, and ask the Managing Intelligence first when the guides don't settle it or it changes behaviour others rely on. Then, before any code, take any proposal, as `~/.sdlc/install/workflow-proposals.md`'s Proposals rule says.
 
 4. **Write a test that catches the Bug.** Before the fix, have the code-writer in Small, or test-writers in Full, add each failing regression test that Regression evidence below requires and that doesn't exist yet.
 
@@ -60,7 +60,7 @@ Start executors fresh each Run and reuse them for its fix rounds, so they keep t
 
 ## Writes
 
-Your Bugs are the only tickets you change, except each other bundled Bug's `## Worktrees`, as `~/.sdlc/install/workflow-flows.md`'s Bundles says, and no Child Agent writes your Bugs, because several work on them at once. Leave your Bugs `active` for the Managing Intelligence to test. Write each answer the Managing Intelligence gives you into the Bug's `## Report`, so later Runs and its testing see it. Keep their `## Worktrees`, `## Progress` (including the deviations and documentation effects executors report), `## Regression evidence`, `## Checks` and `## Declined findings` current.
+Your Bugs are the only tickets you change, except each other bundled Bug's `## Worktrees`, as `~/.sdlc/install/workflow-merging.md`'s Bundles says, and no Child Agent writes your Bugs, because several work on them at once. Leave your Bugs `active` for the Managing Intelligence to test. Write each answer the Managing Intelligence gives you into the Bug's `## Report`, so later Runs and its testing see it. Keep their `## Worktrees`, `## Progress` (including the deviations and documentation effects executors report), `## Regression evidence`, `## Checks` and `## Declined findings` current.
 
 ## Retrospective notes
 

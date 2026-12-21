@@ -11,7 +11,7 @@ You turn the `defined` PRD and SRD into a Plan and its Epics. write-epic then br
 
 ## Loading SDLC
 
-Read these first: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-flows.md` for the flows and approvals, `~/.sdlc/install/workflow-agents.md` for Child Agents, steps and Thinking Levels and `~/.sdlc/install/workflow-reviews.md` for review findings.
+Read these first: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-ideas.md` for the Idea flow and SRD revisions, `~/.sdlc/install/workflow-agents.md` for Child Agents, steps and Thinking Levels and `~/.sdlc/install/workflow-reviews.md` for review findings.
 
 ## Input
 
@@ -40,7 +40,7 @@ Revise the existing Plan; create one only if absent, so the Idea keeps one Plan.
 
 2. **Write the Plan and Epics.** First state in a sentence what changes for the user or system when the Idea is done, from the PRD's goals, acceptance criteria and constraints. If you can't, stop and raise it with the Managing Intelligence, because Epics cut without a clear outcome won't add up to one. Follow the SRD's software requirements, technology choices and architecture. Write each ticket as "What to write in each ticket" below says, and follow the Planning guidance.
    - If the Idea has no Plan, create one and its Epics as `draft`.
-   - If the Idea already has a Plan, bring it up to date with the SRD; `## SRD changes` on the Plan says which SRs changed. For a change an idea-review round sent to write-srd, as the Idea's `write-srd gap:` items list, put its work in that round's Round Feedback Epic, as `~/.sdlc/install/workflow-flows.md`'s Idea flow says. Otherwise, update every Epic the SRD change affects, whatever its status, and set it to `draft` so write-epic replans it, first having the Managing Intelligence stop an unpaused Epic's Runs and adding it to `## Paused Epics`, as `~/.sdlc/install/workflow-flows.md`'s SRD revisions rule says. Add new Epics as `draft`, also to `## Paused Epics` during a revision, remove any no longer needed except Round Feedback Epics, and leave the rest as they are.
+   - If the Idea already has a Plan, bring it up to date with the SRD; `## SRD changes` on the Plan says which SRs changed. For a change an idea-review round sent to write-srd, as the Idea's `write-srd gap:` items list, put its work in that round's Round Feedback Epic, as `~/.sdlc/install/workflow-ideas.md`'s Idea flow says. Otherwise, update every Epic the SRD change affects, whatever its status, and set it to `draft` so write-epic replans it, first having the Managing Intelligence stop an unpaused Epic's Runs and adding it to `## Paused Epics`, as `~/.sdlc/install/workflow-ideas.md`'s SRD revisions rule says. Add new Epics as `draft`, also to `## Paused Epics` during a revision, remove any no longer needed except Round Feedback Epics, and leave the rest as they are.
 
 3. **Check the Plan with the `product-manager`.** Save the Plan and Epics, then launch `product-manager`. Judge every finding under the shared rule and review again after significant changes. Then check the whole Plan against the Quality checklist below.
 

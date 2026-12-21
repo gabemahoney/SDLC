@@ -55,7 +55,7 @@ Write and review every change to SDLC's instruction text with the shipped `skill
 ### Review
 
 - Fix accepted findings, record why you decline minor ones, and refer product decisions or requirements conflicts to the Managing Intelligence with a recommendation, so decision authority stays clear.
-- After every edit, have a fresh reviewer read all of SDLC (every file in the repo) and walk every flow in workflow-flows.md end to end for logic gaps, contradictions, ambiguous wording and rules a skill needs from a workflow file its Loading SDLC doesn't name, because an edit right on its own lines can still break another file.
+- After every edit, have a fresh reviewer read all of SDLC (every file in the repo) and walk every flow workflow-flows.md lists end to end for logic gaps, contradictions, ambiguous wording and rules a skill needs from a workflow file its Loading SDLC doesn't name, because an edit right on its own lines can still break another file.
 - Before reporting, check the Template below, its unused sections and any Child Agent contract, and that the fresh full-SDLC review above ran and its findings were judged.
 
 ### Template

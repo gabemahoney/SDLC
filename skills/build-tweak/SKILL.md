@@ -11,11 +11,11 @@ You build a Tweak in the worktrees the Managing Intelligence set up, with one co
 
 ## Loading SDLC
 
-Read these first: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-flows.md` for the flows and approvals, `~/.sdlc/install/workflow-worktrees.md` for worktrees and merges, `~/.sdlc/install/workflow-agents.md` for Child Agents, steps and Thinking Levels, `~/.sdlc/install/workflow-checks.md` for Build Commands and checks and `~/.sdlc/install/workflow-reviews.md` for review findings; the Tweak flow gives your place in it. Before reading a Source Reference, also read `~/.sdlc/install/workflow-intake.md` for intakes and Resolvers.
+Read these first: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-flows.md` for the flows and approvals, `~/.sdlc/install/workflow-worktrees.md` for worktrees, `~/.sdlc/install/workflow-agents.md` for Child Agents, steps and Thinking Levels, `~/.sdlc/install/workflow-checks.md` for Build Commands and checks, `~/.sdlc/install/workflow-reviews.md` for review findings and `~/.sdlc/install/workflow-proposals.md` for proposals; the Tweak flow gives your place in it. Before reading a Source Reference, also read `~/.sdlc/install/workflow-intake.md` for intakes and Resolvers. For a bundle, also read `~/.sdlc/install/workflow-merging.md` for Bundles, and for a coding or documentation ticket, `~/.sdlc/install/workflow-skills.md` for the Skills flow.
 
 ## Input
 
-A Tweak ID, or several as `~/.sdlc/install/workflow-flows.md`'s Bundles rule describes; then each must pass the Gate, and every step and record covers each Tweak.
+A Tweak ID, or several as `~/.sdlc/install/workflow-merging.md`'s Bundles rule describes; then each must pass the Gate, and every step and record covers each Tweak.
 
 ## Required Reading
 
@@ -30,7 +30,7 @@ Run only when the Tweak carries the Tweak mark (`protocol:ticket.md`) and is `de
 ## Steps
 
 1. **Start or resume.** Set the Tweak `active`. Build on earlier commits, fixing any merge conflict recorded under `## Worktrees` and each item under `## Open`, deleting it once fixed, and have work left by an interrupted Run reviewed before committing it.
-2. **Build.** Have the `code-writer` report its approach, with `file:line` evidence, before it changes anything, and record it under `## Progress`. Then take any proposal, as `~/.sdlc/install/workflow.md`'s Proposals rule says, so adopting one throws no build away. Have the `code-writer` write the change with its tests and docs. Run the commit check yourself, as `~/.sdlc/install/workflow-checks.md`'s Checks rule says, until it passes.
+2. **Build.** Have the `code-writer` report its approach, with `file:line` evidence, before it changes anything, and record it under `## Progress`. Then take any proposal, as `~/.sdlc/install/workflow-proposals.md`'s Proposals rule says, so adopting one throws no build away. Have the `code-writer` write the change with its tests and docs. Run the commit check yourself, as `~/.sdlc/install/workflow-checks.md`'s Checks rule says, until it passes.
 3. **Review.** Have `code-review` review the whole change: code, tests and docs. Handle its findings as `~/.sdlc/install/workflow-reviews.md` says: the code-writer, or your helper as `~/.sdlc/install/workflow-agents.md`'s Child Agents rule says, fixes accepted ones, you rerun the affected checks, and after blocker or suggestion repairs the same reviewer checks only the fixes. If fixes stop making progress, stop for the Managing Intelligence.
 4. **Commit** in each worktree the change touched when, for a change to code, a full `guide:build-commands.md ## Unit tests` run, or for a test-only Tweak as `~/.sdlc/install/workflow-agents.md`'s Steps sized to the work defines it, its changed tests, passes on exactly what you commit, because a Tweak hands back only working code and has no integration gate. Send a failure back through steps 2 and 3, so its repair is reviewed, then run those tests again.
 
@@ -49,7 +49,7 @@ Start both fresh each Run and reuse them for its fix rounds, so they keep their 
 
 ## Writes
 
-No Child Agent writes the Tweak, because you record what they report. Keep its `## Open`, `## Progress`, `## Checks` and `## Declined findings` current, and a coding ticket's `## Description` as Coding tickets says, and answer the questions in `~/.sdlc/install/workflow-flows.md`'s Managing Intelligence retrospectives with evidence in the Tweak's retrospective notes file, because the Managing Intelligence builds the retrospective from them.
+No Child Agent writes the Tweak, because you record what they report. Keep its `## Open`, `## Progress`, `## Checks` and `## Declined findings` current, and a coding ticket's `## Description` as Coding tickets says, and answer these questions with evidence in the Tweak's retrospective notes file, because the Managing Intelligence builds the retrospective from them: Where did we introduce a quality issue? How could it have been avoided? Where did we take too long and not gain value? How could it have been avoided?
 
 ## Done
 

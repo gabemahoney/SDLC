@@ -13,7 +13,7 @@ You work in rounds. A round is one pass of researching and updating the Report, 
 
 ## Loading SDLC
 
-Read these first: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations and `~/.sdlc/install/workflow-intake.md` for intakes and Resolvers.
+Read these first: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-intake.md` for intakes and Resolvers and `~/.sdlc/install/workflow-proposals.md` for proposals.
 
 ## Input
 
@@ -42,7 +42,7 @@ Run only when the question, whether given to you or on the Research ticket, is c
 
 2. **Research.** Research the question, or your reviewer's latest request, following `guide:research-guide.md`. Update the Report with the answer, so there is always one current answer.
 
-3. **Review.** In the first round, take any proposal, as `~/.sdlc/install/workflow.md`'s Proposals rule says, unless a Main Agent launched you, because it takes proposals itself. Present the Report to your reviewer.
+3. **Review.** In the first round, take any proposal, as `~/.sdlc/install/workflow-proposals.md`'s Proposals rule says, unless a Main Agent launched you, because it takes proposals itself. Present the Report to your reviewer.
    - If they ask for more, go back to step 2.
    - If they accept it, set both tickets `done`, then do whatever `guide:research-guide.md` requires after acceptance.
 
@@ -72,5 +72,5 @@ End with Tool feedback, as `~/.sdlc/install/workflow.md` says.
 
 ## Research ticket record
 
-- `## Question`: state the question in the requester's words where possible, leaving out any proposed answer, as `~/.sdlc/install/workflow.md`'s Proposals rule says.
+- `## Question`: state the question in the requester's words where possible, leaving out any proposed answer, as `~/.sdlc/install/workflow-proposals.md`'s Proposals rule says.
 - `## Scope`: record who asked, why, and the supplied constraints and boundaries. State when none were given.

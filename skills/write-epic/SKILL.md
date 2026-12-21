@@ -11,7 +11,7 @@ You break one Epic into Tasks and Subtasks for develop-epic. You revise existing
 
 ## Loading SDLC
 
-Read these first: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-flows.md` for the flows and approvals, `~/.sdlc/install/workflow-agents.md` for Child Agents, steps and Thinking Levels, `~/.sdlc/install/workflow-checks.md` for Build Commands and checks and `~/.sdlc/install/workflow-reviews.md` for review findings.
+Read these first: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-ideas.md` for the Idea flow and SRD revisions, `~/.sdlc/install/workflow-agents.md` for Child Agents, steps and Thinking Levels, `~/.sdlc/install/workflow-checks.md` for Build Commands and checks and `~/.sdlc/install/workflow-reviews.md` for review findings.
 
 ## Input
 
@@ -31,7 +31,7 @@ Also read the Project's code, tests and any linked Research tickets as the work 
 Run only when all of these are true:
 
 - The Epic is `draft`. If it isn't, stop and report its status.
-- Its Plan is `defined` or `active`, or the Epic is unpaused during an SRD revision, as `~/.sdlc/install/workflow-flows.md` defines it. If not, stop and suggest write-plan.
+- Its Plan is `defined` or `active`, or the Epic is unpaused during an SRD revision, as `~/.sdlc/install/workflow-ideas.md`'s SRD revisions defines it. If not, stop and suggest write-plan.
 
 ## Steps
 

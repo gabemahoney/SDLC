@@ -11,7 +11,7 @@ You file an Idea as the first step of the Idea flow, and revise it, including re
 
 ## Loading SDLC
 
-Read these first: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-flows.md` for the flows and approvals, `~/.sdlc/install/workflow-intake.md` for intakes and Resolvers and `~/.sdlc/install/workflow-filing.md` for the rules every ticket-filing skill follows.
+Read these first: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-flows.md` for the flows and approvals, `~/.sdlc/install/workflow-intake.md` for intakes and Resolvers, `~/.sdlc/install/workflow-proposals.md` for proposals and `~/.sdlc/install/workflow-filing.md` for the rules every ticket-filing skill follows.
 
 ## Input
 

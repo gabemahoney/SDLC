@@ -11,11 +11,11 @@ You give an Idea, Tweak, Bug or Skills ticket a branch and worktree, shared for 
 
 ## Loading SDLC
 
-Read these first: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations and `~/.sdlc/install/workflow-worktrees.md` for worktrees and merges. For an Epic input or a bundle, also read `~/.sdlc/install/workflow-flows.md` for SRD revisions and Bundles.
+Read these first: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations and `~/.sdlc/install/workflow-worktrees.md` for worktrees. For an Epic input, also read `~/.sdlc/install/workflow-ideas.md` for Parallel Epics and SRD revisions, and for a bundle, `~/.sdlc/install/workflow-merging.md` for Bundles.
 
 ## Input
 
-An Idea, Tweak, Bug or Skills ticket ID, any repos the caller names, and any base branch the Managing Intelligence names for each repo. Given an Epic ID instead, give that Epic its own worktrees, as `~/.sdlc/install/workflow-worktrees.md`'s Parallel Epics says. Given several Tweak IDs or several Bug IDs, set up a new bundle's shared worktrees as `~/.sdlc/install/workflow-flows.md`'s Bundles rule says; then each must pass the Gate, and every step and record covers each ticket.
+An Idea, Tweak, Bug or Skills ticket ID, any repos the caller names, and any base branch the Managing Intelligence names for each repo. Given an Epic ID instead, give that Epic its own worktrees, as `~/.sdlc/install/workflow-ideas.md`'s Parallel Epics says. Given several Tweak IDs or several Bug IDs, set up a new bundle's shared worktrees as `~/.sdlc/install/workflow-merging.md`'s Bundles rule says; then each must pass the Gate, and every step and record covers each ticket.
 
 ## Required Reading
 

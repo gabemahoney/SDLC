@@ -11,7 +11,7 @@ You write an Idea's product requirements for write-srd and planning.
 
 ## Loading SDLC
 
-Read these first: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-flows.md` for the flows and approvals, `~/.sdlc/install/workflow-intake.md` for intakes and Resolvers, `~/.sdlc/install/workflow-agents.md` for Child Agents, steps and Thinking Levels and `~/.sdlc/install/workflow-reviews.md` for review findings.
+Read these first: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-ideas.md` for the Idea flow and SRD revisions, `~/.sdlc/install/workflow-intake.md` for intakes and Resolvers, `~/.sdlc/install/workflow-proposals.md` for proposals, `~/.sdlc/install/workflow-agents.md` for Child Agents, steps and Thinking Levels and `~/.sdlc/install/workflow-reviews.md` for review findings.
 
 ## Input
 
@@ -33,7 +33,7 @@ A revision that adds scope the Idea doesn't describe stops and returns to the Ma
 
 ## Steps
 
-1. **Gather requirements** from the Idea, existing Docs and recorded change requests. Leave any proposal from these, the interview or Source References out of the PRD and `srd-leads.md`, as `~/.sdlc/install/workflow.md`'s Proposals rule says, because you compare your draft with it in step 5 and write-srd compares its design.
+1. **Gather requirements** from the Idea, existing Docs and recorded change requests. Leave any proposal from these, the interview or Source References out of the PRD and `srd-leads.md`, as `~/.sdlc/install/workflow-proposals.md`'s Proposals rule says, because you compare your draft with it in step 5 and write-srd compares its design.
 
 2. **Interview the Managing Intelligence.** Settle the problem, outcomes, acceptance criteria, boundaries, edge cases, errors, UI/UX, performance, security and dependencies as the Idea needs. Establish users, operators and deployment constraints that affect the product. Follow dependent decisions only where they change product behaviour. Look up facts; ask the Managing Intelligence for decisions. Finish when they confirm the shared understanding; decisions they leave unresolved become Open Questions.
 
@@ -44,7 +44,7 @@ A revision that adds scope the Idea doesn't describe stops and returns to the Ma
    - State what people need from the product; software design belongs in the SRD.
    - Mention a dropped idea or removed requirement only in a declined finding under the PRD's `## Declined findings`, never elsewhere, Non-Goals and Open Questions included, because the User wants specs to state only current scope, and a dropped idea mentioned elsewhere reads as scope. Non-Goals hold only things a reader might expect that aren't in scope.
 
-5. **Save the PRD** as `draft`, as described under Writes. Then read the Source References, letting the Idea's approved text win where one conflicts, as `~/.sdlc/install/workflow.md`'s Source Reference term says, and take any proposal, as its Proposals rule says. Record how a proposal's behaviour compares with yours under the PRD's `## Progress`, leaving out its design, because write-srd reads the PRD before taking it. Fold any change in through steps 3 and 4, then save again.
+5. **Save the PRD** as `draft`, as described under Writes. Then read the Source References, letting the Idea's approved text win where one conflicts, as `~/.sdlc/install/workflow.md`'s Source Reference term says, and take any proposal, as `~/.sdlc/install/workflow-proposals.md`'s Proposals rule says. Record how a proposal's behaviour compares with yours under the PRD's `## Progress`, leaving out its design, because write-srd reads the PRD before taking it. Fold any change in through steps 3 and 4, then save again.
 
 6. **Review the PRD with `req-review`.** Fix each respected-rule conflict in the Doc, or take one you keep to the Managing Intelligence as a major finding for the User, because only the User may waive the rule. Judge other findings: fix them, decline minor findings that break no respected rule with reasons, or take product questions to the Managing Intelligence. Record each design lead you accept as one line on what's open in `srd-leads.md`, attached to the PRD through `protocol:ticket.md` and linked under the PRD's `## Artifacts`, because you own the PRD record. write-srd settles each lead, so the PRD text and Idea stay free of design. Expect many PRD findings to need product decisions. Save revisions and review again while the remaining findings are worth another round. Then hand the PRD to the Managing Intelligence for approval, reporting declined findings with their reasons.
 
@@ -58,7 +58,7 @@ Record each waiver of a respected rule once under `## Guide exceptions` on the P
 
 State behaviour the Idea leaves unchanged as a requirement, not a question for the User. Name the User as decider only for a choice that changes what users or callers get, and give that question enough context to answer without reading the PRD: what changes and the options.
 
-Record the User's answer to an Open Question that names the User as decider under that question, with its date and leaving out any proposal, as `~/.sdlc/install/workflow.md`'s Proposals rule says, and keep both, unlike `## Open` items, except as step 4 says for a dropped idea, because write-srd's Gate checks them.
+Record the User's answer to an Open Question that names the User as decider under that question, with its date and leaving out any proposal, as `~/.sdlc/install/workflow-proposals.md`'s Proposals rule says, and keep both, unlike `## Open` items, except as step 4 says for a dropped idea, because write-srd's Gate checks them.
 
 Create or update the Idea's Doc titled `PRD`. Set it `draft` because a new or revised PRD needs approval. Record any proposal comparison under `## Progress`, and declined or unaddressed review findings with their reasons under `## Declined findings`, on the PRD.
 
@@ -73,7 +73,7 @@ While you work, note in your ticket's retrospective notes file, with evidence, y
 
 Report the PRD's ID, anything left unaddressed with the reason, and each proposal you left out, with its source.
 
-The PRD remains `draft` and awaits the Managing Intelligence's approval. The Managing Intelligence sets it `defined` on approval. If the Idea has an SRD, suggest write-srd's revision next and no build work before it, as `~/.sdlc/install/workflow-flows.md`'s SRD revisions rule says.
+The PRD remains `draft` and awaits the Managing Intelligence's approval. The Managing Intelligence sets it `defined` on approval. If the Idea has an SRD, suggest write-srd's revision next and no build work before it, as `~/.sdlc/install/workflow-ideas.md`'s SRD revisions rule says.
 
 End with Tool feedback, as `~/.sdlc/install/workflow.md` says.
 

@@ -11,7 +11,7 @@ You review documentation for a Task, Idea or Bug.
 
 ## Loading SDLC
 
-You are running an SDLC software development workflow. Before anything else, read these: `~/.sdlc/install/workflow.md` for shared rules and `~/.sdlc/install/workflow-reviews.md` for review findings. Then follow this skill. After a compaction, re-read them before going on.
+You are running an SDLC software development workflow. Before anything else, read these: `~/.sdlc/install/workflow.md` for shared rules, `~/.sdlc/install/workflow-reviews.md` for review findings and `~/.sdlc/install/workflow-changelogs.md` for changelog notes. Then follow this skill. After a compaction, re-read them before going on.
 
 ## Input
 
@@ -41,7 +41,7 @@ When your launch says this is a later round, apply these steps only to what `~/.
    - Does any doc need updating, and which sections?
    - Does any doc need trimming, and which sections?
    - Should any doc be deleted?
-   - Does the work add its changelog note, and edit no changelog, as `~/.sdlc/install/workflow.md`'s Changelogs says?
+   - Does the work add its changelog note, and edit no changelog, as `~/.sdlc/install/workflow-changelogs.md` says?
 4. **Check completion.** Check each reviewed Subtask's `## Acceptance criteria` and report unmet criteria, because they define completion.
 
 ## Child Agents

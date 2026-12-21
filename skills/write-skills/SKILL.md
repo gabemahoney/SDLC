@@ -11,7 +11,7 @@ You file a Skills ticket as the first step of the Skills flow, and revise it. It
 
 ## Loading SDLC
 
-Read these first: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-flows.md` for the flows and approvals, `~/.sdlc/install/workflow-intake.md` for intakes and Resolvers and `~/.sdlc/install/workflow-filing.md` for the rules every ticket-filing skill follows.
+Read these first: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-flows.md` for the flows and approvals, `~/.sdlc/install/workflow-intake.md` for intakes and Resolvers, `~/.sdlc/install/workflow-proposals.md` for proposals, `~/.sdlc/install/workflow-filing.md` for the rules every ticket-filing skill follows and `~/.sdlc/install/workflow-skills.md` for the Skills flow and its approvals.
 
 ## Input
 
@@ -39,7 +39,7 @@ None: you file the ticket yourself.
 
 ## Writes
 
-A new `draft` Skills ticket in the Ideas store, marked as `protocol:ticket.md` says, filed or revised as `~/.sdlc/install/workflow-filing.md` says. File no child tickets, because skills-planner decides the work with the User. When you revise an approved goal, also remove the goal and plan approval marks (`protocol:ticket.md`) and set it and its child tickets `draft`, as `~/.sdlc/install/workflow-flows.md`'s Approvals and acceptance says.
+A new `draft` Skills ticket in the Ideas store, marked as `protocol:ticket.md` says, filed or revised as `~/.sdlc/install/workflow-filing.md` says. File no child tickets, because skills-planner decides the work with the User. When you revise an approved goal, also remove the goal and plan approval marks (`protocol:ticket.md`) and set it and its child tickets `draft`, as `~/.sdlc/install/workflow-skills.md`'s Skills approvals says.
 
 ## Retrospective notes
 

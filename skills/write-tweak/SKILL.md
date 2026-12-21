@@ -11,7 +11,7 @@ You file a Tweak as the first step of the Tweak flow, and revise it.
 
 ## Loading SDLC
 
-Read these first: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-flows.md` for the flows and approvals, `~/.sdlc/install/workflow-intake.md` for intakes and Resolvers, `~/.sdlc/install/workflow-filing.md` for the rules every ticket-filing skill follows and `~/.sdlc/install/workflow-agents.md` for Child Agents, steps and Thinking Levels.
+Read these first: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-flows.md` for the flows and approvals, `~/.sdlc/install/workflow-intake.md` for intakes and Resolvers, `~/.sdlc/install/workflow-proposals.md` for proposals, `~/.sdlc/install/workflow-filing.md` for the rules every ticket-filing skill follows and `~/.sdlc/install/workflow-agents.md` for Child Agents, steps and Thinking Levels.
 
 ## Input
 
@@ -39,7 +39,7 @@ None: you file the Tweak yourself.
 
 ## Writes
 
-A new `draft` Tweak in the Ideas store, marked as `protocol:ticket.md` says, filed or revised as `~/.sdlc/install/workflow-filing.md` says. File the Tweak's behaviour as direction, not a proposal, because the User, or the program manager in their place, settled that it is required, as `~/.sdlc/install/workflow-flows.md`'s Flows says. In `## Description`, attribute to the User behaviour they stated or confirmed and mark behaviour the program manager scoped as its direction, keeping both on revision, because only the program manager's direction is its to change (`~/.sdlc/install/workflow.md`'s Respected rules).
+A new `draft` Tweak in the Ideas store, marked as `protocol:ticket.md` says, filed or revised as `~/.sdlc/install/workflow-filing.md` says. File the Tweak's behaviour as direction, not a proposal, because the User, or the program manager in their place, settled that it is required, as `~/.sdlc/install/workflow-filing.md`'s Classifying work says. In `## Description`, attribute to the User behaviour they stated or confirmed and mark behaviour the program manager scoped as its direction, keeping both on revision, because only the program manager's direction is its to change (`~/.sdlc/install/workflow.md`'s Respected rules).
 
 Set or replace the Tweak's `thinking_level:<label>` tag, through `protocol:ticket.md`, because it sets how hard build-tweak's `code-writer` thinks. Use `medium`, `high` or `xhigh`, matching how hard the change is and how bad a mistake would be:
 - `medium`: routine changes in one place that follow an established pattern, including trivial ones such as wording or a config value.

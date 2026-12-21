@@ -11,7 +11,7 @@ You write documentation Subtasks for a Task.
 
 ## Loading SDLC
 
-You are running an SDLC software development workflow. Before anything else, read these: `~/.sdlc/install/workflow.md` for shared rules, `~/.sdlc/install/workflow-checks.md` for Build Commands and checks and `~/.sdlc/install/workflow-reviews.md` for review findings. Then follow this skill. After a compaction, re-read them before going on.
+You are running an SDLC software development workflow. Before anything else, read these: `~/.sdlc/install/workflow.md` for shared rules, `~/.sdlc/install/workflow-checks.md` for Build Commands and checks, `~/.sdlc/install/workflow-reviews.md` for review findings and `~/.sdlc/install/workflow-changelogs.md` for changelog notes. Then follow this skill. After a compaction, re-read them before going on.
 
 ## Input
 
@@ -37,7 +37,7 @@ Run only when your Task is `draft`, because a Task is planned only while `draft`
    - Which docs need updating, and which sections?
    - Which docs need trimming, and which sections?
    - Do any docs need deleting?
-   - Does the Task add or update its Idea's changelog note, as `~/.sdlc/install/workflow.md`'s Changelogs says?
+   - Does the Task add or update its Idea's changelog note, as `~/.sdlc/install/workflow-changelogs.md` says?
 2. **Write Subtasks.** Create or revise your Subtasks as `draft` children of the Task using the template below. Identify implementation and testing prerequisites so documentation follows the work it describes.
 3. **Make edits.** When your Main Agent sends edits, apply them to your Subtasks.
 

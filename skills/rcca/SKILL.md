@@ -13,7 +13,7 @@ An RCCA lives in a Research ticket titled `RCCA: <problem>`, with its Report as 
 
 ## Loading SDLC
 
-Read these first: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations and `~/.sdlc/install/workflow-flows.md` for the flows and approvals.
+Read these first: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations and `~/.sdlc/install/workflow-flows.md` for the flows and approvals and `~/.sdlc/install/workflow-retrospectives.md` for RCCA.
 
 ## Input
 

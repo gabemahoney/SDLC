@@ -11,7 +11,7 @@ You merge an accepted Idea's, Tweak's, Bug's or Skills ticket's branch into each
 
 ## Loading SDLC
 
-Read these first: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations and `~/.sdlc/install/workflow-worktrees.md` for worktrees and merges.
+Read these first: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations and `~/.sdlc/install/workflow-worktrees.md` for worktrees and `~/.sdlc/install/workflow-merging.md` for Bundles and merges.
 
 ## Input
 
@@ -29,10 +29,10 @@ Run only when all of these are true:
 
 - The Idea, Tweak, Bug or Skills ticket is `done`, and so is every ticket bundled on its branch, because only accepted work goes back to the base branch. Otherwise, stop and report which isn't.
 - The Idea's Plan or the Tweak, Bug or Skills ticket has a `## Worktrees` record. Otherwise, stop and tell the Managing Intelligence, because there is nothing recorded to merge. If it says `none`, change nothing and suggest release, because no repo changed.
-- For a bundle, every bundled ticket's record agrees, as `~/.sdlc/install/workflow-worktrees.md`'s Merging Bugs and Tweaks says. Otherwise, stop and tell the Managing Intelligence which differ.
+- For a bundle, every bundled ticket's record agrees, as `~/.sdlc/install/workflow-merging.md`'s Merging Bugs, Tweaks and Skills tickets says. Otherwise, stop and tell the Managing Intelligence which differ.
 - The worktrees still to merge are on their recorded branches, and they and their base checkouts, as `~/.sdlc/install/workflow-worktrees.md`'s Worktrees rule finds them, have no uncommitted changes, because merging could otherwise mix in or lose someone's work. Otherwise, stop and tell the Managing Intelligence which ones aren't.
 - The Managing Intelligence's launch confirms that no Agent works in the worktrees or changes files in their base checkouts, because you remove the one and merge into the other, and only it sees which Agents run. Otherwise, stop and ask it to confirm.
-- In each repo, `git diff --name-only --no-renames <base>...<branch>` lists no file `setting:locked_files` names, unless the ticket records the User's OK for it, or, for a bundle, the OKs `~/.sdlc/install/workflow-worktrees.md`'s Merging Bugs and Tweaks requires are recorded, because only the User changes those (`~/.sdlc/install/workflow.md`'s Locked files). Otherwise, stop and tell the Managing Intelligence which files changed; once it commits any wanted change itself on the base, in its base checkout, and merges the base into the branch, keeping the base's copy, the diff clears.
+- In each repo, `git diff --name-only --no-renames <base>...<branch>` lists no file `setting:locked_files` names, unless the ticket records the User's OK for it, or, for a bundle, the OKs `~/.sdlc/install/workflow-merging.md`'s Merging Bugs, Tweaks and Skills tickets requires are recorded, because only the User changes those (`~/.sdlc/install/workflow.md`'s Locked files). Otherwise, stop and tell the Managing Intelligence which files changed; once it commits any wanted change itself on the base, in its base checkout, and merges the base into the branch, keeping the base's copy, the diff clears.
 
 ## Steps
 
