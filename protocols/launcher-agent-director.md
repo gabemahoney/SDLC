@@ -14,7 +14,7 @@ Both run in their own agent-director sessions. The Managing Intelligence launche
 
 ## Launching a Main Agent
 
-Use the Managing Intelligence's recorded skill and ticket, with the settings resolved for a Main Agent through `~/.sdlc/install/workflow-agents.md`'s Thinking Levels, which try `setting:main_agent_levels` before `setting:levels`, so the session uses the configured Agent, model and effort or mode. Read the selected `protocol:agent-<agent>.md` and use the template its `## Launch template` selects for the resolved level, with `claude` (for `claude-code`), `codex`, `cursor` or, for a Child Agent only, `droid` as `<agent>`:
+Use the Managing Intelligence's recorded skill and ticket, at the skill's fixed level, never the ticket's tag, with the settings resolved for a Main Agent through `~/.sdlc/install/workflow-agents.md`'s Thinking Levels, which try `setting:main_agent_levels` before `setting:levels`, so the session uses the configured Agent, model and effort or mode. Read the selected `protocol:agent-<agent>.md` and use the template its `## Launch template` selects for the resolved level, with `claude` (for `claude-code`), `codex`, `cursor` or, for a Child Agent only, `droid` as `<agent>`:
 
 ```sh
 agent-director spawn --template '<template>' --agent '<agent>' --cwd '<folder>'
