@@ -1,0 +1,234 @@
+"""Unit tests for sdlc_usage.py. Run: python3 -I -m unittest discover -s tools/usage/tests"""
+import argparse
+import contextlib
+import io
+import importlib.util
+import json
+import os
+import tempfile
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FX = os.path.join(HERE, "fixtures")
+_spec = importlib.util.spec_from_file_location("sdlc_usage", os.path.join(HERE, "..", "sdlc_usage.py"))
+su = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(su)
+
+NAMES = su.load_skill_names(os.path.join(FX, "skills"))
+RX = su.skill_regexes(NAMES)
+CX = os.path.join(FX, "codex", "2026", "12", "20")
+
+
+def row(iid, agent, path, parent, template, args, state="ended", start="2026-12-20T10:00:00Z", end="2026-12-20T11:00:00Z", cwd="/home/horde/projects/demo-project"):
+    return {"instance_id": iid, "agent": agent, "jsonl_path": path, "parent_id": parent, "state": state,
+            "labels": {"template": template}, "agent_args": args, "cwd": cwd, "started_at": start,
+            "ended_at": end if state not in su.LIVE else None, "prior_sessions": []}
+
+
+def fake_rows():
+    return {
+        "main": row("main", "claude", os.path.join(FX, "claude", "sess-1.jsonl"), "cscb_horde_dev_demo",
+                    "CLAUDE_WORKER_HIGH", ["--model", "claude-opus-5-5[1m]", "--effort", "high"]),
+        "kid": row("kid", "codex", os.path.join(CX, "rollout-2026-12-20T12-00-00-S1.jsonl"), "main",
+                   "CODEX_WORKER_SOL_HIGH", ["--model", "gpt-6.1-sol", "-c", 'model_reasoning_effort="high"'],
+                   end="2026-12-20T12:30:00Z"),
+        "grandkid": row("grandkid", "claude", os.path.join(FX, "claude", "sess-2.jsonl"), "kid",
+                        "CLAUDE_HUB_WORKER_LOW", ["--model", "aws/anthropic/bedrock-claude-opus-5-5", "--effort", "low"]),
+        "plain": row("plain", "codex", os.path.join(CX, "rollout-2026-12-20T13-00-00-S2.jsonl"), "cscb_horde_dev_other",
+                     "CODEX_WORKER_ASTRA_OR_XHIGH", ["--model", "openai/gpt-6-astra", "-c", 'model_reasoning_effort="xhigh"'],
+                     state="working", start="2026-12-20T13:00:00Z"),
+        "droid": row("droid", "droid", "", "cscb_horde_dev_other", "DROID_WORKER", ["--model", "claude-opus-5-5"],
+                     start="2026-12-20T14:00:00Z"),
+    }
+
+
+class SkillAndTickets(unittest.TestCase):
+    def test_forms(self):
+        cases = {
+            "Read x first. Then run /fix-bug as the brief directs.": "fix-bug",
+            "$code-writer b.maz: do the task": "code-writer",
+            "Read and follow /home/horde/.claude/skills/code-writer-planner/SKILL.md for t1.abc": "code-writer-planner",
+            "Run code-review (/x) on Idea b.1e5": "code-review",
+            "finish the release skill for bees 0.9.9": "release",
+            "<command-name>/code-review</command-name>": "code-review",
+            "Read /home/horde/brief.md and carry it out.": None,
+            "edit /home/horde/projects/x/skills/fix-bug-notes.md": None,
+        }
+        for prompt, want in cases.items():
+            self.assertEqual(su.detect_skill(prompt, RX), want, prompt)
+
+    def test_earliest_wins_and_no_prefix_match(self):
+        self.assertEqual(su.detect_skill("run release, then teardown via /code-writer", RX), "release")
+        self.assertEqual(su.detect_skill("$code-writer-planner b.abc", RX), "code-writer-planner")
+
+    def test_plain_marker_and_aux_skills(self):
+        self.assertIsNone(su.detect_skill("Plain task, not an SDLC skill run. Later: run /fix-bug", RX))
+        self.assertIsNone(su.detect_skill("Use the release notes.", RX))
+        names = su.skill_regexes(NAMES | {"configure-worktree", "skill-writing"})
+        text = "1. Run /configure-worktree for b.ayg. 2. Then run /fix-bug. Writing method: the skill-writing skill"
+        self.assertEqual(su.detect_skills(text, names), ["configure-worktree", "fix-bug", "skill-writing"])
+        self.assertEqual(su.detect_skill(text, names), "fix-bug")
+        self.assertEqual(su.detect_skill("Run /configure-worktree for b.ayg", names), "configure-worktree")
+
+    def test_tickets(self):
+        self.assertEqual(su.detect_tickets("Idea b.1e5 from PRD t1.1e5.fg; see b-cho-brief.md and notes.txt b.txt"),
+                         ["b.1e5", "t1.1e5.fg", "b.cho"])
+        self.assertEqual(su.bee_of("t1.1e5.fg"), "b.1e5")
+
+
+class Briefs(unittest.TestCase):
+    def test_brief_paths_and_cache_survives_deletion(self):
+        with tempfile.TemporaryDirectory() as d:
+            brief = os.path.join(d, "b-x3e-brief.md")
+            with open(brief, "w") as f:
+                f.write("Bug b.x3e. Run /fix-bug (skill ~/.claude/skills/fix-bug/SKILL.md).")
+            prompt = f"Read /home/horde/.config/agent-director/worker-prompt.md first. Then follow {brief}."
+            self.assertEqual(su.brief_paths(prompt), [brief])
+            cache = su.Cache(os.path.join(d, "cache.json"))
+            self.assertIn("fix-bug", su.read_brief(brief, cache))
+            os.remove(brief)
+            self.assertIn("fix-bug", su.read_brief(brief, cache))  # first text kept
+            rows = {"w": row("w", "claude", "", "cscb_bot", "T", ["--model", "claude-opus-5-5", prompt])}
+            w = su.build_workers(rows, cache, RX, "box1")[0]["w"]
+            self.assertEqual((w["skill"], w["skill_source"], w["tickets"]), ("fix-bug", "brief", ["b.x3e"]))
+
+
+class Classification(unittest.TestCase):
+    def test_project(self):
+        self.assertEqual(su.project_of("/home/horde/projects/bees-project/.worktrees/b.1/bees", None),
+                         ("bees-project", "/home/horde/projects/bees-project"))
+        self.assertEqual(su.project_of("/home/horde/.horde-tmp", "Project /home/horde/projects/pgm-project; x")[0], "pgm-project")
+
+    def test_route(self):
+        self.assertEqual(su.route_of("claude", "aws/anthropic/bedrock-claude-opus-5-5", "X", ""), "inferencehub")
+        self.assertEqual(su.route_of("claude", "claude-opus-5-5[1m]", "CLAUDE_WORKER_HIGH", "/h/.claude/projects/a.jsonl"), "claude-seat")
+        self.assertEqual(su.route_of("codex", "openai/gpt-6-astra", "", ""), "openrouter")
+        self.assertEqual(su.route_of("codex", "gpt-6.3-astra", "CODEX_WORKER_ASTRA_6_3_ENT", ""), "codex")
+
+    def test_canonical_model(self):
+        self.assertEqual(su.canonical_model("aws/anthropic/bedrock-claude-opus-5-5"), "claude-opus-5-5")
+        self.assertEqual(su.canonical_model("claude-opus-5-5[1m]"), "claude-opus-5-5")
+        self.assertEqual(su.canonical_model("openai/gpt-6-astra"), "gpt-6-astra")
+
+
+class Transcripts(unittest.TestCase):
+    def test_claude_prefers_cost_state(self):
+        p = su.parse_claude(os.path.join(FX, "claude", "sess-1.jsonl"))
+        self.assertEqual(p["token_source"], "cost-state")
+        self.assertEqual(p["subagents"], 1)
+        self.assertTrue(p["prompt"].startswith("Read /home/horde/.config"))  # meta hook line skipped
+        by = {u["model"]: u for u in p["usage"]}
+        self.assertEqual(by["claude-opus-5-5"]["out"], 200)
+        self.assertEqual(by["claude-opus-5-5"]["cache_write_1h"], 500)
+        self.assertEqual(by["claude-opus-5-5"]["geo"], "us")
+        self.assertEqual(by["claude-haiku-5-5"]["in"], 5)
+        # message sum: msg_1 counted once despite two log lines, subagent msg_3 included
+        self.assertEqual(p["msg_tokens"]["claude-opus-5-5"], {"in": 6, "out": 180, "cache_read": 3000, "cache_write": 540, "cache_write_1h": 500})
+        self.assertEqual(p["first_ts"], "2026-12-20T10:00:00.000Z")
+        self.assertEqual(p["last_ts"], "2026-12-20T10:06:00.000Z")
+
+    def test_claude_messages_fallback_skips_synthetic(self):
+        p = su.parse_claude(os.path.join(FX, "claude", "sess-2.jsonl"))
+        self.assertEqual(p["token_source"], "messages")
+        self.assertEqual([(u["model"], u["out"], u["cache_read"]) for u in p["usage"]], [("claude-opus-5-5", 50, 2000)])
+        self.assertEqual(su.detect_skill(p["prompt"], RX), "code-review")
+
+    def test_codex_records(self):
+        p = su.parse_codex(os.path.join(CX, "rollout-2026-12-20T12-00-00-S1.jsonl"))
+        self.assertEqual(p["token_source"], "usage-records")
+        self.assertEqual(p["injected_skills"], ["code-writer"])
+        self.assertTrue(p["prompt"].startswith("Read worker-prompt.md first. $code-writer"))
+        by = {u["tier"]: u for u in p["usage"]}
+        self.assertEqual((by["std"]["in"], by["std"]["cache_read"], by["std"]["out"]), (200, 800, 50))  # r1 once
+        self.assertEqual((by["long"]["in"], by["long"]["cache_read"], by["long"]["out"]), (10000, 290000, 10))
+        self.assertEqual(p["effort"], "high")
+
+    def test_codex_total_fallback(self):
+        p = su.parse_codex(os.path.join(CX, "rollout-2026-12-20T13-00-00-S2.jsonl"))
+        self.assertEqual(p["token_source"], "token-count-total")
+        self.assertEqual([(u["model"], u["in"], u["cache_read"], u["out"]) for u in p["usage"]], [("gpt-6.3-astra", 1000, 4000, 70)])
+
+
+class Rollup(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        cache = su.Cache(os.path.join(self.tmp.name, "cache.json"))
+        self.workers, self.used = su.build_workers(fake_rows(), cache, RX, "box1")
+        self.runs = {r["root_instance"]: r for r in su.build_runs(self.workers, "box1")}
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_codex_subagent_included(self):
+        w = self.workers["kid"]
+        self.assertEqual(w["subagents"], 1)
+        std = [u for u in w["usage"] if u["tier"] == "std"][0]
+        self.assertEqual((std["in"], std["out"]), (300, 55))  # 200 + subagent 100; 50 + 5
+        self.assertEqual(w["route"], "codex")
+        self.assertEqual(w["skill"], "code-writer")
+
+    def test_roots(self):
+        self.assertEqual(sorted(self.runs), ["droid", "main", "plain"])
+        m = self.runs["main"]
+        self.assertEqual((m["bot"], m["project"], m["skill"], m["children"]), ("horde_dev_demo", "demo-project", "fix-bug", 2))
+        self.assertEqual(m["tickets"], ["b.x3e"])
+        self.assertEqual(m["child_skills"], {"code-writer": 1, "code-review": 1})
+        self.assertEqual(m["inproc_subagents"], 2)
+        self.assertEqual(m["elapsed_s"], 9000)  # 10:00 -> grandkid end 12:30
+        routes = {(u["route"], u["model"], u["tier"]) for u in m["usage"]}
+        self.assertIn(("inferencehub", "claude-opus-5-5", "std"), routes)
+        self.assertIn(("codex", "gpt-6.1-sol", "long"), routes)
+        self.assertEqual(m["tokens_out"], 200 + 5 + 55 + 10 + 50)
+
+    def test_plain_live_and_droid(self):
+        p = self.runs["plain"]
+        self.assertEqual((p["skill"], p["live"], p["end"], p["route"]), ("plain", True, None, "openrouter"))
+        d = self.runs["droid"]
+        self.assertEqual((d["missing_transcripts"], d["unpriced_agents"], d["tokens_out"]), (1, ["droid"], 0))
+
+
+class Pricing(unittest.TestCase):
+    prices = su.load_prices(os.path.join(HERE, "..", "prices.json"))
+
+    def test_list_price_with_geo_and_1h(self):
+        u = {"route": "claude-seat", "model": "claude-opus-5-5", "geo": "us", "tier": "std",
+             "in": 1_000_000, "out": 1_000_000, "cache_read": 1_000_000, "cache_write": 2_000_000, "cache_write_1h": 1_000_000}
+        self.assertAlmostEqual(su.price_usage(u, self.prices, "list"), (4 + 20 + 0.2 + 5 + 8) * 1.1)
+        self.assertIsNone(su.price_usage(u, self.prices, "route"))  # seat rate unknown
+
+    def test_openrouter_long_tier(self):
+        u = {"route": "openrouter", "model": "gpt-6-astra", "geo": "", "tier": "long",
+             "in": 1_000_000, "out": 1_000_000, "cache_read": 0, "cache_write": 0, "cache_write_1h": 0}
+        self.assertAlmostEqual(su.price_usage(u, self.prices, "route"), 20 + 75)
+
+    def test_unknown_model_blank(self):
+        u = {"route": "openrouter", "model": "mystery", "tier": "std", "in": 1, "out": 0, "cache_read": 0, "cache_write": 0, "cache_write_1h": 0}
+        self.assertIsNone(su.price_usage(u, self.prices, "list"))
+
+    def test_real_transcript_matches_claude_code_cost(self):
+        # Opus 5.5 usage and totalCostUSD from a real dev2 cost-state record (2026-12-14).
+        u = {"route": "claude-seat", "model": "claude-opus-5-5", "geo": "us", "tier": "std", "in": 36636, "out": 393999,
+             "cache_read": 90648990, "cache_write": 1841459, "cache_write_1h": 1839124}
+        self.assertAlmostEqual(su.price_usage(u, self.prices, "list"), 44.9690879, places=3)
+
+
+class CollectIdempotent(unittest.TestCase):
+    def test_rerun_updates_without_duplicates(self):
+        with tempfile.TemporaryDirectory() as out:
+            rows = fake_rows()
+            su.load_ad_rows = lambda: ([], dict(rows))
+            opts = argparse.Namespace(out=out, box="box1", no_quality=True, skills_dir=os.path.join(FX, "skills"))
+            with contextlib.redirect_stdout(io.StringIO()):
+                su.collect(opts)
+            first = su.read_jsonl(os.path.join(out, "runs.jsonl"))
+            del rows["droid"]  # agent-director expired a row: its run row stays
+            with contextlib.redirect_stdout(io.StringIO()):
+                su.collect(opts)
+            second = su.read_jsonl(os.path.join(out, "runs.jsonl"))
+            self.assertEqual(sorted(r["key"] for r in first), sorted(r["key"] for r in second))
+            self.assertEqual(len(second), 3)
+            self.assertEqual(len(su.read_jsonl(os.path.join(out, "workers.jsonl"))), 5)
+
+
+if __name__ == "__main__":
+    unittest.main()

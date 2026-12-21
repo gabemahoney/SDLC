@@ -1,0 +1,4 @@
+{"timestamp":"2026-12-20T13:00:00.000Z","type":"session_meta","payload":{"id":"S2","session_id":"S2","source":"cli"}}
+{"timestamp":"2026-12-20T13:00:01.000Z","type":"turn_context","payload":{"turn_id":"T1","model":"gpt-6.3-astra","effort":"xhigh"}}
+{"timestamp":"2026-12-20T13:00:02.000Z","type":"event_msg","payload":{"type":"user_message","message":"Plain brief: read /home/horde/.horde-tmp/x.md and report."}}
+{"timestamp":"2026-12-20T13:00:09.000Z","type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"input_tokens":5000,"cached_input_tokens":4000,"cache_write_input_tokens":0,"output_tokens":70}}}}
