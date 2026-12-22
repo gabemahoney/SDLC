@@ -55,7 +55,7 @@ End with Tool feedback, as `~/.sdlc/install/workflow.md` says.
 
 ## Plan layout
 
-The graph is the map. `docs/skill-map.md` holds the same graph without the labels.
+The graph is the map. `docs/skill-map.md` keeps every node and edge, skill or not, and drops node tags, edge texts and call numbers, because the committed map shows structure and those record build state and call order, which change.
 
 ```mermaid
 flowchart LR
