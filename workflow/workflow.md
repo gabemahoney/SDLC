@@ -4,8 +4,8 @@ This is the core every skill loads. Topic files beside it in `~/.sdlc/install/` 
 
 - `workflow-flows.md`: Flows, and Approvals and acceptance.
 - `workflow-retrospectives.md`: Managing Intelligence retrospectives and RCCA.
-- `workflow-ideas.md`: the Idea flow, its rounds and model checks, Parallel Epics and SRD revisions.
-- `workflow-skills.md`: the Skills flow's build, review, acceptance and revisions.
+- `workflow-ideas.md`: the Idea flow, Parallel Epics and SRD revisions.
+- `workflow-skills.md`: the Skills flow and Skills approvals.
 - `workflow-worktrees.md`: Worktrees and Launch folder.
 - `workflow-merging.md`: Bundles, and Merging Bugs, Tweaks and Skills tickets.
 - `workflow-agents.md`: Skills Child Agents run, Steps sized to the work, Thinking Levels, Child Agents and Context.
@@ -15,7 +15,7 @@ This is the core every skill loads. Topic files beside it in `~/.sdlc/install/` 
 - `workflow-intake.md`: Intakes and Resolvers.
 - `workflow-proposals.md`: Proposals.
 - `workflow-filing.md`: Classifying work and Filing tickets.
-- `workflow-changelogs.md`: Changelogs, for whoever writes, plans or reviews docs, and release.
+- `workflow-changelogs.md`: Changelogs.
 - `workflow-protocols.md`: the sections the Ticket System and Launcher Protocol Files must define.
 
 Your skill's Loading SDLC names the files it reads, so a short Run doesn't pay for rules it never uses. Read each in full. When your work reaches a rule in a file your skill doesn't name, such as one a reference points to, read that file before acting, because a reference doesn't carry the rule. The Managing Intelligence reads them all, because it runs every flow.
@@ -38,7 +38,7 @@ Your skill's Loading SDLC names the files it reads, so a short Run doesn't pay f
 - **Wording work:** changes to the plain-English skills, prompts or agent guides a Project ships or keeps for Agents to follow. Outside the Skills flow, code-writer writes it and code-review reviews it, as they do source, even where a code change leaves it wrong; it is never documentation for doc-writer, doc-review or fix-bug's Docs only pipeline, because they follow the doc guide. Its writer and reviewer follow the `skill-writing` skill, found where your Agent Protocol File says skills are installed, in place of the code craft in `guide:engineering-best-practices.md` and `guide:test-guide.md`, because that craft can't show wording is clear or consistent; any rule a Guidance Document sets for such text or for every change still applies, because only the User waives a guide rule. It is tested like docs, as `~/.sdlc/install/workflow-agents.md`'s Steps sized to the work says; text that code loads is also data or config, so the tests that load it still run.
 - **Dependency:** a link meaning one ticket can't start until another is `done`, such as between Epics or between Tasks.
 - **Association:** a link between related tickets where neither waits on the other, such as a Plan and its Idea, or an SRD and a Research ticket it cites.
-- **Source Reference:** a link to a ticket's origin outside the ticket system, such as a GitHub issue or file. write-prd and define-bug use it to establish requirements. Where it conflicts with an Idea's or Tweak's approved text, the approved text wins, because write-idea's and write-tweak's revisions record later direction from its owner. Downstream skills use the requirements on the tickets, so external changes cannot silently change their scope.
+- **Source Reference:** a link to a ticket's origin outside the ticket system, such as a GitHub issue or file. write-prd and define-bug use it to establish requirements. An Agent reads one as `~/.sdlc/install/workflow-proposals.md` says, because it may hold a proposal. Where it conflicts with an Idea's or Tweak's approved text, the approved text wins, because write-idea's and write-tweak's revisions record later direction from its owner. Downstream skills use the requirements on the tickets, so external changes cannot silently change their scope.
 - **Proposal:** a suggested fix, design, implementation or research answer that isn't the User's direction, kept off tickets as `~/.sdlc/install/workflow-proposals.md` says.
 - **Resolver:** the instructions for reading one kind of Source Reference (a GitHub URL uses `github`, a file path uses `file`), chosen as `~/.sdlc/install/workflow-intake.md` says.
 - **Intake:** the file of instructions for taking in new Ideas, Tweaks, Bugs or Skills tickets, whose path `setting:new_idea_intake`, `setting:new_bug_intake` or `setting:new_skills_intake` holds; `~/.sdlc/install/workflow-intake.md` says when plain text may replace it.
@@ -143,7 +143,7 @@ Write each reference in one pair of backticks, so an Agent knows whether to read
 
 ### Sessions and hand-offs
 
-The Managing Intelligence starts each skill Run in a fresh session, except skills-planner, which it follows in its own, because every turn of a long session re-reads the whole context and slows down. "Hand off" means a Main Agent records progress on the ticket and stops, and the Managing Intelligence starts a fresh session on the same ticket. A Main Agent that has run long hands off at the next natural break, such as between Tasks or fix rounds, or when the Managing Intelligence asks; one that can read its context use also hands off at 75%, because a nearly full context causes mistakes. A Main Agent records its Child Agents' full IDs, and the exact commands it uses to launch them and to run checks outside the session, under `## Progress` where its skill records progress, because a host may compact its context and a summary drops exact IDs and flags.
+The Managing Intelligence starts each skill Run in a fresh session, except skills-planner, which it follows in its own, because every turn of a long session re-reads the whole context and slows down. "Hand off" means a Main Agent records progress on the ticket and stops, and the Managing Intelligence starts a fresh session on the same ticket. A Main Agent hands off when the Managing Intelligence asks and, once it has run long, at the next natural break, such as between Tasks or fix rounds; one that can read its context use also hands off at 75%, because a nearly full context causes mistakes. A Main Agent records its Child Agents' full IDs, and the exact commands it uses to launch them and to run checks outside the session, under `## Progress` where its skill records progress, because a host may compact its context and a summary drops exact IDs and flags.
 
 ### Tickets carry the information
 
