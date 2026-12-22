@@ -11,7 +11,7 @@ You build a Tweak in the worktrees the Managing Intelligence set up, with one co
 
 ## Loading SDLC
 
-Read these first: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-flows.md` for the flows and approvals, `~/.sdlc/install/workflow-worktrees.md` for worktrees, `~/.sdlc/install/workflow-agents.md` for Child Agents, steps and Thinking Levels, `~/.sdlc/install/workflow-checks.md` for Build Commands and checks, `~/.sdlc/install/workflow-reviews.md` for review findings and `~/.sdlc/install/workflow-proposals.md` for proposals; the Tweak flow gives your place in it. Before reading a Source Reference, also read `~/.sdlc/install/workflow-intake.md` for intakes and Resolvers. For a bundle, also read `~/.sdlc/install/workflow-merging.md` for Bundles, and for a coding or documentation ticket, `~/.sdlc/install/workflow-skills.md` for the Skills flow.
+Read these first: `~/.sdlc/install/workflow.md` for shared rules, settings and file locations, `~/.sdlc/install/workflow-flows.md` for the flows and approvals, `~/.sdlc/install/workflow-worktrees.md` for worktrees, `~/.sdlc/install/workflow-agents.md` for Child Agents, steps and Thinking Levels, `~/.sdlc/install/workflow-checks.md` for Build Commands and checks, `~/.sdlc/install/workflow-reviews.md` for review findings and `~/.sdlc/install/workflow-proposals.md` for proposals; the Tweak flow gives your place in it. Before reading a Source Reference, also read `~/.sdlc/install/workflow-intake.md` for intakes and Resolvers. For several Tweaks, or a Tweak whose `## Worktrees` names a bundle, also read `~/.sdlc/install/workflow-merging.md` for Bundles, and for a coding or documentation ticket, `~/.sdlc/install/workflow-skills.md` for the Skills flow.
 
 ## Input
 

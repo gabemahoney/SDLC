@@ -44,7 +44,7 @@ End your turn with your report or question as the final message, so your Main Ag
 
 ## Knowing when a Child Agent's state changes
 
-While work is outstanding, wait by running the command optional `setting:child_watch_command` names, followed by your Child Agents' ids, as one plain command, because agent-director doesn't notify you. Never write your own shell watch loop, because an Agent may ask permission for its shell constructs, stalling you until a human answers, while a host can allowlist one fixed command.
+While work is outstanding, wait by running the command `setting:child_watch_command` names, followed by your Child Agents' ids, as one plain command, because agent-director doesn't notify you. Never write your own shell watch loop, because an Agent may ask permission for its shell constructs, stalling you until a human answers, while a host can allowlist one fixed command.
 
 The command returns as soon as any Child Agent's state is other than `pending` or `working`, printing `<id> <state>`, because a wait that ends only on some states, such as `check_permission`, stalls on the others. It can instead return on a timeout with nothing changed, printing exactly one `timeout` line and no `<id> <state>` lines; then run it again instead of treating a Child Agent as changed, branching on that line rather than the exit status, because both returns exit 0.
 
