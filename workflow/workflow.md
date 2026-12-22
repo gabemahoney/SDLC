@@ -11,7 +11,7 @@ This is the core every skill loads. Topic files beside it in `~/.sdlc/install/` 
 - `workflow-agents.md`: Skills Child Agents run, Steps sized to the work, Thinking Levels, Child Agents and Context.
 - `workflow-checks.md`: Build Commands and Checks.
 - `workflow-reviews.md`: Review findings.
-- `workflow-models.md`: what to model, gating, during-build and inductive checks, and the Model Check section.
+- `workflow-models.md`: what to model, gating, during-build and inductive checks, the Model Check section and requirements text.
 - `workflow-intake.md`: Intakes and Resolvers.
 - `workflow-proposals.md`: Proposals.
 - `workflow-filing.md`: Classifying work and Filing tickets.
