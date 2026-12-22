@@ -58,7 +58,7 @@ Revise the existing Plan; create one only if absent, so the Idea keeps one Plan.
 ## Writes
 
 - **The Plan:** one per Idea, in the Plans store, with an Association to its Idea so later skills can find the requirements. A new Plan starts `draft`, and becomes `defined`, `active` or `done` in step 4. During a revision, you add to `## Paused Epics` in step 2 and remove it in step 4.
-- **The Idea:** delete each `write-srd gap:` item whose work step 2 put in a Round Feedback Epic.
+- **The Idea:** delete each `write-srd gap:` item the approved SRD covers, or whose PRD requirement is gone, once step 2 has put any work it needs in a Round Feedback Epic, because write-srd has nothing left to do on it.
 - **Its Epics:** children of the Plan. Record a Dependency from one Epic on another only when all of it needs the other `done`; when only part does, make that part its own Epic. New and changed Epics are `draft`. When revising a Plan, remove any Epic the changed SRD no longer calls for, but keep Round Feedback Epics, because idea-review files them from review rather than the SRD.
 
 ## Retrospective notes

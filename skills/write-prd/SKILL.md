@@ -58,7 +58,7 @@ Record each waiver of a respected rule once under `## Guide exceptions` on the P
 
 State behaviour the Idea leaves unchanged as a requirement, not a question for the User. Name the User as decider only for a choice that changes what users or callers get, and give that question enough context to answer without reading the PRD: what changes and the options.
 
-Record the User's answer to an Open Question that names the User as decider under that question, with its date and leaving out any proposal, as `~/.sdlc/install/workflow-proposals.md`'s Proposals rule says, and keep both, unlike `## Open` items, except as step 4 says for a dropped idea, because write-srd's Gate checks them.
+Open Questions serve as the PRD's `## Open`, except that one naming the User as decider keeps the User's answer: record it under the question, with its date and leaving out any proposal, as `~/.sdlc/install/workflow-proposals.md`'s Proposals rule says, and keep both, except as step 4 says for a dropped idea, because write-srd's Gate checks them.
 
 Create or update the Idea's Doc titled `PRD`. Set it `draft` because a new or revised PRD needs approval. Record any proposal comparison under `## Progress`, and declined or unaddressed review findings with their reasons under `## Declined findings`, on the PRD.
 
