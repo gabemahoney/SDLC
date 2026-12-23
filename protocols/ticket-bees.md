@@ -21,7 +21,7 @@ Keep every ticket title you write to a few words, like an email subject line, wi
 
 When a skill says to:
 
-- **Update a ticket section:** bees replaces whole bodies, so change only that section and keep the rest. Keep one writer per ticket at a time, so no update is lost.
+- **Update a ticket section:** change it with `edit-ticket-body`, or add to the body's last section with `append-ticket-body`, because both leave the rest of the body alone. `update-ticket --body` replaces the whole body, so use it only to rewrite the whole ticket, keeping every other section. Keep one writer per ticket at a time, so no update is lost.
 - **Add a Dependency:** use bees dependencies. Both tickets must be the same tier.
 - **Add an Association:** bees has no field for it, so record the related ticket's ID, and its hive path for shared Research, under `## Associations` on both tickets.
 - **Add a Source Reference:** record the intake URL or absolute file path under `## Source References`, citing a ticket's file as below, because skills read it from there.
