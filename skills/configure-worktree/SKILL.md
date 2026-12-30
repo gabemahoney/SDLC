@@ -32,6 +32,8 @@ Run only when the Idea and its Plan, or the Tweak, Bug or Skills ticket, are `de
 
 1. **Create or reuse the worktrees and record them** on the Idea's Plan or the Epic, Tweak, Bug or Skills ticket input, or record `none` when the work changes no repo, as `~/.sdlc/install/workflow-worktrees.md`'s Worktrees rule says, scope-file check first.
 
+   If you cannot write the main checkout's git metadata, give the Managing Intelligence the exact `git fetch`, branch creation and `git worktree add` commands, using `git -C` and absolute paths, and wait for it to run them, because sandboxed Agents cannot write `.git` but the Managing Intelligence can. Then verify the worktree, branch and base before recording them, so the record matches the result.
+
 ## Child Agents
 
 None: you prepare the worktrees yourself.
