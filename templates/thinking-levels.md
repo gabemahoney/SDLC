@@ -63,3 +63,16 @@ Use the same shape for optional `setting:main_agent_levels`, which Main Agent la
 high: {agent: claude-code, model: claude-opus-5-5, effort: high, template: CLAUDE_WORKER_HIGH}
 medium: {agent: claude-code, model: claude-opus-5-5, effort: medium, template: CLAUDE_WORKER_MEDIUM}
 ```
+
+## Level profiles
+
+Use the same shapes for an optional level profile, `setting:levels_<agent>` with any `setting:main_agent_levels_<agent>`, which callers running `<agent>` read in place of `setting:levels` and `setting:main_agent_levels`, as `~/.sdlc/install/workflow-agents.md` describes. For example, a Codex profile on a host with a Codex template for each level:
+
+```text
+## levels_codex
+max: {agent: codex, model: gpt-6-astra, effort: xhigh, template: CODEX_WORKER_MAX}
+xhigh: {agent: codex, model: gpt-6-astra, effort: xhigh, template: CODEX_WORKER_XHIGH}
+high: {agent: codex, model: gpt-6-astra, effort: high, template: CODEX_WORKER_HIGH}
+medium: {agent: codex, model: gpt-6-astra, effort: medium, template: CODEX_WORKER_MEDIUM}
+low: {agent: codex, model: gpt-6-astra, effort: low, template: CODEX_WORKER_LOW}
+```

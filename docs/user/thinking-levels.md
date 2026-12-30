@@ -45,6 +45,21 @@ medium: {agent: claude-code, model: claude-opus-5-5, effort: medium, template: C
 
 A Project's `main_agent_levels` replaces the home block, as `levels` does. The two settings resolve separately, so a Project that overrides only `levels` still uses your home `main_agent_levels`.
 
+## Level profiles for each Agent
+
+When bots or people on one host run different Agents, give an Agent its own level profile: a `levels_<agent>` block and an optional `main_agent_levels_<agent>` block in the same format, such as `levels_codex`. A session running that Agent reads them in place of `levels` and `main_agent_levels` whenever it launches a Main Agent or Child Agent, so a Codex bot launches Codex workers while a Claude Code bot keeps its own mapping, and a Main Agent it launches on Codex does the same for its Child Agents. Without `main_agent_levels_<agent>`, that session's Main Agents use `levels_<agent>`, never the plain `main_agent_levels`. A session whose Agent has no `levels_<agent>` block, and a person launching skills, use `levels` and `main_agent_levels`. For example, a Codex profile on a host with a Codex template for each level:
+
+```text
+## levels_codex
+max: {agent: codex, model: gpt-6-astra, effort: xhigh, template: CODEX_WORKER_MAX}
+xhigh: {agent: codex, model: gpt-6-astra, effort: xhigh, template: CODEX_WORKER_XHIGH}
+high: {agent: codex, model: gpt-6-astra, effort: high, template: CODEX_WORKER_HIGH}
+medium: {agent: codex, model: gpt-6-astra, effort: medium, template: CODEX_WORKER_MEDIUM}
+low: {agent: codex, model: gpt-6-astra, effort: low, template: CODEX_WORKER_LOW}
+```
+
+Put a profile in your home defaults for every Project on the host, or in one Project's settings. Each block resolves separately, so a Project that overrides only `levels` still uses your home `levels_codex`; override the profile too when that Project needs its own.
+
 ## Task, Bug and Tweak overrides
 
 A Task, Bug or Tweak's `thinking_level:<label>` tag overrides the fixed levels for `code-writer`, `test-writer` and `doc-writer` only. A Subtask uses its Task's tag. Other skills, including the Main Agent that runs the ticket, such as define-bug, fix-bug or build-tweak, keep their fixed levels, except that idea-review launches its reviewers at `xhigh` in a round that reviews the whole Idea when it changed code. A Main Agent's helper, the `code-writer` that makes reviewers' already-worded small edits, runs at `low`.

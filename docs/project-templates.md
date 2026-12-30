@@ -72,9 +72,10 @@ A template can hold any of these. Each takes the same value it would in `project
 | `research_location` | Absolute path to the folder for Research tickets and Reports. |
 | `levels` | A `## levels` block: the Agent, model, effort or mode and any launch template for each Thinking Level. |
 | `main_agent_levels` | An optional `## main_agent_levels` block in the `levels` format, for Main Agents. |
+| `levels_<agent>`, `main_agent_levels_<agent>` | An optional level profile in the `levels` format, such as `## levels_codex`, for sessions running that Agent. |
 | `ticket_links` | How links are recorded where the ticket system lacks a link type. |
 
-The `levels` and `main_agent_levels` format is in `~/.sdlc/install/templates/thinking-levels.md`. A template can't hold `child_watch_command`, because it belongs to the host and lives in your home defaults, `related_projects`, because it names one Project's neighbours, `locked_files`, because it names one Project's files, or `program_manager`, because only your own choice hands over your Tweak approvals.
+The format of `levels`, `main_agent_levels` and level profiles is in `~/.sdlc/install/templates/thinking-levels.md`. A template can't hold `child_watch_command`, because it belongs to the host and lives in your home defaults, `related_projects`, because it names one Project's neighbours, `locked_files`, because it names one Project's files, or `program_manager`, because only your own choice hands over your Tweak approvals.
 
 See [Intakes and resolvers](user/intakes-and-resolvers.md) for user file locations and prerequisites.
 
