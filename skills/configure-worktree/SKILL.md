@@ -20,7 +20,7 @@ An Idea, Tweak, Bug or Skills ticket ID, any repos the caller names, and any bas
 ## Required Reading
 
 - **Settings:** Project and defaults, for configuration.
-- **Protocols:** your Agent Protocol File (`protocol:agent-claude-code.md`, `protocol:agent-codex.md` or `protocol:agent-cursor.md`) and `protocol:ticket.md`, for operations.
+- **Protocols:** your Agent Protocol File (`protocol:agent-claude-code.md`, `protocol:agent-codex.md` or `protocol:agent-cursor.md`) and `protocol:ticket.md`, for operations; `protocol:launcher.md`, for requests to the Managing Intelligence.
 - **The Idea, its Plan (found by the Plan's Association) and Epics:** for the repos the work changes, from the Epics' `## Work`, and any earlier worktree record.
 - **Or the Tweak, Bug or Skills ticket:** the Tweak's `## Description`, the Bug's `## Reproduction` or the Skills ticket's `## Plan`, for the repos the change is likely to touch, and any earlier `## Worktrees` record.
 
@@ -32,7 +32,7 @@ Run only when the Idea and its Plan, or the Tweak, Bug or Skills ticket, are `de
 
 1. **Create or reuse the worktrees and record them** on the Idea's Plan or the Epic, Tweak, Bug or Skills ticket input, or record `none` when the work changes no repo, as `~/.sdlc/install/workflow-worktrees.md`'s Worktrees rule says, scope-file check first.
 
-   If you cannot write the main checkout's git metadata, give the Managing Intelligence the exact `git fetch`, branch creation and `git worktree add` commands, using `git -C` and absolute paths, and wait for it to run them, because sandboxed Agents cannot write `.git` but the Managing Intelligence can. Then verify the worktree, branch and base before recording them, so the record matches the result.
+   If outstanding setup needs git metadata writes you cannot make, give the Managing Intelligence only the exact commands needed (`git -C`, absolute paths; `git fetch` only when the base needs refreshing) as your final message and end your turn, so it receives the request. Resume when it reports execution; verify the worktree, branch and base before recording them, so the record matches.
 
 ## Child Agents
 
@@ -53,6 +53,6 @@ While you work, note in your ticket's retrospective notes file, with evidence, y
 
 ## Done
 
-Report each ticket's ID and worktree paths, or `none`, and suggest the skill that needs them next: write-epic for a new Plan's first `draft` Epic or a `draft` Epic input, otherwise develop-epic for an Idea or Epic, build-tweak for Tweaks or fix-bug for Bugs, one Run for a whole bundle, or the Skills flow's build for a Skills ticket.
+While setup awaits verification, report it as pending, because the next skill needs verified worktrees. Otherwise, report each ticket's ID and worktree paths, or `none`, and suggest the skill that needs them next: write-epic for a new Plan's first `draft` Epic or a `draft` Epic input, otherwise develop-epic for an Idea or Epic, build-tweak for Tweaks or fix-bug for Bugs, one Run for a whole bundle, or the Skills flow's build for a Skills ticket.
 
 End with Tool feedback, as `~/.sdlc/install/workflow.md` says.
