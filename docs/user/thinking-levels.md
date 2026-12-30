@@ -49,7 +49,7 @@ A Project's `main_agent_levels` replaces the home block, as `levels` does. The t
 
 When bots on one host run different Agents, give a bot's Agent its own level profile: a `levels_<agent>` block and an optional `main_agent_levels_<agent>` block in the same format, such as `levels_codex`. Like `levels`, a `levels_<agent>` block maps all five levels; `<agent>` is the `agent:` name `claude-code`, `codex` or `cursor`.
 
-A bot whose Agent has a profile uses it in place of `levels` and `main_agent_levels`, and names it in each Main Agent launch, so that Main Agent launches its Child Agents from the same profile. A Codex bot's flows then run on Codex workers whatever Agent each session runs. Without `main_agent_levels_<agent>`, the bot's Main Agents use `levels_<agent>`, never the plain `main_agent_levels`. A bot whose Agent has no profile, and a person launching skills, use `levels` and `main_agent_levels`. For example, a Codex profile on a host with a Codex template for each level:
+A bot whose Agent has a profile uses it in place of `levels` and `main_agent_levels`, and names it in each Main Agent launch, so that Main Agent launches its Child Agents from the same profile. Without `main_agent_levels_<agent>`, the bot's Main Agents use `levels_<agent>`, never the plain `main_agent_levels`. A bot whose Agent has no profile, and a person launching skills, use `levels` and `main_agent_levels`. For example, a Codex profile on a host with a Codex template for each level:
 
 ```text
 ## levels_codex
