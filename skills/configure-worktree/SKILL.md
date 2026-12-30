@@ -32,7 +32,7 @@ Run only when the Idea and its Plan, or the Tweak, Bug or Skills ticket, are `de
 
 1. **Create or reuse the worktrees and record them** on the Idea's Plan or the Epic, Tweak, Bug or Skills ticket input, or record `none` when the work changes no repo, as `~/.sdlc/install/workflow-worktrees.md`'s Worktrees rule says, scope-file check first.
 
-   If outstanding setup needs git metadata writes you cannot make, give the Managing Intelligence only the exact commands needed (`git -C`, absolute paths; `git fetch` only when the base needs refreshing) as your final message and end your turn, so it receives the request. Resume when it reports execution; verify the worktree, branch and base before recording them, so the record matches.
+   If outstanding setup needs git metadata writes you cannot make, report setup as pending and give the Managing Intelligence the exact commands still needed (`git -C`, absolute paths; `git fetch` only when the base needs refreshing) in your final message, then end your turn, so it receives the request. Resume when it reports execution; verify the worktree, branch and base before recording them, so the record matches.
 
 ## Child Agents
 
